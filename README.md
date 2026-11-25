@@ -105,6 +105,9 @@ in markdown, commit and push. The file name is the address (`/blog/your-post-add
   through the Pricing display switch, converted at a confirmed, dated rate.
 - Heading, figure and text sizes come from the `--fs-*` tokens, never a typed size (rules: one scale from the H1). Hero sizes follow the window's height too, so
   the whole hero fits a laptop at 125% or 150% scaling (checked at 1536 x 684 and 1280 x 600).
+- No decorative piece is taller than the screen: strip lights stay within `--sl-max`. The closing band (the CTA) has
+  its own, smaller limit, `--band-max`, so the band stays short (about 485px tall at 1440 x 900). Make it taller or
+  shorter there, not in the component.
 - One H1 per page. On Home the H1 is the keyword line ("Coworking space in Gardens, Cape Town"); the big name is
   decoration.
 - FAQ schema comes from the same data the page shows, so the markup never says something the page does not.
