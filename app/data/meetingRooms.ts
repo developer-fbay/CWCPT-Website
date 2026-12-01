@@ -79,5 +79,5 @@ export const roomFaqs: Faq[] = [
 
 export const roomsClose = {
   lines: ['Need a room next week?', 'Ask for a quote today'],
-  actions: [{ label: 'Get a room quote', to: '/contact-us?for=room', cta: 'rooms_band_quote' }],
+  actions: [{ label: 'Check availability', to: '/contact-us?for=room', cta: 'rooms_band_check_availability' }],
 }

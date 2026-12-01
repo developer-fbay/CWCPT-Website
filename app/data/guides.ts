@@ -18,7 +18,7 @@ export const offshore = {
     rows: [
       ['Salary', '[to confirm]', '[to confirm]', '[to confirm]', '[named source]'],
       ['Employer of record fee', '[to confirm]', '[to confirm]', '[to confirm]', '[if leadership agrees to publish]'],
-      ['Workspace (dedicated desk)', '£174.12 a month, excl. VAT', '£174.12 a month, excl. VAT', '£174.12 a month, excl. VAT', 'Co Work Cape Town pricing'],
+      ['Workspace (dedicated desk)', '£200 a month, excl. VAT', '£200 a month, excl. VAT', '£200 a month, excl. VAT', 'Co Work Cape Town pricing'],
       ['Equipment', '[to confirm]', '[to confirm]', '[to confirm]', '[named source]'],
     ],
     note: '[Currency display (GBP, USD, EUR) converted at a dated rate.]',
@@ -52,7 +52,8 @@ export const officeCost = {
   ours: {
     heading: ['Our own', 'numbers'],
     lines: [
-      'Dedicated desk: £174.12 a month (R3,870.00), excluding VAT.',
+      'Hot desk: £150 a month, excluding VAT.',
+      'Dedicated desk: £200 a month, excluding VAT.',
       'Private office: from £1,444.75 a month (Yebo, R23,220.00), up to £7,313.22 a month for the largest offices, excluding VAT.',
     ],
   },

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { guides, handled, howFromAbroad, intlClose, intlFaqs, intlHero, intlSeo, whyCapeTown } from '~/data/international'
-import { partners } from '~/data/partners'
 
 const crumbs = [{ label: 'Home', to: '/' }, { label: 'International Teams' }]
 usePageSeo({ ...intlSeo, path: '/international-teams', breadcrumbs: crumbs, faqs: intlFaqs })
@@ -17,10 +16,8 @@ const guideCards = guides.filter((g) => !isHidden(g.to))
     <PageHero :title="intlHero.title" :crumbs="crumbs" :image="intlHero.image" rating>
       <p v-if="filled(intlHero.intro)">{{ intlHero.intro }}</p>
       <template #actions>
-        <Btn to="/contact-us?for=video" cta="intl_hero_video">Book a video walkthrough</Btn>
         <Btn to="/international-teams/offshore-team-cost" variant="ghost" cta="intl_hero_cost">What a Cape Town team costs</Btn>
       </template>
-      <template #after><LogoStrip :items="partners" class="r-btns" /></template>
     </PageHero>
 
     <section class="sec" data-rv aria-labelledby="handled-h">
@@ -71,7 +68,7 @@ const guideCards = guides.filter((g) => !isHidden(g.to))
       </div>
     </section>
 
-    <ClosingBand :lines="intlClose.lines" :actions="intlClose.actions" />
+    <ClosingBand :lines="intlClose.lines" />
   </div>
 </template>
 

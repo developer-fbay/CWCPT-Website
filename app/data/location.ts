@@ -24,7 +24,7 @@ export const locationHero = {
 }
 
 export const gettingHere = [
-  { title: 'By car and parking', text: 'The entrance is on Solan Road. Secure parking is available on site at £96.74 a month per bay, excluding VAT (R2,150.00). Visitor parking: on Solan Road, managed by Wembley Square and charged at a per hour rate.' },
+  { title: 'By car and parking', text: 'The entrance is on Solan Road. Secure parking is available on site at £96.74 a month per bay, excluding VAT. Visitor parking: on Solan Road, managed by Wembley Square and charged at a per hour rate.' },
   { title: 'By Uber or taxi', text: 'Drop-offs are outside the gate. Drop the pin as "Wembley Square Solan Road entrance".' },
   { title: 'From the airport', text: 'The drive takes about 20 minutes. Hotels within walking distance for visiting teams: Mount Nelson, A Belmond Hotel; Taj Cape Town; and Labotessa Luxury Boutique Hotel.' },
 ]
@@ -77,6 +77,6 @@ export const locationClose = {
   lines: ['Come and', 'see it'],
   actions: [
     { label: 'Book a tour', to: '/contact-us?for=tour', cta: 'location_band_tour' },
-    { label: 'Book a video walkthrough', to: '/contact-us?for=video', cta: 'location_band_video', variant: 'ghost' as const },
+    { label: 'Check availability', to: '/contact-us', cta: 'location_band_check_availability', variant: 'ghost' as const },
   ],
 }

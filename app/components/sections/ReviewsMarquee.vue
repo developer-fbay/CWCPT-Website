@@ -3,7 +3,8 @@ import type { Review } from '~/data/reviews'
 import type { Img } from '~/data/types'
 
 /**
- * Two rows of review cards drifting past in opposite directions (hover pauses them). Text word for word.
+ * Two rows of review cards drifting past in opposite directions; they keep moving under the pointer (Jesse,
+ * 2026-12-01: no pause on hover). Text word for word.
  * They run the full width of the window and fade in and out of the black at both sides (2026-11-20).
  * Each row is drawn three times and loops over one copy, so it is seamless on any screen; the repeats are
  * hidden from screen readers.
@@ -101,6 +102,8 @@ const photoAt = (r: number, i: number) => {
 /* Three copies, moving one copy's width per loop. A margin rather than the track's gap, so a third of the track
    is exactly one copy and the loop never jumps. Direction and speed still come from .marq and .marq.rev. */
 .rm .marq { gap: 0; animation-name: rm-loop; }
+/* The shared marquee pauses on hover (system.css); the reviews keep drifting */
+.rm:hover .marq { animation-play-state: running; }
 @keyframes rm-loop { from { transform: translateX(0); } to { transform: translateX(calc(-100% / 3)); } }
 .rm .marq .rv, .rm .marq .rv-ph { margin-right: 16px; }
 /* A photo of the space between the cards: as tall as the row, its name on a small dark pill */

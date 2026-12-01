@@ -4,7 +4,7 @@ import type { Office } from '~/data/offices'
 /**
  * One office: photo (zooms inside its frame), heavy name, "Available" with the light bar or a plain "Let",
  * a detail table (desks or people, price with rand beside), the one line from the approved copy, buttons.
- * Let offices are greyed with "Tell me when it's free". `featured` = reversed (black with a white outline).
+ * Let offices are greyed. No price on the card: offices are quoted per office (SW-07, 2026-12-01). `featured` = reversed (black with a white outline).
  */
 const props = defineProps<{ office: Office; featured?: boolean }>()
 const let_ = computed(() => props.office.status === 'let')
@@ -33,14 +33,13 @@ const let_ = computed(() => props.office.status === 'let')
       </div>
       <dl class="dt">
         <dt>{{ office.sizeLabel }}</dt><dd>{{ office.size }}</dd>
-        <dt>Price</dt><dd>{{ office.price }} a month <span class="nowrap">({{ office.priceZar }})</span>, excl. VAT</dd>
       </dl>
       <p class="oc__line">{{ office.line }}</p>
       <!-- The tour link sits with the text, so every card's button lines up at the bottom -->
-      <TextLink v-if="office.tourLink && !let_" :to="`/contact-us?for=tour&ref=${office.anchor}`" :light="featured" class="oc__tour">See it on a tour</TextLink>
+      <TextLink v-if="office.tourLink && !let_" :to="`/contact-us?for=tour&ref=${office.anchor}`" :light="featured" class="oc__tour">Book a tour</TextLink>
       <div class="row oc__actions">
         <template v-if="let_">
-          <Btn :to="`/contact-us?for=office&ref=${office.anchor}`" :variant="featured ? 'ghost' : 'ghost-dark'" sm :cta="`office_${office.anchor}_waitlist`">Tell me when it's free</Btn>
+          <Btn :to="`/contact-us?for=office&ref=${office.anchor}`" :variant="featured ? 'ghost' : 'ghost-dark'" sm :cta="`office_${office.anchor}_waitlist`">Check availability</Btn>
         </template>
         <template v-else>
           <Btn :to="`/contact-us?for=office&ref=${office.anchor}`" :variant="featured ? 'white' : 'black'" sm :cta="`office_${office.anchor}_quote`">{{ office.quoteLabel }}</Btn>

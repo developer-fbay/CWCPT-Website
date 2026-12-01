@@ -25,7 +25,7 @@ const live = {
 const pick = (list: Faq[], q: string) => list.find((f) => f.q === q)!
 
 export const faqCategories: { id: string; title: string; items: Faq[] }[] = [
-  { id: 'pricing', title: 'Pricing and terms', items: [pick(pricingFaqs, 'Can I pay in rands?'), pick(officeFaqs, 'What is the minimum term?'), pick(roomFaqs, 'How much does a boardroom cost for a day?')] },
+  { id: 'pricing', title: 'Pricing and terms', items: [pick(officeFaqs, 'What is the minimum term?'), pick(roomFaqs, 'How much does a boardroom cost for a day?')] },
   { id: 'desks', title: 'Dedicated desks', items: [live.included, pick(pricingFaqs, 'Do you offer day passes or hot desks?')] },
   { id: 'offices', title: 'Private offices', items: [pick(officeFaqs, 'How much does a private office in Gardens cost?'), pick(officeFaqs, 'Can we grow into a bigger office?')] },
   { id: 'rooms', title: 'Meeting rooms', items: [pick(roomFaqs, "Can I hire a meeting room if I'm not a member?"), pick(roomFaqs, 'Can you host an interview day or an offsite?')] },

@@ -3,17 +3,15 @@
 // time zone, security, power, prices) are word for word from Offices v8 and Pricing v4.
 // Every page is written for Google, including these two (umbrella Notion task, 17 Nov).
 import { officeFaqs } from './offices'
-import { pricingFaqs } from './plans'
 import { photo, type Faq } from './types'
 
 const ukOrUs = officeFaqs.find((f) => f.q.startsWith('Can a UK or US company'))!
-const rands = pricingFaqs.find((f) => f.q === 'Can I pay in rands?')!
 
 export const intlSeo = {
   // Whole title (no " | Co Work Cape Town"): 54 characters instead of 73, so Google shows it in full
   title: 'Office space in Cape Town for your South African team',
   titleWhole: true,
-  description: 'Office space in Cape Town for UK, US and European companies with staff in South Africa: billed in GBP, USD, EUR or ZAR, with backup power and internet.',
+  description: 'Office space in Cape Town for UK, US and European companies with staff in South Africa, with backup power and internet.',
 }
 
 export const intlHero = {
@@ -25,7 +23,6 @@ export const intlHero = {
 export const handled = {
   heading: ["What's handled", 'for you'],
   items: [
-    { icon: 'support', title: 'Invoicing', text: 'We can bill you in GBP, USD, EUR or ZAR.' },
     { icon: 'location', title: 'Time zones', text: 'Cape Town is on UTC+2 all year, so it is 1 hour ahead of London in UK summer and 2 hours ahead in UK winter.' },
     { icon: 'power', title: 'Power and internet', text: "We run on backup power, so the lights, Wi-Fi and coffee machines keep going even when the grid doesn't. We also run backups to the backup internet." },
     { icon: 'security', title: 'Security', text: '24/7/365 security, with entry only for people registered with Co Work Cape Town.' },
@@ -54,11 +51,10 @@ export const whyCapeTown = {
   text: '[A short block an employer can forward internally: talent pool, English, time zone, cost, and a central, secure precinct their staff can get to.]',
 }
 
-export const intlFaqs: Faq[] = [ukOrUs, rands]
+export const intlFaqs: Faq[] = [ukOrUs]
 
 export const intlClose = {
   lines: ['See the office', 'your team would sit in'],
-  actions: [{ label: 'Book a video walkthrough', to: '/contact-us?for=video', cta: 'intl_band_video' }],
 }
 
 // ---------- UK ----------
@@ -85,15 +81,14 @@ export const workingDay = {
 export const seatCost = {
   heading: ['What a seat costs,', 'in pounds'],
   lines: [
-    { label: 'Dedicated desk', value: '£174.12 a month (R3,870.00), excluding VAT.' },
-    { label: 'Private office', value: 'From £1,444.75 a month (Yebo, R23,220.00), up to £7,313.22 a month for the largest offices, excluding VAT.' },
+    { label: 'Hot desk', value: '£150 a month, excluding VAT.' },
+    { label: 'Dedicated desk', value: '£200 a month, excluding VAT.' },
   ],
   compare: '[Compare with a London desk at £[x] (source), and the maths is short.]',
 }
 
 export const ukClient = '[Case snapshot: a UK client here, its team size, since when, and one quote: to collect.]'
-export const ukFaqs: Faq[] = [ukOrUs, rands]
+export const ukFaqs: Faq[] = [ukOrUs]
 export const ukClose = {
   lines: ['See it', 'from London'],
-  actions: [{ label: 'Book a video walkthrough', to: '/contact-us?for=video', cta: 'uk_band_video' }],
 }

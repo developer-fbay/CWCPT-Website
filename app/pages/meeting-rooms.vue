@@ -10,7 +10,7 @@ usePageSeo({ ...roomsSeo, path: '/meeting-rooms', breadcrumbs: crumbs, faqs: roo
     <PageHero :title="roomsHero.title" :crumbs="crumbs" :image="roomsHero.image">
       <p v-for="p in roomsHero.paragraphs" :key="p">{{ p }}</p>
       <template #actions>
-        <Btn to="/contact-us?for=room" cta="rooms_hero_quote">Get a room quote</Btn>
+        <Btn to="/contact-us?for=room" cta="rooms_hero_check_availability">Check availability</Btn>
         <Btn to="/contact-us?for=tour" variant="ghost" cta="rooms_hero_tour">Book a tour</Btn>
       </template>
       <template #after><p class="label r-btns">{{ roomsHero.note }}</p></template>
@@ -31,7 +31,7 @@ usePageSeo({ ...roomsSeo, path: '/meeting-rooms', breadcrumbs: crumbs, faqs: roo
             <div class="room__body">
               <h3 class="mono room__name">{{ r.name }}</h3>
               <p class="room__line">{{ r.line }}</p>
-              <Btn :to="`/contact-us?for=room&ref=${r.anchor}`" variant="black" sm :cta="`room_${r.anchor}_request`">Request this room</Btn>
+              <Btn :to="`/contact-us?for=room&ref=${r.anchor}`" variant="black" sm :cta="`room_${r.anchor}_request`">Check availability</Btn>
             </div>
           </article>
         </div>

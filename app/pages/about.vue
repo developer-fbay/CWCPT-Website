@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { aboutFacts, aboutHero, aboutSeo, factsChecked, group, mentions, people, whyItExists } from '~/data/about'
-import { partners } from '~/data/partners'
 import { reviews } from '~/data/reviews'
 
 const crumbs = [{ label: 'Home', to: '/' }, { label: 'About' }]
@@ -73,7 +72,6 @@ const team = people.filter((p) => filled(p.name))
           <SectionHeading id="group-h" :lines="group.heading" />
           <p class="lead muted r-body">{{ group.text }}</p>
         </div>
-        <LogoStrip :items="partners" class="r-media" />
       </div>
     </section>
 

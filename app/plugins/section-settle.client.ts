@@ -11,10 +11,12 @@
 // animations off, and never after a scroll the visitor didn't make (a link to an anchor, a new page).
 // Check how sections fit one screen with ?folds (README).
 //
-// Still being tuned (2026-11-25): it runs only on the local dev server (npm run dev), never on the live site.
-// To turn it on for everyone, remove the import.meta.dev line below.
+// Still being tuned: never on the live site (2026-11-25), and off on the local dev server too unless asked for
+// with ?settle in the address (?settle=off turns it off again; Jesse, 2026-12-01). To turn it on for everyone,
+// remove both lines below.
 export default defineNuxtPlugin((nuxtApp) => {
   if (!import.meta.dev) return
+  if (!devFlagWanted('settle')) return
   const allowed = matchMedia('(min-width: 961px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)')
   const REACH = 0.3 // of a screen: how far ahead a section's top can be and still pull the page to it
   const SLACK = 0.1 // of a screen: how far past a section's top a scroll can stop and still settle back onto it

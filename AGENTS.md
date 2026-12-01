@@ -7,8 +7,9 @@ Co Work Cape Town website rebuild (Nuxt 4, DigitalOcean App Platform, n8n, Supab
    It is git-ignored on purpose: never commit it, never copy its contents into tracked files.
 2. Then read `PLAN.md` (decisions and build order) and `README.md` (how to run, folders, rules).
 
-Key rules: British English, no em dashes; prices in £ first with the rand figure beside them as the approved copy gives
-it (other currencies only through the Pricing display switch, at a confirmed, dated rate);
+Key rules: British English, no em dashes; every price in pounds, excluding VAT (no rand, no billing currencies, no
+office prices: offices are quoted per office); buttons say only "Book a tour" or
+"Check availability" (anything else is a text link); no partner logos;
 never invent prices, sizes, terms or ratings (leave `[brackets]`);
 review and FAQ text word for word; members use "tags", not "access cards"; colours and glows only from tokens;
 content only in `app/data`; commit to `main` (no feature branches or PRs), and since `main` deploys to

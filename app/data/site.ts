@@ -84,12 +84,14 @@ export const footerColumns = [
 // The 404 page. The message shows once it is written.
 export const notFound = { message: '[404 message from the approved copy.]' }
 
-// The closing band at the bottom of most pages (design canvas, HomeBW).
+// The closing band at the bottom of most pages (design canvas, HomeBW). Buttons say only "Book a tour" or "Check
+// availability" (2026-12-01); "Email us" is a text link under them.
 export const closingBand = {
   label: site.hours.tours,
   lines: ['Book', 'your desk'],
   actions: [
     { label: 'Book a tour', to: '/contact-us?for=tour', cta: 'band_book_tour' },
-    { label: 'Enquire now', to: '/contact-us', cta: 'band_enquire', variant: 'ghost' as const },
+    { label: 'Check availability', to: '/contact-us', cta: 'band_check_availability', variant: 'ghost' as const },
   ],
+  link: { label: 'Email us', to: `mailto:${site.email}`, cta: 'band_email' },
 }

@@ -49,7 +49,7 @@ function focusFirstError() {
 // Blocks still waiting for copy ([bracketed] briefs in app/data) stay out until written (PLAN.md)
 const steps = nextSteps.steps.filter((s) => filled(s))
 
-const events: Record<TabId, string> = { tour: 'tour_booked', video: 'walkthrough_booked', quote: 'quote_requested', question: 'question_sent' }
+const events: Record<TabId, string> = { tour: 'tour_booked', quote: 'quote_requested', question: 'question_sent' }
 
 async function submit() {
   if (!validate()) return focusFirstError()

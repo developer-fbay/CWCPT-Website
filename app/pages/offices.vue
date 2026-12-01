@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { abroad, movingIn, officeFacts, officeFaqs, officeIncludes, offices, officesClose, officesHero, officesIntro, officesSeo } from '~/data/offices'
-import { partners } from '~/data/partners'
 
 const crumbs = [{ label: 'Home', to: '/' }, { label: 'Offices' }]
 usePageSeo({ ...officesSeo, path: '/offices', breadcrumbs: crumbs, faqs: officeFaqs, image: officesHero.image.src.replace('-800', '-1600') })
@@ -17,7 +16,7 @@ const setView = (v: 'grid' | 'list') => { switched.value = true; view.value = v 
     <PageHero :title="officesHero.title" :crumbs="crumbs" :image="officesHero.image" rating>
       <p v-for="p in officesHero.paragraphs" :key="p">{{ p }}</p>
       <template #actions>
-        <Btn to="/contact-us?for=office" cta="offices_hero_quote">Get a quote</Btn>
+        <Btn to="/contact-us?for=office" cta="offices_hero_check_availability">Check availability</Btn>
         <Btn to="/contact-us?for=tour" variant="ghost" cta="offices_hero_tour">Book a tour</Btn>
       </template>
     </PageHero>
@@ -92,7 +91,6 @@ const setView = (v: 'grid' | 'list') => { switched.value = true; view.value = v 
             <TextLink v-for="l in abroad.links" :key="l.to" :to="l.to" light>{{ l.label }}</TextLink>
           </div>
         </div>
-        <LogoStrip :items="partners" class="r-media" />
       </div>
     </section>
 
@@ -127,7 +125,7 @@ const setView = (v: 'grid' | 'list') => { switched.value = true; view.value = v 
 @media (max-width: 720px) { .office-bar { flex-direction: column; } }
 .links { gap: 10px 28px; }
 .steps-panel { padding: clamp(28px, 4vw, 48px); }
-.abroad { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.abroad { display: grid; grid-template-columns: minmax(0, 760px); }
 .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; }
 @media (max-width: 960px) { .abroad, .faq-grid { grid-template-columns: 1fr; } }
 </style>

@@ -11,13 +11,13 @@ usePageSeo({ ...pricingSeo, path: '/pricing', breadcrumbs: crumbs, faqs: pricing
       <p v-for="p in pricingHero.paragraphs" :key="p">{{ p }}</p>
     </PageHero>
 
-    <!-- The three plans, under the sagging strip light, with the display-only currency switch -->
+    <!-- The three plans, under the sagging strip light, in pounds -->
     <section class="plans-sec" data-rv aria-labelledby="prices-h">
       <div class="plans-sl"><StripLight shape="sag" /></div>
       <div class="wrap stack-lg">
         <SectionHeading id="prices-h" label="Pricing" :lines="pricesHeading" />
         <!-- #plans: where "Pricing" in the menu lands, so the whole row of cards is on screen -->
-        <div id="plans" class="plans-at"><PlanCards :plans="plans" switcher detailed /></div>
+        <div id="plans" class="plans-at"><PlanCards :plans="plans" detailed /></div>
       </div>
     </section>
 

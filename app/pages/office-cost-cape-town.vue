@@ -41,7 +41,7 @@ usePageSeo({ ...officeCostSeo, path, breadcrumbs: crumbs, schema: [articleSchema
       </div>
     </section>
 
-    <ClosingBand :lines="['Want the number', 'for your team?']" :actions="[{ label: 'Get a quote', to: '/contact-us?for=office', cta: 'officecost_band_quote' }, { label: 'See the offices', to: '/offices', cta: 'officecost_band_offices', variant: 'ghost' }]" />
+    <ClosingBand :lines="['Want the number', 'for your team?']" :actions="[{ label: 'Check availability', to: '/contact-us?for=office', cta: 'officecost_band_quote' }, { label: 'See the offices', to: '/offices', cta: 'officecost_band_offices', variant: 'ghost' }]" />
   </div>
 </template>
 

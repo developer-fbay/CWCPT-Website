@@ -32,7 +32,7 @@ usePageSeo({ ...offshoreSeo, path, breadcrumbs: crumbs, schema: [articleSchema({
       </div>
     </section>
 
-    <ClosingBand :lines="['Want the workspace line', 'priced for your team?']" :actions="[{ label: 'Get a quote', to: '/contact-us?for=quote', cta: 'offshore_band_quote' }]" />
+    <ClosingBand :lines="['Want the workspace line', 'priced for your team?']" :actions="[{ label: 'Check availability', to: '/contact-us?for=quote', cta: 'offshore_band_quote' }]" />
   </div>
 </template>
 

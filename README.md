@@ -96,13 +96,14 @@ in markdown, commit and push. The file name is the address (`/blog/your-post-add
   height minus the header) and a dashed line where each screen ends. It stays on in that tab, across pages and
   reloads, until `?folds=off`. Check at 1920 x 940 (a 1080p screen at 100%), 1536 x 730 (the same at 125%) and
   1366 x 650 (a small laptop). Local dev server only (`npm run dev`): the live site ignores `?folds`.
-- Section settling (still being tuned, local dev server only, never on the live site): on laptops and desktops,
-  stop near a section's top and the page glides it in under the header (`app/plugins/section-settle.client.ts`;
-  `REACH` and `SLACK` set how strongly). It never pulls a slow scroll back, and it is off on phones and for
-  visitors who turn animations off. To turn it on for the live site, remove its `import.meta.dev` line.
+- Section settling (still being tuned): never on the live site, and on the local dev server only when you add
+  `?settle` to the address (it stays on in that tab until `?settle=off`). On laptops and desktops, stop near a
+  section's top and the page glides it in under the header (`app/plugins/section-settle.client.ts`; `REACH` and
+  `SLACK` set how strongly). It never pulls a slow scroll back, and it is off on phones and for visitors who turn
+  animations off. To turn it on for everyone, remove its two `return` lines at the top.
 - British English, no em dashes. Members use "tags", not "access cards". Review and FAQ text word for word.
-- Prices in £ first, with the rand figure beside them as the approved copy gives it. Other currencies appear only
-  through the Pricing display switch, converted at a confirmed, dated rate.
+- Every price in pounds, excluding VAT: no rand figures, no billing-currency lines, no currency switch, and no office
+  prices (offices are quoted per office; the figures stay in `app/data/offices.ts` but are never shown).
 - Heading, figure and text sizes come from the `--fs-*` tokens, never a typed size (rules: one scale from the H1). Hero sizes follow the window's height too, so
   the whole hero fits a laptop at 125% or 150% scaling (checked at 1536 x 684 and 1280 x 600).
 - No decorative piece is taller than the screen: strip lights stay within `--sl-max`. The closing band (the CTA) has

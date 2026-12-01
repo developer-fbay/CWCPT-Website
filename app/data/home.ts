@@ -1,7 +1,7 @@
 // Home page content. There is no approved Home copy yet: text here is the live site's (word for word), the
 // approved facts from the other pages, or a visible [placeholder] from the wireframe. Replace it when the
 // approved Home task arrives.
-import type { Faq } from './types'
+import { photo, type Faq } from './types'
 
 export const homeSeo = {
   // The wireframe's target: "coworking space cape town". To replace with the approved Home copy's SEO table.
@@ -15,14 +15,16 @@ export const hero = {
   h1: 'Coworking space in Gardens, Cape Town',
   nameLines: ['Co Work', 'Cape', 'Town'],
   // The rotating line, word for word from the live site: "is the Bomb", "is Bangin'"...
+  // The intro is the live site's, cut short after "a buzzing community" (Jesse, 2026-12-01)
   rotatingPrefix: 'is',
   rotatingWords: ['the Bomb', "Bangin'", 'Lekker', 'Boss', 'Kiff', 'Mint', 'Vibes', 'Ace', 'Kwaai', 'Sick'],
   intro:
-    'Co Work Cape Town takes remote working out of isolation. No more load-shedding headaches or flaky Wi-Fi, just reliable connectivity, great coffee, focused workspaces, and a buzzing community where ideas happen. Good vibes, hard work, and Cape Town charm included.',
-  // Button wording from the wireframe (Jesse, 2026-11-18)
+    'Co Work Cape Town takes remote working out of isolation. No more load-shedding headaches or flaky Wi-Fi, just reliable connectivity, great coffee, focused workspaces, and a buzzing community.',
+  // Buttons say only "Book a tour" or "Check availability" (Jesse, 2026-12-01). Both go to the contact page until
+  // the tour page with Calendly exists.
   actions: [
     { label: 'Book a tour', to: '/contact-us?for=tour', cta: 'hero_book_tour', variant: 'white' as const },
-    { label: 'Get a quote', to: '/contact-us?for=quote', cta: 'hero_quote', variant: 'ghost' as const },
+    { label: 'Check availability', to: '/contact-us?for=quote', cta: 'hero_check_availability', variant: 'ghost' as const },
   ],
   // The live site's Vimeo video, for now, playing in the logo's block. The still is its old fallback image.
   video: {
@@ -45,11 +47,15 @@ export const hero = {
 // heading; the reasons are: 'B' a still ruled grid, four across (chosen 2026-11-19); 'A' one strip drifting past;
 // 'C' a ruled list beside big facts.
 export const whyLayout: 'A' | 'B' | 'C' = 'B'
+// Trial (Jesse, 2026-12-01): "More than just desks" without its label and heading on screen, so the reasons grid
+// follows the hero straight away. The heading stays for screen readers and search engines. true brings it back.
+export const whyShowHeading = false
 
-// Four big facts, all from approved copy (Pricing v4, Offices v8, Location v9)
+// Four big facts, from approved copy (Offices v8, Location v9) and the 2026-12-01 desk prices. Home no longer shows
+// them above "More than just desks" (2026-12-01); only WhyBlack layout C still uses them.
 export const homeFacts = [
   { value: '24/7', label: 'Access and security' },
-  { value: '£174.12', label: 'Dedicated desk a month, excl. VAT' },
+  { value: '£150', label: 'Hot desk a month, excl. VAT' },
   { value: '9', label: 'Private offices' },
   { value: '46', label: 'Coworking desks' },
 ]
@@ -69,11 +75,76 @@ export const features = [
 export const whyLead =
   '[SEO copy, about 150 words, from the approved Home copy: backup power and backup internet, 24/7 access and security, coffee, meeting booths and breakout spots.]'
 
+// "Who works here" layout, from the WhoWorksOptions board: 'F' one slim outlined strip split in two (thumbnail,
+// name, arrow; no heading on screen, no text line), trial from 2026-12-01; 'C' two big ruled rows with the heading
+// and a line each (chosen 2026-11-25).
+export const whoLayout: 'C' | 'F' = 'F'
+
+// Who works here (HomeBW nav map 3, WhoWorksOptions C or F): two links. The International line is a brief
+// until the International hub copy arrives, so it stays hidden (filled()). The photo of the coworking floor
+// doesn't name it "Jol": that zone name is still unconfirmed (_context/07).
+export const whoWorks = {
+  label: 'Who works here',
+  heading: ['Two ways', 'to work here'],
+  rows: [
+    {
+      label: 'International teams',
+      title: 'Office space for your South African team',
+      text: '[One line from the International hub copy: companies in the UK, US and Europe whose staff work from Cape Town.]',
+      to: '/international-teams',
+      img: photo('photos', 'office-for-sale-6539', 'A large team office at Co Work Cape Town'),
+    },
+    {
+      label: 'Coworking',
+      title: 'Dedicated desks',
+      text: 'Your own dedicated desk, never shared, with a screen. £200 a month, excl. VAT.',
+      to: '/pricing#dedicated-desks',
+      img: photo('photos', 'hot-desking-space-192005', 'The coworking floor at Co Work Cape Town'),
+    },
+  ],
+}
+
+// The callout for companies hiring from abroad (nav map 4): a full-width white band. The line is the approved
+// Offices copy ("For companies abroad"), word for word, without its opening question and without the billing
+// sentence (taken out, Jesse, 2026-12-01).
+export const intlCallout = {
+  tag: 'International teams',
+  heading: 'Hiring in Cape Town from the UK, US or Europe?',
+  text: 'Cape Town is on UTC+2 all year, so it is 1 hour ahead of London in UK summer and 2 hours ahead in UK winter.',
+  action: { label: 'Book a tour', to: '/contact-us?for=tour', cta: 'intl_book_tour' },
+  link: { label: 'Office space for your South African team', to: '/international-teams' },
+}
+
+// Meeting rooms layout, from the MeetingRoomsOptions board: 'E' like the offices section (words, the six room
+// pills and buttons left, photo right; picking a pill shows that room's line), trial from 2026-12-01; 'D' what is
+// in every room, five kit lines, the names as pills over the photo (chosen earlier on 2026-12-01).
+export const roomsLayout: 'D' | 'E' = 'E'
+
+// The six meeting rooms (nav map 8, MeetingRoomsOptions D or E): what is in every room, from the approved Meeting
+// rooms copy, then the room names as pills. The room lines (E) are the approved copy's. Capacities stay unpublished.
+export const homeRooms = {
+  label: 'Meeting rooms',
+  heading: ['Six rooms,', 'by the hour or day'],
+  kitLabel: 'In every room',
+  kit: [
+    { icon: 'screen', label: 'TV screen with HDMI and wireless casting' },
+    { icon: 'camera', label: 'A Yealink SmartVision 40' },
+    { icon: 'whiteboard', label: 'A whiteboard' },
+    { icon: 'power', label: 'Backup power' },
+    { icon: 'wifi', label: 'High-speed internet' },
+  ],
+  img: photo('photos', 'meeting-room-8846', 'A meeting room at Co Work Cape Town'),
+  action: { label: 'Check availability', to: '/contact-us?for=room', cta: 'rooms_check_availability' },
+  link: { label: 'See all six rooms', to: '/meeting-rooms' },
+}
+
 export const officesLead = 'Office space to rent in Gardens, from 6 to 42 desks.' // approved Offices v8
 
 export const locationTeaser = {
   // Address from the approved Location copy; the paragraph is the wireframe's placeholder
   address: 'Wembley Square, Solan Rd, Gardens, Cape Town, 8001',
+  // The small card on the drawn map, before Google's map loads
+  place: { name: 'Wembley Square', line: 'Solan Rd, Gardens' },
   text: '[SEO copy, about 60 words, from the approved Home copy: Central Gardens, Table Mountain as the backdrop and secure parking on site.]',
 }
 
@@ -82,5 +153,5 @@ export const homeFaqs: Faq[] = [
   { q: 'What hours can I access the space?', a: "Our doors are open 24/7 with 24/7 security. Whether you're on Cape Town time or working late to match a foreign team, you can come in whenever you need.", link: { label: 'Hours and access', to: '/location' } },
   { q: 'Do you have backup power?', a: 'Yes. We run on backup power, so the lights, Wi-Fi, and coffee machines keep going even when the grid doesn\'t. You can work without worrying about outages. We guarantee that your work day won\'t be impacted by the infamous "Load-Shedding".', link: { label: 'See pricing', to: '/pricing' } },
   { q: 'Is there parking and security at Wembley Square?', a: "Yes. On-site secure parking is available, and the building has 24/7 security that you'll only be able to get through if you are registered with Co Work Cape Town. You'll feel safe arriving early, leaving late, or stepping out for a break.", link: { label: 'Directions and parking', to: '/location' } },
-  { q: 'Can a UK or US company rent an office for its South African staff?', a: 'Yes. We bill in GBP, USD, EUR or ZAR. See our International Teams hub for more.', link: { label: 'Office space for your South African team', to: '/international-teams' } },
+  { q: 'Can a UK or US company rent an office for its South African staff?', a: 'Yes. See our International Teams hub for more.', link: { label: 'Office space for your South African team', to: '/international-teams' } },
 ]

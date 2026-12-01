@@ -10,7 +10,6 @@ usePageSeo({ ...ukSeo, path: '/international-teams/uk', breadcrumbs: crumbs, faq
     <PageHero :title="ukHero.title" :crumbs="crumbs" :image="ukHero.image" rating>
       <p v-if="filled(ukHero.intro)">{{ ukHero.intro }}</p>
       <template #actions>
-        <Btn to="/contact-us?for=video" cta="uk_hero_video">Book a video walkthrough (9 to 5 UK)</Btn>
         <Btn to="/international-teams/offshore-team-cost" variant="ghost" cta="uk_hero_cost">Seat costs in pounds</Btn>
       </template>
     </PageHero>
@@ -59,7 +58,7 @@ usePageSeo({ ...ukSeo, path: '/international-teams/uk', breadcrumbs: crumbs, faq
       </div>
     </section>
 
-    <ClosingBand :lines="ukClose.lines" :actions="ukClose.actions" />
+    <ClosingBand :lines="ukClose.lines" />
   </div>
 </template>
 

@@ -16,13 +16,13 @@ export const aboutHero = {
 // Every figure here is from the approved copy (Pricing v4, Offices v8, Meeting rooms v5, Location v9)
 export const aboutFacts = [
   { label: 'Address', value: 'Wembley Square, Solan Rd, Gardens, Cape Town, 8001' },
-  { label: 'Dedicated desks', value: '£174.12 (R3,870.00) a month, excl. VAT' },
+  { label: 'Hot desks', value: '£150 a month, excl. VAT' },
+  { label: 'Dedicated desks', value: '£200 a month, excl. VAT' },
   { label: 'Coworking desks', value: '46, in the one open-plan area' },
   { label: 'Private offices', value: '9, from 6 to 42 desks' },
   { label: 'Meeting rooms', value: '6, quoted on request' },
   { label: 'Access', value: 'Members 24 hours a day, every day, with an access tag' },
   { label: 'Staff on site', value: '7am to 7pm on weekdays' },
-  { label: 'Billing', value: 'GBP, USD, EUR or ZAR' },
   { label: 'Power', value: 'Backup power and backup internet' },
   { label: 'Google rating', value: '4.6' },
 ]

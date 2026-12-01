@@ -39,8 +39,8 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
 - [ ] The CTA section design the marketing team discussed on the DigitalOcean build (the closing band from the
       design canvas stands in for now)
 - [ ] "Coworking" in the menu: placed for now, linking to the dedicated desks plan on Pricing
-- [ ] Prices: the Notion task says "£ only"; the approved copy shows rand beside pounds, which the site follows
-- [ ] Contact form fields and tabs (the wireframe has a set)
+- [x] Prices: every price in pounds, excluding VAT, no rand, no office prices (Michael's feedback, matched 2026-12-01)
+- [ ] Contact form: one normal form now (2026-12-01), not four tabs: which fields stay
 - [ ] The open QA points in the approved copy for Offices, Pricing, Meeting rooms and Location
 - [ ] The real Google Maps link
 - [ ] Copy for the pages that have none yet: Home, About, FAQ, Contact, International Teams, UK, Offshore team cost, Office cost guide
@@ -75,6 +75,25 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
       the open FAQ "?" readable on white; a share image, title and alt text per page; currency switch GBP and ZAR;
       sentence-case buttons; a photo per hero; balanced partner logos; contrast, phone format and office card fixes
 
+## Next (decided 2026-12-01)
+
+- [ ] **Two buttons only, in the code:** every `Btn` says "Book a tour" or "Check availability"; everything else
+      becomes a `TextLink`. Rename the `data-cta` names to match (for example `hero_check_availability`)
+- [ ] **Tour page** (address to confirm, for example `/book-a-tour`): the Calendly booking embedded, noindex
+      thank-you state, GA4 event; every "Book a tour" points here. Needs the Calendly link (see `_context/06`)
+- [ ] **Contact page as one form:** drop the four tabs; every "Check availability" points here. Decide whether the
+      page someone came from (office, desk, room) still fills a "What are you after?" field
+- [x] **Home to match the board** (built 2026-12-01, not pushed yet): no fact strip above "More than just desks";
+      who works here (ruled rows), the full-width international band with the strip light edge to edge under it,
+      how moving in works, meeting rooms (option D), location with the drawn map; Home's buttons and the closing
+      band say only "Book a tour" / "Check availability" (both still go to the contact page until the tour page
+      exists)
+- [ ] **Hot desk details:** points, badge and the "What's included" column are `[to confirm]` (Alex; Michael's OQ-01).
+      The card shows £150 a month, excl. VAT, and Check availability only
+- [ ] **Coworking page** (`/coworking`): drawn on the canvas, not built
+- [x] Partner logos off the site; new plans and prices (hot desk, dedicated desk, office space custom), pounds only,
+      no currency switch (2026-12-01, not pushed yet)
+
 ## Build order
 
 0. **Git and design foundation:** put v2 in the repo (done 2026-11-20); add `PROJECT_STATE.md`; swap in the black
@@ -87,16 +106,19 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
 2. **Offices:** rebuild to the approved copy, in the wireframe's order (nine office blocks with anchors, what
    every office includes, moving in, companies abroad, questions, closing CTA)
 3. **Pricing:** rebuild to the approved copy (three plans, what's included, terms in plain words, questions) and
-   the display-only GBP / ZAR / USD switch (USD at a confirmed, dated rate). No floor plan for now
+   ~~the display-only GBP / ZAR / USD switch~~ (dropped 2026-12-01: pounds only). No floor plan for now
 4. **Meeting rooms:** build from the approved copy (six rooms, members, non-members, what's in every room, questions)
 5. **Location:** build from the approved copy (map, getting here, around the square, inside the space, hours,
    contact), LocalBusiness schema
-6. **Contact:** four tabs (tour in person, video walkthrough, get a quote, ask a question), pre-selected by link
+6. **Contact:** (changing, 2026-12-01: one normal form behind "Check availability", and a separate tour page with
+   Calendly behind "Book a tour"; see "Next" above.) Built as four tabs (tour in person, video walkthrough, get a
+   quote, ask a question), pre-selected by link
    (`?for=office&ref=lekker`); `/api/contact` → n8n → Close and Gravity Forms; spam protection (honeypot, maybe
    Cloudflare Turnstile); GA4 events on submit; noindex thank-you state
-7. **Home:** the wireframe's structure in the new design: split hero with the video (heading left, video in the
-   logo square), key facts, why teams work here, what you can rent, offices, location with the map, reviews, the
-   three newest blog posts, four questions, closing band; finish when its approved copy arrives
+7. **Home:** the section order on the `HomeBW` board (listed in `_context/03-pages.md`, Home, 2026-12-01): hero,
+   More than just desks (no fact strip), who works here, international callout (full-width white band), plans,
+   offices, how moving in works, meeting rooms (option D), location with the map, reviews, the three newest blog
+   posts, questions, closing band; finish when its approved copy arrives
 8. **About**, **FAQ**: built from the live and approved copy; finish when their own copy arrives
 9. **International Teams**, **UK**, **Offshore team cost**: when copy and figures arrive
 10. **Office cost guide** (Article schema): when copy arrives
@@ -144,12 +166,16 @@ Each item fills a hidden block or settles a question; the data file is named so 
 - [ ] **Meeting rooms**: which photo is which room. img-5124, img-5150, img-5153 and img-5170 in `public/images/photos`
       look like the rooms; the cards use three stand-ins (capacities stay unpublished, as approved)
 - [ ] **Location**: a photo of Table Mountain from the space (the fourth photo in "Around Wembley Square")
-- [ ] **Billing currencies**: the copy still says "GBP, USD, ZAR or EUR" (Pricing, Offices, International, About,
-      FAQ answers). The display switch is now GBP and ZAR: keep the billing line, or bill in GBP and ZAR only?
-- [ ] **Offices FAQ "Is parking included?"** gives rand first (R2,150 (£96.74)); FAQ text is word for word, so it
-      stays until the copy owner swaps it to £ first like everywhere else
-- [ ] **Offices "How moving in works"**: the approved line "We do not have a walkthrough video" now reads "You can
-      also book a video walkthrough" (Jesse, 2026-11-20): tell the copy owner
+- [ ] **Approved copy out of date (2026-12-01):** the Pricing, Offices and About Docs still say "no hot-desking, no
+      day passes" and give the old desk price; the site now follows Alex's new prices. Tell the copy owner
+- [x] **Billing currencies**: every "GBP, USD, EUR or ZAR" line and the "Can I pay in rands?" question are off the
+      site (Michael's SW-05, 2026-12-01)
+- [x] **Offices FAQ "Is parking included?"**: the rand is gone, "£96.74 a month excluding VAT" (SW-05, 2026-12-01)
+- [ ] **Offices FAQ "How much does a private office in Gardens cost?"** (Offices and FAQ pages) still lists every
+      office price: without them the answer is empty, and Michael's rules say stop and report rather than write new
+      copy (SW-07 "needs copy")
+- [x] **Video walkthroughs** are off the site (Michael's SW-04, 2026-12-01): no Contact tab, no walkthrough buttons,
+      and step 1 of "How moving in works" ends after "at your earliest convenience." Tell the copy owner
 - [ ] **Social profiles** (Instagram, LinkedIn, Google Business) for the footer and the schema's sameAs
 - [ ] **The real Google listing link**, so "Read all reviews" goes to Google instead of the About page
 

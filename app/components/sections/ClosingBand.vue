@@ -12,12 +12,15 @@ const props = withDefaults(
     /** A short line under the heading (from a page's approved copy) */
     text?: string
     actions?: { label: string; to: string; cta?: string; variant?: 'white' | 'ghost' }[]
+    /** A text link under the buttons ("Email us" by default) */
+    link?: { label: string; to: string; cta?: string }
   }>(),
   {},
 )
 const label = computed(() => props.label ?? closingBand.label)
 const lines = computed(() => props.lines ?? closingBand.lines)
 const actions = computed(() => props.actions ?? closingBand.actions)
+const link = computed(() => props.link ?? closingBand.link)
 </script>
 
 <template>
@@ -35,6 +38,7 @@ const actions = computed(() => props.actions ?? closingBand.actions)
         <div class="row r-btns band__btns">
           <Btn v-for="a in actions" :key="a.label" :to="a.to" :variant="a.variant ?? 'white'" :cta="a.cta">{{ a.label }}</Btn>
         </div>
+        <div v-if="link" class="r-btns"><TextLink :to="link.to" light :cta="link.cta">{{ link.label }}</TextLink></div>
       </div>
     </div>
   </section>
