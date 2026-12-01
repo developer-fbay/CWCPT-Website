@@ -5,7 +5,10 @@ import { Comment } from 'vue'
  * Top of every inner page, in the logo's layout: a photo square crossed by the white mountain line on the left,
  * breadcrumbs, the heavy H1 ending in a lit full stop, lead text, buttons and the Google rating on the right.
  * Slots: default (lead), `actions`, `after` (anything under the buttons). `compactMobile` drops the photo square
- * on phones and tablets, so a page whose job is below the hero (Contact) gets there sooner.
+ * on phones and tablets, so a page whose job is below the hero (Contact) gets there sooner. `framed`: the photo in
+ * a thick white frame with the logo's white square and black mountain line on its bottom-left corner (LogoSections
+ * board, 02-design-system "No strip light frames on photos"). For one hero only, so it stays special; not in use
+ * since the contact page went back to its original layout (2026-12-01).
  */
 const slots = useSlots()
 // A lead slot whose only child is switched off (v-if) renders nothing, so it leaves no gap
@@ -17,6 +20,7 @@ withDefaults(
     image?: { src: string; alt: string; srcset?: string }
     rating?: boolean
     compactMobile?: boolean
+    framed?: boolean
   }>(),
   {
     image: () => ({
@@ -29,9 +33,17 @@ withDefaults(
 </script>
 
 <template>
-  <section class="ph" :class="{ 'ph--compact': compactMobile }" data-rv>
+  <section class="ph" :class="{ 'ph--compact': compactMobile, 'ph--framed': framed }" data-rv>
     <div class="wrap ph__grid">
-      <div class="ph__sq r-media">
+      <!-- The photo rises in inside the frame; the frame and its corner square fade in whole (a clip on the frame
+           would cut off the square, which sticks out past it) -->
+      <div v-if="framed" class="ph__frame r-body">
+        <div class="ph__photo r-media">
+          <img :src="image.src" :srcset="image.srcset" sizes="(max-width: 960px) 90vw, 400px" :alt="image.alt" width="400" height="400" fetchpriority="high">
+        </div>
+        <span class="ph__corner" aria-hidden="true"><span class="line-mask ph__corner-line" /></span>
+      </div>
+      <div v-else class="ph__sq r-media">
         <img :src="image.src" :srcset="image.srcset" sizes="(max-width: 960px) 90vw, 400px" :alt="image.alt" width="400" height="400" fetchpriority="high">
         <div class="line-mask ph__line" aria-hidden="true" />
       </div>
@@ -62,9 +74,19 @@ withDefaults(
 .ph__line { position: absolute; left: -0.5%; top: 0.5%; width: 101%; height: 101%; }
 .ph__text { display: flex; flex-direction: column; gap: clamp(14px, 2.6vh, 20px); min-width: 0; }
 .ph__lead { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+/* Framed: a thick white frame (soft outside; the photo square inside, as the frame is wider than the corner
+   radius), and the logo's square on the bottom-left corner, sticking out past the frame. Never rounded: it is the
+   logo's square. */
+.ph__frame { position: relative; aspect-ratio: 1 / 1; padding: 14px; border-radius: var(--radius); background: var(--white); }
+.ph__photo { width: 100%; height: 100%; overflow: hidden; background: var(--line-dark); }
+.ph__photo img { width: 100%; height: 100%; object-fit: cover; }
+.ph__corner { position: absolute; left: -6%; bottom: -6%; width: 25%; aspect-ratio: 1 / 1; overflow: hidden; background: var(--white); }
+.ph__corner-line { position: absolute; left: -2%; top: 2%; width: 104%; height: 104%; background-color: var(--black); }
 @media (max-width: 960px) {
   .ph__grid { grid-template-columns: 1fr; }
   .ph__sq { max-width: 420px; }
-  .ph--compact .ph__sq { display: none; }
+  .ph--compact .ph__sq, .ph--compact .ph__frame { display: none; }
+  /* The corner square stays inside the page margin on narrow screens */
+  .ph__frame { max-width: 420px; margin: 0 0 6% 6%; }
 }
 </style>

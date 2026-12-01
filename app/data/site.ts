@@ -1,4 +1,6 @@
 // Site-wide content: one place for the business facts, menu, footer and contact details.
+import { tourHref } from './tour'
+
 // Facts from the approved copy (Location v9, Offices v8, Pricing v4); anything unconfirmed stays in [brackets].
 export const site = {
   name: 'Co Work Cape Town',
@@ -16,7 +18,6 @@ export const site = {
   hours: {
     members: 'Members: 24 hours a day, every day, with an access tag.',
     staff: 'Staff on site: 7am to 7pm on weekdays.',
-    tours: 'Tours 7am to 7pm',
   },
   rating: '4.6',
   // The logo from the live site's media library (`npm run images`). White for black, black for white.
@@ -66,7 +67,7 @@ export const footerColumns = [
     title: 'Visit',
     links: [
       { label: 'Location and parking', to: '/location' },
-      { label: 'Book a tour', to: '/contact-us?for=tour' },
+      { label: 'Book a tour', to: tourHref },
       { label: 'Contact', to: '/contact-us' },
     ],
   },
@@ -84,14 +85,12 @@ export const footerColumns = [
 // The 404 page. The message shows once it is written.
 export const notFound = { message: '[404 message from the approved copy.]' }
 
-// The closing band at the bottom of most pages (design canvas, HomeBW). Buttons say only "Book a tour" or "Check
-// availability" (2026-12-01); "Email us" is a text link under them.
+// The closing band at the bottom of most pages (design canvas, HomeBW). Two actions only, "Book a tour" and "Check
+// availability"; no tour hours and no "Email us" (Michael's SW-12, SW-16, 2026-12-01).
 export const closingBand = {
-  label: site.hours.tours,
   lines: ['Book', 'your desk'],
   actions: [
-    { label: 'Book a tour', to: '/contact-us?for=tour', cta: 'band_book_tour' },
+    { label: 'Book a tour', to: tourHref, cta: 'band_book_tour' },
     { label: 'Check availability', to: '/contact-us', cta: 'band_check_availability', variant: 'ghost' as const },
   ],
-  link: { label: 'Email us', to: `mailto:${site.email}`, cta: 'band_email' },
 }

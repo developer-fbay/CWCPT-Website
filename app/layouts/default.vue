@@ -16,6 +16,8 @@ onMounted(() => {
       <slot />
     </main>
     <AppFooter />
+    <!-- The Calendly tour popup (data/tour.ts); with no Calendly link yet it only opens as a preview -->
+    <ClientOnly><TourBooking /></ClientOnly>
     <LazyFoldGuides v-if="folds" />
   </div>
 </template>

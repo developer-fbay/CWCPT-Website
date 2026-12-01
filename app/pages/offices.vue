@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { abroad, movingIn, officeFacts, officeFaqs, officeIncludes, offices, officesClose, officesHero, officesIntro, officesSeo } from '~/data/offices'
+import { abroad, movingIn, officeFaqs, officeIncludes, offices, officesClose, officesHero, officesIntro, officesSeo } from '~/data/offices'
 
 const crumbs = [{ label: 'Home', to: '/' }, { label: 'Offices' }]
 usePageSeo({ ...officesSeo, path: '/offices', breadcrumbs: crumbs, faqs: officeFaqs, image: officesHero.image.src.replace('-800', '-1600') })
@@ -17,25 +17,21 @@ const setView = (v: 'grid' | 'list') => { switched.value = true; view.value = v 
       <p v-for="p in officesHero.paragraphs" :key="p">{{ p }}</p>
       <template #actions>
         <Btn to="/contact-us?for=office" cta="offices_hero_check_availability">Check availability</Btn>
-        <Btn to="/contact-us?for=tour" variant="ghost" cta="offices_hero_tour">Book a tour</Btn>
       </template>
     </PageHero>
 
-    <section class="facts-band" data-rv aria-label="The offices at a glance">
-      <div class="wrap"><Facts :items="officeFacts" variant="spec" /></div>
-    </section>
 
     <!-- The nine offices, on white: jump chips and the grid / list switch, then one card or one row per office
          (one address, nine anchors). #the-offices is where the Pricing card's link lands. -->
     <section class="sec on-white" data-rv aria-labelledby="nine-h">
       <div id="the-offices" class="wrap stack-lg offices-at">
         <div class="sec-top">
-          <SectionHeading id="nine-h" label="The nine offices" :lines="[officesIntro.heading]" size="h3" />
+          <SectionHeading id="nine-h" label="The offices" :lines="[officesIntro.heading]" size="h3" />
           <p class="lead r-body">{{ officesIntro.text }}</p>
         </div>
         <div class="office-bar r-body">
           <nav aria-label="Jump to an office" class="chips">
-            <a v-for="o in offices" :key="o.anchor" :href="`#${o.anchor}`" class="chip" :class="{ 'is-let': o.status === 'let' }">
+            <a v-for="o in offices" :key="o.anchor" :href="`#${o.anchor}`" class="chip">
               {{ o.name }} <small>· {{ o.chip }}</small>
             </a>
           </nav>
@@ -53,13 +49,12 @@ const setView = (v: 'grid' | 'list') => { switched.value = true; view.value = v 
           </div>
         </div>
         <div v-if="view === 'grid'" class="cards" :class="{ 'is-now': switched }">
-          <!-- Gatsby gets the reversed (black) card: the biggest office, the way the featured plan is reversed -->
-          <OfficeCard v-for="(o, i) in offices" :key="o.anchor" :office="o" :featured="o.anchor === 'gatsby'" class="r-item" :style="{ '--i': i % 3 }" />
+          <!-- Every office card looks the same (Jesse, 2026-12-01: no reversed black card for Gatsby) -->
+          <OfficeCard v-for="(o, i) in offices" :key="o.anchor" :office="o" class="r-item" :style="{ '--i': i % 3 }" />
         </div>
         <div v-else class="olist is-now">
           <OfficeRow v-for="o in offices" :key="o.anchor" :office="o" />
         </div>
-        <p class="cap">{{ officesIntro.footnote }}</p>
       </div>
     </section>
 
@@ -111,7 +106,6 @@ const setView = (v: 'grid' | 'list') => { switched.value = true; view.value = v 
 <style scoped>
 .stack { display: flex; flex-direction: column; gap: 26px; }
 .stack-lg { display: flex; flex-direction: column; gap: 40px; }
-.facts-band { padding-bottom: clamp(48px, 6vw, 72px); }
 .offices-at { scroll-margin-top: calc(var(--header-h) + 24px); }
 .office-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 32px; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }

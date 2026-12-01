@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tourHref } from '~/data/tour'
 import type { BlogPost } from '~/data/types'
 
 // One template for every post (wireframe BlogPost): built for reading. One column of about 70 characters on one
@@ -51,7 +52,7 @@ async function copyLink() {
     <div class="bar" :class="{ 'bar--on': barOn }" aria-hidden="true">
       <div class="wrap bar__inner">
         <span class="bar__t">{{ p.title }}</span>
-        <Btn to="/contact-us?for=tour" sm cta="blog_bar_tour">Book a tour</Btn>
+        <Btn :to="tourHref" sm cta="blog_bar_tour">Book a tour</Btn>
       </div>
       <span class="bar__p" :style="{ transform: `scaleX(${progress})` }" />
     </div>

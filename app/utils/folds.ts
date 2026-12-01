@@ -15,3 +15,21 @@ export function devFlagWanted(name: string): boolean {
 }
 
 export const foldsWanted = () => devFlagWanted('folds')
+
+/**
+ * The tour popup with a dummy calendar (components/ui/CalendlyPreview.vue), to see it before the Calendly link is set
+ * (data/tour.ts). On by default on the local dev server (?tourpreview=off turns it off for the tab); on the live site
+ * only for a tab opened with ?tourpreview, so visitors keep getting the contact form until Calendly is ready.
+ */
+export function tourPreviewWanted(): boolean {
+  const key = 'cwcpt-tourpreview'
+  const q = new URLSearchParams(location.search).get('tourpreview')
+  try {
+    if (q === 'off') sessionStorage.setItem(key, 'off')
+    else if (q !== null) sessionStorage.setItem(key, 'on')
+    const v = sessionStorage.getItem(key)
+    return v ? v === 'on' : import.meta.dev
+  } catch {
+    return q !== null ? q !== 'off' : import.meta.dev
+  }
+}

@@ -24,11 +24,12 @@ defineProps<{ items: { icon: string; label: string }[]; onWhite?: boolean; grid?
 /* B: a ruled grid, no cards */
 .rgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-mid); }
 .rgrid__cell {
-  display: flex; flex-direction: column; gap: 18px; padding: 26px 24px 28px;
+  display: flex; flex-direction: column; gap: 12px; padding: 26px 24px 28px;
   border-bottom: 1px solid var(--line-mid); border-left: 1px solid var(--line-mid);
 }
 .rgrid__cell:nth-child(4n + 1) { border-left: 0; padding-left: 0; }
-.rgrid__cell .ic { width: 32px; height: 32px; }
+/* Icons 6px bigger (2026-12-01), the gap under them 6px smaller, so the grid keeps its height */
+.rgrid__cell .ic { width: 38px; height: 38px; }
 .rgrid__cell p { font-size: var(--fs-lead); font-weight: 800; line-height: 1.3; }
 
 @media (max-width: 960px) {

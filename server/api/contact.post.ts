@@ -1,7 +1,10 @@
 // Contact form: the browser posts here, and this forwards to n8n (workflow "CWCPT Website Contact Form"), which
 // creates the lead in Close and posts to Slack. The webhook address and secret never reach the browser.
 // NUXT_N8N_CONTACT_WEBHOOK = the workflow's Production URL; NUXT_N8N_WEBHOOK_SECRET = its x-cwcpt-secret value.
-const FIELDS = ['tab', 'tabLabel', 'name', 'company', 'email', 'phone', 'country', 'looking', 'people', 'start', 'slot', 'message', 'ref'] as const
+// Where the visit came from (2026-12-01): campaign tags, the ad click id (Google, Meta or LinkedIn), the landing page
+// and the referring site, so n8n can write each lead's source into Close
+const FIELDS = ['tab', 'tabLabel', 'name', 'company', 'email', 'phone', 'country', 'looking', 'people', 'start', 'slot', 'message', 'ref',
+  'utmSource', 'utmMedium', 'utmCampaign', 'clickId', 'landing', 'referrer'] as const
 
 export default defineEventHandler(async (event) => {
   const { n8nContactWebhook, n8nWebhookSecret } = useRuntimeConfig(event)

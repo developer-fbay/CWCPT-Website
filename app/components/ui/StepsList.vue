@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** Numbered steps under a thick rule. `cards`: each step in a thin-outlined card, three across (HomeBW, "How moving
  * in works", 2026-12-01). */
-defineProps<{ steps: { title: string; text: string }[]; cards?: boolean }>()
+defineProps<{ steps: { title: string; text?: string }[]; cards?: boolean }>()
 </script>
 
 <template>
@@ -9,7 +9,7 @@ defineProps<{ steps: { title: string; text: string }[]; cards?: boolean }>()
     <li v-for="(s, i) in steps" :key="s.title" class="step r-item" :style="{ '--i': i }">
       <span class="mono step-n" aria-hidden="true">{{ i + 1 }}</span>
       <h3 class="mono" :class="cards ? 'steps__card-h' : 'h3'">{{ s.title }}</h3>
-      <p class="steps__text">{{ s.text }}</p>
+      <p v-if="s.text" class="steps__text">{{ s.text }}</p>
     </li>
   </ol>
 </template>

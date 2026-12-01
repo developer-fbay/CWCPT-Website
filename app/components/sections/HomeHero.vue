@@ -26,7 +26,7 @@ import { hero } from '~/data/home'
           </span>
         </p>
         <p class="hh__rot r-body"><span class="hh__is">{{ hero.rotatingPrefix }}</span><RotatingWords :words="hero.rotatingWords" /></p>
-        <p class="lead muted hh__intro r-body">{{ hero.intro }}</p>
+        <p v-if="filled(hero.intro)" class="lead muted hh__intro r-body">{{ hero.intro }}</p>
         <div class="row r-btns hh__btns">
           <Btn v-for="a in hero.actions" :key="a.label" :to="a.to" :variant="a.variant" :cta="a.cta">{{ a.label }}</Btn>
           <Rating class="hh__rating" />

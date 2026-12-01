@@ -46,10 +46,41 @@ DigitalOcean App Platform, from this repo's `main` (decided with Codi, 2026-11-2
 | Node | 22 or newer, from `engines` in `package.json` (builds tested on Node 24) |
 | Env, run time (encrypted) | `NUXT_N8N_CONTACT_WEBHOOK`: the **Production URL** (`/webhook/`, not `/webhook-test/`) of the n8n workflow "CWCPT Website Contact Form"; `NUXT_N8N_WEBHOOK_SECRET`: the value of that workflow's `x-cwcpt-secret` Header Auth credential (and the Supabase ones if used) |
 
-The form posts to `/api/contact`, which sends n8n a JSON body (`tab`, `tabLabel`, `name`, `company`, `email`, `phone`,
-`country`, `looking`, `people`, `start`, `slot`, `message`, `ref`, `consent`, `page`, `receivedAt`) with the header
+The form (`ContactForm`, one form, no tabs) posts to `/api/contact`, which sends n8n a JSON body (`tab`, `tabLabel`,
+`name`, `company`, `email`, `phone`, `country`, `looking`, `people`, `start`, `slot`, `message`, `ref`, `consent`,
+`page`, `receivedAt`, and where the visit came from: `utmSource`, `utmMedium`, `utmCampaign`, `clickId` (Google,
+Meta or LinkedIn ad click), `landing`, `referrer`) with the header
 `x-cwcpt-secret`. If n8n refuses or doesn't answer within 10 seconds, the visitor sees "The form could not be sent"
-and the reason goes to the runtime log (403: the secrets differ; 404: the workflow isn't published).
+and the reason goes to the runtime log (403: the secrets differ; 404: the workflow isn't published). `tab` is
+`quote` for "Check availability" and `tour` for a tour request (`?for=tour`, with `slot`).
+
+## Tracking
+
+Every conversion step goes to `window.dataLayer` (`app/utils/track.ts`), ready for Google Tag Manager. GTM and
+GA4 are not installed yet (PLAN.md, launch: loaded after cookie consent); events wait in the data layer until then.
+Each event carries `page_path`.
+
+| Event | When | Parameters | In GA4 |
+|---|---|---|---|
+| `tour_open` | "Book a tour" clicked, Calendly popup opens | `cta`, `ref` | Funnel step |
+| `tour_view` | The Calendly booking has loaded in the popup | `cta`, `ref` | Funnel step |
+| `tour_time_selected` | A day and time picked in Calendly | `cta`, `ref` | Funnel step |
+| `tour_booked` | Booking confirmed in Calendly | `cta`, `ref` | **Key event** |
+| `contact_form_start` | First field of the contact form touched | `form_type`, `ref` | Funnel step |
+| `contact_form_submitted` | Form sent (n8n said yes) | `form_type` (`availability` or `tour_request`), `looking`, `ref` | **Key event** |
+| `contact_form_error` | Form could not be sent | `form_type`, `error` | Diagnostics |
+
+`cta` is the button's `data-cta` name (every `Btn` and `TextLink` has one: `header_book_tour`, `office_yebo_book_tour`,
+`band_book_tour`...), `ref` the office or room. GTM setup: one Custom Event trigger per event name, a GA4 event tag
+passing the parameters, and `tour_booked` and `contact_form_submitted` marked as key events in GA4 (and imported
+into Google Ads if ads run). Clicks on any button can also be counted in GTM by `data-cta`.
+
+The Calendly booking runs in an iframe, so the page can't see into it. Calendly reports from inside it (window
+messages from `https://calendly.com`), and `TourBooking.vue` turns those into the `tour_` events. The visit's
+campaign tags go to Calendly as `utm_` parameters (`utm_content` = the button, `utm_term` = the office or room), so
+every booking in Calendly shows its source. For a record that doesn't depend on the browser (ad blockers, people
+who close the tab early), Calendly's webhook (`invitee.created`, paid plans) can post each booking to n8n, which
+writes it to Close and Slack the same way as the contact form.
 
 `NUXT_PUBLIC_SITE_URL` defaults to `https://coworkcapetown.com`. Leave it, even on the preview: canonicals and
 the sitemap must name the real address, never the `*.ondigitalocean.app` one. Pushing to `main` deploys, so run
@@ -102,6 +133,19 @@ in markdown, commit and push. The file name is the address (`/blog/your-post-add
   `SLACK` set how strongly). It never pulls a slow scroll back, and it is off on phones and for visitors who turn
   animations off. To turn it on for everyone, remove its two `return` lines at the top.
 - British English, no em dashes. Members use "tags", not "access cards". Review and FAQ text word for word.
+- Buttons say only two things. "Book a tour" opens a Calendly popup over the page (`TourBooking.vue`) once
+  `calendlyUrl` is set in `app/data/tour.ts`; there is no tour page. Every tour link points at `/contact-us?for=tour`
+  (the contact form as a tour request, with a day-and-time field): that is where it goes until Calendly is set, and
+  the fallback for Ctrl or Cmd clicks and for visitors without JavaScript. The old `/book-a-tour` address redirects
+  there. To see the popup before the Calendly link exists: on the dev server it opens with a dummy calendar
+  (`CalendlyPreview`; `?tourpreview=off` turns that off), and on the live site add `?tourpreview` to the address.
+  Previews are never tracked. "Check availability" opens `/contact-us`: the page hero, then the details on the left and one form (no
+  tabs) on the right, the whole form section on one laptop screen; `?for=desk|office|room` fills in "What are you looking at?" and `&ref=` names the office or room.
+- No tour hours anywhere (tour times will come from the booking), no office count ("nine"), no "Available" or
+  "Let" on offices, and the closing band carries only its two buttons (Michael's SW-12 and SW-14 to SW-16).
+  Anything else is a text link.
+- `PageHero framed` puts the photo in a thick white frame with the logo's square on its bottom-left corner. Use it
+  on one page only, so it stays special (not in use at the moment).
 - Every price in pounds, excluding VAT: no rand figures, no billing-currency lines, no currency switch, and no office
   prices (offices are quoted per office; the figures stay in `app/data/offices.ts` but are never shown).
 - Heading, figure and text sizes come from the `--fs-*` tokens, never a typed size (rules: one scale from the H1). Hero sizes follow the window's height too, so

@@ -2,12 +2,11 @@
 import type { Office } from '~/data/offices'
 
 /**
- * One office: photo (zooms inside its frame), heavy name, "Available" with the light bar or a plain "Let",
- * a detail table (desks or people, price with rand beside), the one line from the approved copy, buttons.
- * Let offices are greyed. No price on the card: offices are quoted per office (SW-07, 2026-12-01). `featured` = reversed (black with a white outline).
+ * One office: photo (zooms inside its frame), heavy name, how many desks or people, and Check availability. Every
+ * card the same, nothing else (Michael's OFF-09, OFF-10, 2026-12-01: no description, no tour link). No price (offices are quoted per office, SW-07) and no "Available" or "Let" (availability changes,
+ * SW-15; Michael, 2026-12-01). `featured` = reversed (black with a white outline).
  */
-const props = defineProps<{ office: Office; featured?: boolean }>()
-const let_ = computed(() => props.office.status === 'let')
+defineProps<{ office: Office; featured?: boolean }>()
 </script>
 
 <template>
@@ -22,28 +21,17 @@ const let_ = computed(() => props.office.status === 'let')
         height="600"
         loading="lazy"
         decoding="async"
-        :class="{ 'oc__img--let': let_ }"
       >
     </div>
     <div class="oc__body">
       <div class="oc__top">
         <h3 class="mono oc__name">{{ office.name }}</h3>
-        <Tag v-if="let_" variant="line">Let</Tag>
-        <Tag v-else :variant="featured ? 'line' : 'solid-dark'" bar>Available</Tag>
       </div>
       <dl class="dt">
         <dt>{{ office.sizeLabel }}</dt><dd>{{ office.size }}</dd>
       </dl>
-      <p class="oc__line">{{ office.line }}</p>
-      <!-- The tour link sits with the text, so every card's button lines up at the bottom -->
-      <TextLink v-if="office.tourLink && !let_" :to="`/contact-us?for=tour&ref=${office.anchor}`" :light="featured" class="oc__tour">Book a tour</TextLink>
       <div class="row oc__actions">
-        <template v-if="let_">
-          <Btn :to="`/contact-us?for=office&ref=${office.anchor}`" :variant="featured ? 'ghost' : 'ghost-dark'" sm :cta="`office_${office.anchor}_waitlist`">Check availability</Btn>
-        </template>
-        <template v-else>
-          <Btn :to="`/contact-us?for=office&ref=${office.anchor}`" :variant="featured ? 'white' : 'black'" sm :cta="`office_${office.anchor}_quote`">{{ office.quoteLabel }}</Btn>
-        </template>
+        <Btn :to="`/contact-us?for=office&ref=${office.anchor}`" :variant="featured ? 'white' : 'black'" sm :cta="`office_${office.anchor}_check_availability`">{{ office.quoteLabel }}</Btn>
       </div>
     </div>
   </article>
@@ -52,13 +40,9 @@ const let_ = computed(() => props.office.status === 'let')
 <style scoped>
 .oc { display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 24px); }
 .oc__img { height: var(--card-img); border-radius: var(--radius); }
-.oc__img--let { filter: grayscale(1) contrast(1.05); }
 .oc__body { padding: 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .oc__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .oc__name { font-size: var(--fs-card); }
-.oc__line { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
-.card-b .oc__line { color: #cfcfcf; }
-.oc__tour { align-self: flex-start; }
 .oc__actions { margin-top: auto; }
 .nowrap { white-space: nowrap; }
 </style>

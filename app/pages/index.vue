@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { features, homeFacts, homeFaqs, homeRooms, homeSeo, intlCallout, locationTeaser, officesLead, roomsLayout, whoLayout, whoWorks, whyLayout, whyLead, whyShowHeading } from '~/data/home'
-import { movingIn, offices } from '~/data/offices'
+import { tourHref } from '~/data/tour'
+import { features, homeFacts, homeFaqs, homeRooms, homeSeo, homeSteps, intlCallout, locationTeaser, officesLead, roomsLayout, whoLayout, whoWorks, whyLayout, whyLead, whyShowHeading } from '~/data/home'
+import { offices } from '~/data/offices'
 import { rooms } from '~/data/meetingRooms'
 import { plans, plansHomeLead } from '~/data/plans'
 import { reviewPhotos, reviews } from '~/data/reviews'
@@ -23,8 +24,6 @@ usePageSeo({
 
 const { data: posts } = await useFetch('/api/blog', { key: 'blog-latest', transform: (p: BlogCard[]) => p.slice(0, 3) })
 const isHidden = useHiddenPages()
-// Meeting rooms, layout E: the picked room's line shows under the pills (the first room to start with)
-const pickedRoom = ref(0)
 
 const officePhotos = [
   photo('photos', 'aweh-office-5519', 'Aweh, a private office at Co Work Cape Town'),
@@ -121,7 +120,6 @@ const officePhotos = [
     <section class="intl on-white" data-rv aria-labelledby="intl-h">
       <div class="wrap intl__grid">
         <div class="intl__text">
-          <Tag variant="solid-dark" bar class="r-label">{{ intlCallout.tag }}</Tag>
           <h2 id="intl-h" class="mono h3 r-body">{{ intlCallout.heading }}</h2>
           <p class="intl__p r-body">{{ intlCallout.text }}</p>
         </div>
@@ -132,9 +130,8 @@ const officePhotos = [
       </div>
     </section>
 
-    <!-- Plans, under the sagging strip light, which runs edge to edge -->
+    <!-- Plans (no strip light above them since 2026-12-01) -->
     <section class="plans-sec" data-rv aria-labelledby="plans-h">
-      <div class="plans-sl"><StripLight shape="sag" /></div>
       <div class="wrap">
         <!-- A narrower block than the page (Jesse, 2026-12-01: smaller cards); the heading row keeps "Full pricing"
              on the cards' right edge -->
@@ -151,7 +148,7 @@ const officePhotos = [
       </div>
     </section>
 
-    <!-- The nine offices, on white, under the mountain bracket (trial) -->
+    <!-- The offices, on white, under the mountain bracket (trial). No count and no let status (SW-14, SW-15) -->
     <section class="sec on-white" data-rv aria-labelledby="offices-h">
       <div class="wrap offices__grid">
         <div class="stack">
@@ -159,7 +156,7 @@ const officePhotos = [
             <p class="label r-label">Private offices</p>
             <h2 id="offices-h" class="mono h2 bracket">
               <span class="bracket__sl" aria-hidden="true"><StripLight shape="bracket" white /></span>
-              <span class="mask"><span style="--l: 0">The nine</span></span>
+              <span class="mask"><span style="--l: 0">The</span></span>
               <span class="mask"><span style="--l: 1">offices<span class="dot">.</span></span></span>
             </h2>
           </div>
@@ -170,9 +167,8 @@ const officePhotos = [
               :key="o.anchor"
               :to="`/offices#${o.anchor}`"
               class="chip r-item"
-              :class="{ 'is-let': o.status === 'let' }"
               :style="{ '--i': i }"
-            >{{ o.name }} <small>{{ o.status === 'let' ? 'let' : o.chip }}</small></NuxtLink>
+            >{{ o.name }} <small>{{ o.chip }}</small></NuxtLink>
           </div>
           <!-- Shows once the cost guide is written (hiddenPages) -->
           <div v-if="!isHidden('/office-cost-cape-town')" class="r-body">
@@ -195,38 +191,32 @@ const officePhotos = [
     <section class="moving" data-rv aria-labelledby="moving-h">
       <div class="wrap stack-lg">
         <div class="sec-top">
-          <SectionHeading id="moving-h" label="Three steps" :lines="movingIn.heading" />
+          <SectionHeading id="moving-h" :label="homeSteps.label" :lines="homeSteps.heading" />
           <div class="row r-btns moving__btns">
-            <Btn to="/contact-us?for=tour" cta="moving_book_tour">Book a tour</Btn>
+            <Btn :to="tourHref" cta="moving_book_tour">Book a tour</Btn>
             <Btn to="/contact-us?for=office" variant="ghost" cta="moving_check_availability">Check availability</Btn>
           </div>
         </div>
-        <StepsList :steps="movingIn.steps" cards />
+        <StepsList :steps="homeSteps.steps" cards />
       </div>
     </section>
 
-    <!-- The six meeting rooms, MeetingRoomsOptions E: like the offices section. Words, the room pills and buttons on
-         the left, the photo on the right; picking a pill shows that room's line in the box under the pills. -->
+    <!-- Meeting rooms, MeetingRoomsOptions E: like the offices section. Words, the room names (links to each room) and
+         buttons on the left, the photo on the right; the approved line (HOME-26) in the box under the names. -->
     <section v-if="roomsLayout === 'E'" class="sec rooms-e" data-rv aria-labelledby="rooms-h">
       <div class="wrap rooms-e__grid">
         <div class="stack">
           <SectionHeading id="rooms-h" :label="homeRooms.label" :lines="homeRooms.heading" />
-          <div class="chips r-body" role="group" aria-label="Pick a room">
-            <button
+          <nav class="chips r-body" aria-label="The meeting rooms">
+            <NuxtLink
               v-for="(r, i) in rooms"
               :key="r.anchor"
-              type="button"
-              class="chip rooms-e__chip r-item"
-              :class="{ 'is-sel': pickedRoom === i }"
+              :to="`/meeting-rooms#${r.anchor}`"
+              class="chip r-item"
               :style="{ '--i': i }"
-              :aria-pressed="pickedRoom === i"
-              @click="pickedRoom = i"
-            >{{ r.name }}</button>
-          </div>
-          <div class="rooms-e__tip r-body" aria-live="polite">
-            <span class="label rooms-e__tip-name">{{ rooms[pickedRoom]?.name }}</span>
-            <span>{{ rooms[pickedRoom]?.line }}</span>
-          </div>
+            >{{ r.name }}</NuxtLink>
+          </nav>
+          <p class="rooms-e__tip r-body">{{ homeRooms.note }}</p>
           <div class="row r-btns rooms__btns">
             <Btn :to="homeRooms.action.to" :cta="homeRooms.action.cta">{{ homeRooms.action.label }}</Btn>
             <TextLink :to="homeRooms.link.to" light cta="home_rooms">{{ homeRooms.link.label }}</TextLink>
@@ -267,7 +257,7 @@ const officePhotos = [
       </div>
     </section>
 
-    <!-- Location: the drawn map until someone asks for Google's -->
+    <!-- Location: the Google map, shown straight away -->
     <section class="loc" data-rv aria-labelledby="loc-h">
       <div class="wrap loc__grid">
         <div class="stack">
@@ -275,11 +265,11 @@ const officePhotos = [
           <p class="lead r-body"><b>{{ locationTeaser.address }}</b></p>
           <p v-if="filled(locationTeaser.text)" class="lead muted r-body">{{ locationTeaser.text }}</p>
           <div class="row r-btns">
-            <Btn to="/contact-us?for=tour" cta="home_location_tour">Book a tour</Btn>
+            <Btn :to="tourHref" cta="home_location_tour">Book a tour</Btn>
             <TextLink to="/location" light cta="home_directions">Directions and parking</TextLink>
           </div>
         </div>
-        <MapEmbed :src="maps.embed" :link="maps.link" :place="locationTeaser.place" class="r-media loc__map" />
+        <MapEmbed :src="maps.embed" class="r-media loc__map" />
       </div>
     </section>
 
@@ -360,7 +350,7 @@ const officePhotos = [
   transition: translate var(--dur-grow) var(--ease-snap), box-shadow var(--dur-glow) var(--ease-out) var(--delay-glow);
 }
 .who__go svg { width: 22px; height: 16px; fill: none; stroke: var(--white); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.who__row:hover .who__go, .who__row:focus-visible .who__go { translate: 6px 0; box-shadow: var(--tube); }
+.who__row:hover .who__go, .who__row:focus-visible .who__go { translate: 3px 0; box-shadow: var(--tube); }
 .who__row:hover .who__th img { transform: scale(1.07); }
 
 /* Who works here, F: one slim strip with a white outline, split in two by a white rule */
@@ -375,7 +365,7 @@ const officePhotos = [
 .who-f__words { flex: 1; min-width: 0; }
 .who-f__words .label { display: block; line-height: 1.4; }
 .who-f__ttl { margin-top: 6px; font-size: var(--fs-card); line-height: 1; }
-.who-f__half:hover .who__go, .who-f__half:focus-visible .who__go { translate: 6px 0; box-shadow: var(--tube); }
+.who-f__half:hover .who__go, .who-f__half:focus-visible .who__go { translate: 3px 0; box-shadow: var(--tube); }
 .who-f__half:hover .who-f__th img { transform: scale(1.07); }
 
 /* The international band: white, full width, square corners */
@@ -385,10 +375,9 @@ const officePhotos = [
 .intl__p { max-width: 640px; color: var(--ink-2); line-height: 1.6; }
 .intl__acts { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 
-.plans-sec { padding: 0 0 var(--sec-y); }
+/* No strip light over the plans since 2026-12-01 (Jesse): plain section spacing under the white band */
+.plans-sec { padding: var(--sec-y) 0; }
 /* The sag runs edge to edge, its ends just off the screen, straight under the white band */
-.plans-sl { overflow: hidden; }
-.plans-sl :deep(.sl) { display: block; width: 112%; max-width: none; height: auto; margin-left: -6%; }
 .plans-in { max-width: 1080px; margin-inline: auto; }
 /* "Full pricing" ends on the cards' right edge; the billing note sits centred under the cards */
 .plans-more { justify-self: end; }
@@ -422,17 +411,14 @@ const officePhotos = [
 /* Meeting rooms, E: the offices section's shape on black. The picked pill turns white and catches the tube light;
    its room's line sits in a thin outlined box */
 .rooms-e__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
-.rooms-e__chip { background: transparent; cursor: pointer; }
-.rooms-e__chip.is-sel { background: var(--white); color: var(--black); border-color: var(--tube-core); box-shadow: var(--tube); }
-.rooms-e__tip { display: flex; flex-direction: column; gap: 4px; padding: 18px 22px; border: 1px solid var(--line-mid); border-radius: var(--radius); font-size: 15px; }
-.rooms-e__tip-name { color: var(--muted); }
+.rooms-e__tip { padding: 18px 22px; border: 1px solid var(--line-mid); border-radius: var(--radius); font-size: 15px; }
 .rooms-e__ph { height: clamp(300px, 52vh, 460px); border-radius: var(--radius); }
 
 .loc { padding-bottom: var(--sec-y); }
 /* Map on the left, words on the right (Jesse, 2026-12-01). The words stay first in the page, so phones and
    screen readers get the heading before the map. */
 .loc__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: center; }
-.loc__map { order: -1; }
+.loc__map { order: -1; aspect-ratio: 16 / 10; }
 
 .reviews { overflow: hidden; }
 .reviews__meta { justify-content: flex-end; gap: 18px; }

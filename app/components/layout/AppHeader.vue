@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tourHref } from '~/data/tour'
 import { mainNav, site } from '~/data/site'
 
 /**
@@ -49,7 +50,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
       <nav class="nav nav-desk" aria-label="Main">
         <NuxtLink v-for="item in mainNav" :key="item.label" :to="item.to">{{ item.label }}</NuxtLink>
       </nav>
-      <Btn to="/contact-us?for=tour" class="hdr__btn" cta="header_book_tour">Book a tour</Btn>
+      <Btn :to="tourHref" class="hdr__btn" cta="header_book_tour">Book a tour</Btn>
 
       <button ref="burger" class="burger" type="button" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? 'Close menu' : 'Open menu'" @click="open = !open">
         <span /><span />
@@ -66,7 +67,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
           </span>
         </nav>
         <div class="menu__foot" :style="{ '--i': mainNav.length }">
-          <Btn to="/contact-us?for=tour" cta="menu_book_tour">Book a tour</Btn>
+          <Btn :to="tourHref" cta="menu_book_tour">Book a tour</Btn>
           <a :href="`mailto:${site.email}`" class="menu__mail">{{ site.email }}</a>
         </div>
       </div>

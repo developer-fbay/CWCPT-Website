@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tourHref } from '~/data/tour'
 import { faqCategories, faqHelp, faqHero, faqSeo } from '~/data/faq'
 
 const crumbs = [{ label: 'Home', to: '/' }, { label: 'FAQ' }]
@@ -35,13 +36,13 @@ usePageSeo({ ...faqSeo, path: '/faq', breadcrumbs: crumbs, faqs: faqCategories.f
         <div class="help__item">
           <h2 class="mono h3">Rather just see it<span class="dot">?</span></h2>
           <p v-if="filled(faqHelp.see)" class="muted">{{ faqHelp.see }}</p>
-          <Btn to="/contact-us?for=tour" variant="ghost" cta="faq_tour">Book a tour</Btn>
+          <Btn :to="tourHref" variant="ghost" cta="faq_tour">Book a tour</Btn>
         </div>
         <div class="help__item">
           <h2 class="mono h3">Related<span class="dot">.</span></h2>
           <div class="links">
             <TextLink to="/pricing" light>Pricing</TextLink>
-            <TextLink to="/offices" light>The nine offices</TextLink>
+            <TextLink to="/offices" light>The offices</TextLink>
             <TextLink to="/meeting-rooms" light>Meeting rooms</TextLink>
             <TextLink to="/location" light>Location and parking</TextLink>
           </div>

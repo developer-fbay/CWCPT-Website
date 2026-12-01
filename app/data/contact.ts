@@ -1,41 +1,44 @@
-// Contact page: structure and fields from the wireframe (Contact.dc.html). No approved Contact copy yet:
-// [bracketed] lines are the wireframe's placeholders. Facts (email, phone, address, hours) are approved.
+// Contact page and tour requests (2026-12-01): "Check availability" opens /contact-us, one normal form with no
+// tabs; "Book a tour" opens a Calendly popup (tour.ts), or this form as a tour request until then. Fields from the
+// wireframe (Contact.dc.html).
+// No approved Contact copy yet: [bracketed] lines are briefs and stay hidden. Facts (email, phone, address, hours)
+// are approved.
 import { photo } from './types'
 
 export const contactSeo = {
-  title: 'Book a tour or get a quote',
-  description: 'Book a tour of Co Work Cape Town at Wembley Square, Gardens, or ask for a quote on a desk, an office or a meeting room.',
+  title: 'Check availability',
+  description: 'Ask about a hot desk, a dedicated desk, a private office or a meeting room at Co Work Cape Town, Wembley Square, Gardens.',
 }
 
 export const contactHero = {
-  title: 'Book a tour, or get a quote', // the wireframe's working H1
+  title: 'Check availability', // the button that brings people here
   image: photo('photos', 'entrance-2-5563', 'The reception wall at Co Work Cape Town, with clocks and a world map above a black sofa'),
   intro: '[Intro from the Contact copy.]',
 }
 
-// A link pre-selects the tab: ?for=tour | desk | office | room | quote | question (&ref=<office or room>)
-export const tabs = [
-  { id: 'tour', label: 'Tour in person', cta: 'Book my tour', slot: 'Tour slot', slotHint: 'A day and time that suits you' },
-  { id: 'quote', label: 'Get a quote', cta: 'Get my quote' },
-  { id: 'question', label: 'Ask a question', cta: 'Send my question' },
-] as const
-
-export const lookingAt = ['Dedicated desk', 'Private office', 'Meeting room', 'Not sure yet'] as const
+export const lookingAt = ['Hot desk', 'Dedicated desk', 'Private office', 'Meeting room', 'Not sure yet'] as const
 export const countries = ['South Africa', 'United Kingdom', 'United States', 'Netherlands', 'Other'] as const
 
-/** Which tab and "What are you looking at?" a ?for= value opens */
-export const forMap: Record<string, { tab: (typeof tabs)[number]['id']; looking?: (typeof lookingAt)[number] }> = {
-  tour: { tab: 'tour' },
-  desk: { tab: 'quote', looking: 'Dedicated desk' },
-  office: { tab: 'quote', looking: 'Private office' },
-  room: { tab: 'quote', looking: 'Meeting room' },
-  quote: { tab: 'quote', looking: 'Not sure yet' },
-  question: { tab: 'question' },
-}
+/**
+ * The form, in its two uses. `tab` and `tabLabel` go to n8n as before, so the workflow (Close lead, Slack) keeps
+ * working: "Check availability" sends "quote"; a tour request (?for=tour, while there is no Calendly popup) sends
+ * "tour" with a time slot. `formType` names it in the tracking events (README, "Tracking").
+ */
+export const formModes = {
+  availability: { tab: 'quote', tabLabel: 'Check availability', submit: 'Check availability', formType: 'availability' },
+  tour: { tab: 'tour', tabLabel: 'Book a tour', submit: 'Book a tour', formType: 'tour_request', slot: 'A day and time that suits you', slotHint: 'For example: Tuesday morning' },
+} as const
 
-export const nextSteps = {
-  heading: 'What happens next',
-  steps: ['[We confirm the slot by email.]', '[The tour, in person or on a video call: length to confirm.]', '[You get a one-page quote and a start date.]'],
+/**
+ * What a ?for= link fills in on the contact page (?for=desk | office | room | quote, &ref=<office or room>).
+ * ?for=tour (old links) goes on to the tour page.
+ */
+export const forMap: Record<string, (typeof lookingAt)[number] | undefined> = {
+  desk: 'Dedicated desk',
+  office: 'Private office',
+  room: 'Meeting room',
+  quote: 'Not sure yet',
+  question: undefined,
 }
 
 // Written 2026-11-20 from the live privacy policy ("automatic consent is given to use this information internally

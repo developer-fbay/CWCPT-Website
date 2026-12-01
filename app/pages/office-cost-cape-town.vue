@@ -28,7 +28,7 @@ usePageSeo({ ...officeCostSeo, path, breadcrumbs: crumbs, schema: [articleSchema
           <p v-for="l in officeCost.ours.lines" :key="l" class="lead r-body">{{ l }}</p>
           <div class="row r-btns links">
             <TextLink to="/pricing" light>Full pricing</TextLink>
-            <TextLink to="/offices" light>See the nine offices</TextLink>
+            <TextLink to="/offices" light>See the offices</TextLink>
           </div>
         </div>
       </div>

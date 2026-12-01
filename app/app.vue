@@ -22,7 +22,7 @@ useHead({
         image: siteUrl + site.logo.dark.src,
         email: site.email,
         telephone: site.phoneHref.replace('tel:', ''),
-        priceRange: '£150 to £7,313.22 a month, excl. VAT',
+        priceRange: '£150 to £15,000 a month, excl. VAT', // SW-10
         address: {
           '@type': 'PostalAddress',
           streetAddress: site.address.street,

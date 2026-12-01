@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tourHref } from '~/data/tour'
 import { booths, everyRoom, members, notMember, roomFaqs, rooms, roomsClose, roomsHero, roomsIntro, roomsSeo } from '~/data/meetingRooms'
 
 const crumbs = [{ label: 'Home', to: '/' }, { label: 'Meeting rooms' }]
@@ -11,7 +12,7 @@ usePageSeo({ ...roomsSeo, path: '/meeting-rooms', breadcrumbs: crumbs, faqs: roo
       <p v-for="p in roomsHero.paragraphs" :key="p">{{ p }}</p>
       <template #actions>
         <Btn to="/contact-us?for=room" cta="rooms_hero_check_availability">Check availability</Btn>
-        <Btn to="/contact-us?for=tour" variant="ghost" cta="rooms_hero_tour">Book a tour</Btn>
+        <Btn :to="tourHref" variant="ghost" cta="rooms_hero_tour">Book a tour</Btn>
       </template>
       <template #after><p class="label r-btns">{{ roomsHero.note }}</p></template>
     </PageHero>

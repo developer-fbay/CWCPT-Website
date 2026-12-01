@@ -158,7 +158,42 @@
   transition: box-shadow var(--dur-glow) var(--ease-out) var(--delay-glow);
 }
 textarea.input { white-space: pre-wrap; min-height: 96px; }
-select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #000 50%), linear-gradient(135deg, #000 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+select.input { appearance: none; padding-right: 44px; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--black) 50%), linear-gradient(135deg, var(--black) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+/* Until something is picked, the field reads grey like a placeholder */
+select.input:has(option[value='']:checked) { color: color-mix(in srgb, var(--black) 46%, var(--white)); }
+
+/* Dropdowns, styled open as well as closed (2026-12-01) where the browser supports a customisable select (Chrome and
+   Edge 135 on). It stays a real select: keyboard, screen readers and phone pickers work as normal. Elsewhere the
+   browser draws its own list and the closed field keeps the look above. */
+@supports (appearance: base-select) {
+  select.input, select.input::picker(select) { appearance: base-select; }
+  select.input { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: 16px; background-image: none; }
+  /* A chevron that turns over while the list is open */
+  select.input::picker-icon {
+    content: ''; width: 9px; height: 9px; margin: 0 4px -2px 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    rotate: 45deg; translate: 0 -3px; transition: rotate var(--dur-quick) var(--ease-snap), translate var(--dur-quick) var(--ease-snap);
+  }
+  select.input:open::picker-icon { rotate: 225deg; translate: 0 2px; }
+  /* The open list: a white panel with the field's black border, the site's corners and a soft shadow */
+  select.input::picker(select) {
+    margin-top: 6px; padding: 6px; border: 2px solid var(--black); border-radius: var(--radius); background: var(--white);
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--black) 22%, transparent);
+    opacity: 0; translate: 0 -6px;
+    transition: opacity var(--dur-quick) var(--ease-out), translate var(--dur-quick) var(--ease-out), display var(--dur-quick) allow-discrete, overlay var(--dur-quick) allow-discrete;
+  }
+  select.input:open::picker(select) { opacity: 1; translate: 0 0; }
+  @starting-style { select.input:open::picker(select) { opacity: 0; translate: 0 -6px; } }
+  /* Options: black when pointed at or reached with the keys; the picked one bold, with a small square like the card
+     bullets. Inner corners follow the panel (its radius minus its padding). The "Choose one" prompt stays out of the list. */
+  select.input option {
+    display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: calc(var(--radius) - 6px);
+    color: var(--black); font-size: 16px; cursor: pointer;
+  }
+  select.input option:hover, select.input option:focus-visible { background: var(--black); color: var(--white); outline: none; }
+  select.input option:checked { font-weight: 800; }
+  select.input option::checkmark { content: ''; order: 1; margin-left: auto; width: 7px; height: 7px; background: currentColor; }
+  select.input option[value=''][disabled] { display: none; }
+}
 .input::placeholder { color: #8a8a8a; }
 .input:focus { box-shadow: 0 0 0 2px var(--black), var(--tube); }
 .input[aria-invalid='true'] { border-style: dashed; }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tourHref } from '~/data/tour'
 import { around, gettingHere, hours, inside, locationClose, locationHero, locationSeo, maps } from '~/data/location'
 import { site } from '~/data/site'
 
@@ -13,13 +14,13 @@ usePageSeo({ ...locationSeo, titleWhole: true, path: '/location', breadcrumbs: c
       <p>{{ locationHero.text }}</p>
       <template #actions>
         <Btn :to="maps.link" cta="location_maps">Open in Google Maps</Btn>
-        <Btn to="/contact-us?for=tour" variant="ghost" cta="location_hero_tour">Book a tour</Btn>
+        <Btn :to="tourHref" variant="ghost" cta="location_hero_tour">Book a tour</Btn>
       </template>
     </PageHero>
 
     <section class="sec getting" data-rv aria-label="Getting here">
       <div class="wrap split">
-        <MapEmbed :src="maps.embed" :link="maps.link" class="r-media" />
+        <MapEmbed :src="maps.embed" class="r-media" />
         <dl class="ways">
           <div v-for="(w, i) in gettingHere" :key="w.title" class="way r-item" :style="{ '--i': i }">
             <dt class="way__t">{{ w.title }}</dt>
@@ -81,7 +82,7 @@ usePageSeo({ ...locationSeo, titleWhole: true, path: '/location', breadcrumbs: c
             <dt>Phone</dt><dd><a :href="site.phoneHref">{{ site.phone }}</a></dd>
             <dt>Address</dt><dd>{{ site.address.line }}</dd>
           </dl>
-          <div class="r-btns"><Btn to="/contact-us?for=tour" cta="location_contact_tour">Book a tour</Btn></div>
+          <div class="r-btns"><Btn :to="tourHref" cta="location_contact_tour">Book a tour</Btn></div>
         </div>
       </div>
     </section>

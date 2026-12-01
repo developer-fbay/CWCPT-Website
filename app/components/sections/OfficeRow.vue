@@ -2,27 +2,23 @@
 import type { Office } from '~/data/offices'
 
 /**
- * One office as a row, for the list view on the Offices page: the name with "Available" (light bar) or "Let",
- * the desks or people, the price with rand beside, and the quote button. No photo and no extra line, so all nine
- * can be read one under the other. Let offices are greyed, as on the card. No price: offices are quoted per office (SW-07, 2026-12-01).
+ * One office as a row, for the list view on the Offices page: the name, the desks or people, and Check
+ * availability. No photo and no extra line, so every office can be read one under the other. No price (SW-07) and
+ * no "Available" or "Let" (SW-15; Michael, 2026-12-01).
  */
-const props = defineProps<{ office: Office }>()
-const let_ = computed(() => props.office.status === 'let')
+defineProps<{ office: Office }>()
 </script>
 
 <template>
-  <article :id="office.anchor" class="orow" :class="{ 'is-let': let_ }">
+  <article :id="office.anchor" class="orow">
     <div class="orow__name">
       <h3 class="mono">{{ office.name }}</h3>
-      <Tag v-if="let_" variant="line">Let</Tag>
-      <Tag v-else variant="solid-dark" bar>Available</Tag>
     </div>
     <dl class="orow__facts">
       <div><dt>{{ office.sizeLabel }}</dt><dd>{{ office.size }}</dd></div>
     </dl>
     <div class="orow__act">
-      <Btn v-if="let_" :to="`/contact-us?for=office&ref=${office.anchor}`" variant="ghost-dark" sm :cta="`office_${office.anchor}_waitlist`">Check availability</Btn>
-      <Btn v-else :to="`/contact-us?for=office&ref=${office.anchor}`" variant="black" sm :cta="`office_${office.anchor}_quote`">{{ office.quoteLabel }}</Btn>
+      <Btn :to="`/contact-us?for=office&ref=${office.anchor}`" variant="black" sm :cta="`office_${office.anchor}_check_availability`">{{ office.quoteLabel }}</Btn>
     </div>
   </article>
 </template>
@@ -38,7 +34,6 @@ const let_ = computed(() => props.office.status === 'let')
 .orow__facts dt { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 4px; }
 .orow__facts dd { margin: 0; font-size: 15px; line-height: 1.45; }
 .orow__act { justify-self: end; }
-.is-let .orow__name, .is-let .orow__facts { opacity: 0.55; }
 .nowrap { white-space: nowrap; }
 
 @media (max-width: 860px) {

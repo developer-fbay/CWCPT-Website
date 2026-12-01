@@ -54,11 +54,11 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
       StepsList, MapEmbed (loads on click), PostCard, LogoStrip, RotatingWords, BackgroundVideo, StripLight
 - [x] Sections: HomeHero, PageHero, PlanCards (with the GBP / ZAR / USD display switch), OfficeCard, ReviewsMarquee, ClosingBand
 - [x] SEO helper, CoworkingSpace schema, FAQPage and BreadcrumbList, sitemap, robots.txt
-- [x] Redirects: `/gallery` → `/location`, `/book-a-tour` and `/contact` → `/contact-us`
+- [x] Redirects: `/gallery` → `/location`, `/contact` → `/contact-us` (`/book-a-tour` is now the tour page, 2026-12-01)
 - [x] Every page in the new design: Home, Offices, Pricing, Meeting rooms, Location, Contact, About, FAQ,
       International Teams, UK, Offshore team cost, Office cost guide, Blog, blog post, Privacy policy, 404
 - [x] Markdown blog (`content/blog`), with contents list, share links, next post and per-post FAQ schema
-- [x] Contact form: four tabs, pre-selected by link, honeypot, GA4 events; `/api/contact` forwards to n8n (needs the webhook set)
+- [x] Contact form: one form, honeypot, GA4 events; `/api/contact` forwards to n8n (needs the webhook set)
 - [x] Node server build for DigitalOcean (`npm start`); every page prerenders
 - [x] Hosting SEO pass (2026-11-19): robots.txt in Codi's format; sitemap.xml written at build time (plain `<loc>`
       list, `<lastmod>` for blog posts); a stand-in Open Graph image (`og-default.jpg`, 1200 x 630, made by
@@ -77,12 +77,16 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
 
 ## Next (decided 2026-12-01)
 
-- [ ] **Two buttons only, in the code:** every `Btn` says "Book a tour" or "Check availability"; everything else
-      becomes a `TextLink`. Rename the `data-cta` names to match (for example `hero_check_availability`)
-- [ ] **Tour page** (address to confirm, for example `/book-a-tour`): the Calendly booking embedded, noindex
-      thank-you state, GA4 event; every "Book a tour" points here. Needs the Calendly link (see `_context/06`)
-- [ ] **Contact page as one form:** drop the four tabs; every "Check availability" points here. Decide whether the
-      page someone came from (office, desk, room) still fills a "What are you after?" field
+- [x] **Two buttons only, in the code** (2026-12-01): every contact button says "Book a tour" or "Check availability"
+- [ ] **Tour booking as a Calendly popup** (built 2026-12-01, replaces the tour page): every "Book a tour" opens it
+      once `calendlyUrl` is set in `app/data/tour.ts`; until then the contact form as a tour request. Tracking in
+      README "Tracking" (`tour_booked` and `contact_form_submitted` are the key events). **Needs the Calendly event
+      link**; then name Calendly in the privacy policy; consider Calendly's webhook to n8n so bookings reach Close
+- [ ] **GTM and GA4** at launch, after cookie consent: triggers and tags for the events in README "Tracking"; mark
+      `tour_booked` and `contact_form_submitted` as key events; n8n maps the lead source fields into Close
+- [x] **Contact page as one form** (2026-12-01): no tabs; every "Check availability" points here; the button that
+      sent someone (`?for=desk|office|room`) still fills in "What are you looking at?". Fits one screen at
+      1920 x 940, 1536 x 730 and 1366 x 650
 - [x] **Home to match the board** (built 2026-12-01, not pushed yet): no fact strip above "More than just desks";
       who works here (ruled rows), the full-width international band with the strip light edge to edge under it,
       how moving in works, meeting rooms (option D), location with the drawn map; Home's buttons and the closing
@@ -110,11 +114,9 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
 4. **Meeting rooms:** build from the approved copy (six rooms, members, non-members, what's in every room, questions)
 5. **Location:** build from the approved copy (map, getting here, around the square, inside the space, hours,
    contact), LocalBusiness schema
-6. **Contact:** (changing, 2026-12-01: one normal form behind "Check availability", and a separate tour page with
-   Calendly behind "Book a tour"; see "Next" above.) Built as four tabs (tour in person, video walkthrough, get a
-   quote, ask a question), pre-selected by link
-   (`?for=office&ref=lekker`); `/api/contact` → n8n → Close and Gravity Forms; spam protection (honeypot, maybe
-   Cloudflare Turnstile); GA4 events on submit; noindex thank-you state
+6. **Contact** (rebuilt 2026-12-01): one form behind "Check availability" (`?for=office&ref=lekker` fills it in),
+   and `/book-a-tour` with the Calendly booking behind "Book a tour"; `/api/contact` → n8n → Close and Gravity
+   Forms; spam protection (honeypot, maybe Cloudflare Turnstile); GA4 events on submit
 7. **Home:** the section order on the `HomeBW` board (listed in `_context/03-pages.md`, Home, 2026-12-01): hero,
    More than just desks (no fact strip), who works here, international callout (full-width white band), plans,
    offices, how moving in works, meeting rooms (option D), location with the map, reviews, the three newest blog
@@ -171,9 +173,9 @@ Each item fills a hidden block or settles a question; the data file is named so 
 - [x] **Billing currencies**: every "GBP, USD, EUR or ZAR" line and the "Can I pay in rands?" question are off the
       site (Michael's SW-05, 2026-12-01)
 - [x] **Offices FAQ "Is parking included?"**: the rand is gone, "£96.74 a month excluding VAT" (SW-05, 2026-12-01)
-- [ ] **Offices FAQ "How much does a private office in Gardens cost?"** (Offices and FAQ pages) still lists every
-      office price: without them the answer is empty, and Michael's rules say stop and report rather than write new
-      copy (SW-07 "needs copy")
+- [x] **Offices FAQ "How much does a private office in Gardens cost?"**: the approved range, £3,000 to £15,000 a
+      month excl. VAT (Michael's OFF-17, 2026-12-01), on Offices and FAQ; the price range for search engines is
+      £150 to £15,000 (SW-10)
 - [x] **Video walkthroughs** are off the site (Michael's SW-04, 2026-12-01): no Contact tab, no walkthrough buttons,
       and step 1 of "How moving in works" ends after "at your earliest convenience." Tell the copy owner
 - [ ] **Social profiles** (Instagram, LinkedIn, Google Business) for the footer and the schema's sameAs

@@ -4,6 +4,12 @@
 //   mountain: the logo's Table Mountain line (the closing band)
 //   bracket:  the mountain line over a heading like a long-division sign (trial, on the Offices heading)
 
+/**
+ * Trial (Jesse, 2026-12-01): plain light strips, just the lit tube with rounded ends: no clips, no end caps, no power
+ * lead and no pink light at the joints. `true` brings the fittings back.
+ */
+export const stripFittings = false
+
 export interface StripShape {
   width: number
   height: number

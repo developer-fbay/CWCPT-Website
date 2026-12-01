@@ -5,12 +5,12 @@
 // asked to match it, 2026-12-01): every price in pounds, excluding VAT; no rand, no billing currencies, no office
 // prices (offices are quoted per office). What a hot desk includes is not confirmed (OQ-01): its badge and points
 // stay as [briefs], which the cards hide.
+import { tourHref } from './tour'
 import { photo, type Faq } from './types'
 
 export interface Plan {
   id: string
   name: string
-  tag: string
   price: string
   /** The line under the price */
   note: string
@@ -28,7 +28,7 @@ export interface Plan {
 export const pricingSeo = {
   title: 'Coworking Cape Town Prices',
   description:
-    "Coworking Cape Town prices at Wembley Square, Gardens: hot desks, dedicated desks and nine private offices, with what's included and the terms in plain words.",
+    "Coworking Cape Town prices at Wembley Square, Gardens: hot desks, dedicated desks and private offices, with what's included and the terms in plain words.",
 }
 
 export const pricingHero = {
@@ -46,7 +46,6 @@ export const plans: Plan[] = [
   {
     id: 'hot-desks',
     name: 'Hot desk',
-    tag: '[One reason]',
     price: '£150',
     note: 'a month, excl. VAT',
     list: ['[What a hot desk includes: to confirm with Alex]'],
@@ -59,7 +58,6 @@ export const plans: Plan[] = [
   {
     id: 'dedicated-desks',
     name: 'Dedicated desk',
-    tag: 'Never shared',
     price: '£200',
     note: 'a month, excl. VAT',
     list: ['Never shared', 'Screen included', 'Meeting room credits each month'],
@@ -71,17 +69,16 @@ export const plans: Plan[] = [
   },
   {
     id: 'private-offices',
-    name: 'Office space',
-    tag: 'Move in 48 hours',
+    name: 'Private office', // HOME-28
     price: 'Quoted',
     note: 'per office',
     list: ['6 to 42 desks', 'Move in 48 hours if the office is free', 'Pay as you grow'],
     text: [
       'Quoted, per office.',
-      'Nine sealed-off private offices, each with a door you can close. A screen is included. Backup power, backup internet, all the coffee you can drink, 24/7/365 security and meeting room credits are included. Ask us what is available.',
+      'Sealed-off private offices, each with a door you can close. A screen is included. Backup power, backup internet, all the coffee you can drink, 24/7/365 security and meeting room credits are included. Ask us what is available.',
     ],
     action: { label: 'Check availability', to: '/contact-us?for=office', cta: 'plans_office_check_availability' },
-    link: { label: 'See the nine offices', to: '/offices#the-offices' },
+    link: { label: 'See the offices', to: '/offices#the-offices' },
     featured: true,
   },
 ]
@@ -126,6 +123,6 @@ export const pricingClose = {
   text: 'Ask our team for a quote and tell us what you need.',
   actions: [
     { label: 'Check availability', to: '/contact-us?for=quote', cta: 'pricing_band_check_availability' },
-    { label: 'Book a tour', to: '/contact-us?for=tour', cta: 'pricing_band_tour', variant: 'ghost' as const },
+    { label: 'Book a tour', to: tourHref, cta: 'pricing_band_tour', variant: 'ghost' as const },
   ],
 }

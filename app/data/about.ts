@@ -4,7 +4,7 @@ import { photo, type Img } from './types'
 // wireframe's placeholder. "The facts" block quotes only approved facts.
 export const aboutSeo = {
   title: 'About Co Work Cape Town',
-  description: 'Co Work Cape Town is a coworking space at Wembley Square, Gardens: dedicated desks, nine private offices and six meeting rooms. The facts and the reviews.',
+  description: 'Co Work Cape Town is a coworking space at Wembley Square, Gardens: dedicated desks, private offices and six meeting rooms. The facts and the reviews.',
 }
 
 export const aboutHero = {
@@ -19,7 +19,7 @@ export const aboutFacts = [
   { label: 'Hot desks', value: '£150 a month, excl. VAT' },
   { label: 'Dedicated desks', value: '£200 a month, excl. VAT' },
   { label: 'Coworking desks', value: '46, in the one open-plan area' },
-  { label: 'Private offices', value: '9, from 6 to 42 desks' },
+  { label: 'Private offices', value: 'From 6 to 42 desks' },
   { label: 'Meeting rooms', value: '6, quoted on request' },
   { label: 'Access', value: 'Members 24 hours a day, every day, with an access tag' },
   { label: 'Staff on site', value: '7am to 7pm on weekdays' },

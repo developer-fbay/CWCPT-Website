@@ -7,7 +7,7 @@ export const homeSeo = {
   // The wireframe's target: "coworking space cape town". To replace with the approved Home copy's SEO table.
   title: 'Coworking Space in Gardens, Cape Town | Co Work Cape Town',
   description:
-    'Dedicated desks, nine private offices and meeting rooms at Wembley Square, Gardens, Cape Town, with backup power, backup internet and 24/7 access.',
+    'Dedicated desks, private offices and meeting rooms at Wembley Square, Gardens, Cape Town, with backup power, backup internet and 24/7 access.',
 }
 
 export const hero = {
@@ -18,13 +18,13 @@ export const hero = {
   // The intro is the live site's, cut short after "a buzzing community" (Jesse, 2026-12-01)
   rotatingPrefix: 'is',
   rotatingWords: ['the Bomb', "Bangin'", 'Lekker', 'Boss', 'Kiff', 'Mint', 'Vibes', 'Ace', 'Kwaai', 'Sick'],
-  intro:
-    'Co Work Cape Town takes remote working out of isolation. No more load-shedding headaches or flaky Wi-Fi, just reliable connectivity, great coffee, focused workspaces, and a buzzing community.',
+  // HOME-03 (Michael, 2026-12-01): no paragraph in the hero; the line above the name says what the site is
+  intro: '',
   // Buttons say only "Book a tour" or "Check availability" (Jesse, 2026-12-01). Both go to the contact page until
   // the tour page with Calendly exists.
+  // HOME-02 (Michael, 2026-12-01): one button; "Book a tour" is already in the header
   actions: [
-    { label: 'Book a tour', to: '/contact-us?for=tour', cta: 'hero_book_tour', variant: 'white' as const },
-    { label: 'Check availability', to: '/contact-us?for=quote', cta: 'hero_check_availability', variant: 'ghost' as const },
+    { label: 'Check availability', to: '/contact-us?for=quote', cta: 'hero_check_availability', variant: 'white' as const },
   ],
   // The live site's Vimeo video, for now, playing in the logo's block. The still is its old fallback image.
   video: {
@@ -56,7 +56,6 @@ export const whyShowHeading = false
 export const homeFacts = [
   { value: '24/7', label: 'Access and security' },
   { value: '£150', label: 'Hot desk a month, excl. VAT' },
-  { value: '9', label: 'Private offices' },
   { value: '46', label: 'Coworking desks' },
 ]
 
@@ -64,12 +63,12 @@ export const homeFacts = [
 export const features = [
   { icon: 'support', label: '24/7/365 expert global business support' },
   { icon: 'power', label: 'Uninterrupted power, no load shedding issues' },
-  { icon: 'wifi', label: 'Seamless, high-speed Wi-Fi, always reliable' },
+  { icon: 'wifi', label: 'High-speed Wi-Fi with backup internet' }, // HOME-07
   { icon: 'location', label: 'Prime location in Central Gardens, Cape Town' },
   { icon: 'spaces', label: 'Versatile spaces for teamwork and solo focus' },
   { icon: 'office', label: 'Private offices for your dedicated workspace' },
   { icon: 'coffee', label: 'Bold, quality coffee to fuel any meeting' },
-  { icon: 'security', label: 'Top-tier, enterprise-grade security measures' },
+  { icon: 'security', label: 'CCTV, building security and tag-only entry' }, // HOME-07
 ]
 
 export const whyLead =
@@ -108,10 +107,10 @@ export const whoWorks = {
 // Offices copy ("For companies abroad"), word for word, without its opening question and without the billing
 // sentence (taken out, Jesse, 2026-12-01).
 export const intlCallout = {
-  tag: 'International teams',
   heading: 'Hiring in Cape Town from the UK, US or Europe?',
   text: 'Cape Town is on UTC+2 all year, so it is 1 hour ahead of London in UK summer and 2 hours ahead in UK winter.',
-  action: { label: 'Book a tour', to: '/contact-us?for=tour', cta: 'intl_book_tour' },
+  // HOME-24: a reader overseas cannot visit
+  action: { label: 'Check availability', to: '/contact-us?for=office', cta: 'intl_check_availability' },
   link: { label: 'Office space for your South African team', to: '/international-teams' },
 }
 
@@ -124,7 +123,7 @@ export const roomsLayout: 'D' | 'E' = 'E'
 // rooms copy, then the room names as pills. The room lines (E) are the approved copy's. Capacities stay unpublished.
 export const homeRooms = {
   label: 'Meeting rooms',
-  heading: ['Six rooms,', 'by the hour or day'],
+  heading: ['Meeting rooms', 'for your team'], // HOME-26
   kitLabel: 'In every room',
   kit: [
     { icon: 'screen', label: 'TV screen with HDMI and wireless casting' },
@@ -135,7 +134,17 @@ export const homeRooms = {
   ],
   img: photo('photos', 'meeting-room-8846', 'A meeting room at Co Work Cape Town'),
   action: { label: 'Check availability', to: '/contact-us?for=room', cta: 'rooms_check_availability' },
-  link: { label: 'See all six rooms', to: '/meeting-rooms' },
+  link: { label: 'See the meeting rooms', to: '/meeting-rooms' },
+  // HOME-26: the line under the room names (rooms are not hired by the hour; mainly members, day hire on request)
+  note: 'Members book rooms with their monthly credits. Day hire for events is available on request.',
+}
+
+// How moving in works on Home (HOME-25): the three step headings only, step 2 "Say yes." The Offices page keeps
+// the approved steps with their paragraphs (movingIn in offices.ts).
+export const homeSteps = {
+  label: 'Three steps',
+  heading: ['How moving in', 'works'],
+  steps: [{ title: 'See it.' }, { title: 'Say yes.' }, { title: 'Move in.' }],
 }
 
 export const officesLead = 'Office space to rent in Gardens, from 6 to 42 desks.' // approved Offices v8
@@ -143,15 +152,13 @@ export const officesLead = 'Office space to rent in Gardens, from 6 to 42 desks.
 export const locationTeaser = {
   // Address from the approved Location copy; the paragraph is the wireframe's placeholder
   address: 'Wembley Square, Solan Rd, Gardens, Cape Town, 8001',
-  // The small card on the drawn map, before Google's map loads
-  place: { name: 'Wembley Square', line: 'Solan Rd, Gardens' },
   text: '[SEO copy, about 60 words, from the approved Home copy: Central Gardens, Table Mountain as the backdrop and secure parking on site.]',
 }
 
 // Four questions (wireframe HomeB), answers word for word from the live site and the approved Offices copy
 export const homeFaqs: Faq[] = [
   { q: 'What hours can I access the space?', a: "Our doors are open 24/7 with 24/7 security. Whether you're on Cape Town time or working late to match a foreign team, you can come in whenever you need.", link: { label: 'Hours and access', to: '/location' } },
-  { q: 'Do you have backup power?', a: 'Yes. We run on backup power, so the lights, Wi-Fi, and coffee machines keep going even when the grid doesn\'t. You can work without worrying about outages. We guarantee that your work day won\'t be impacted by the infamous "Load-Shedding".', link: { label: 'See pricing', to: '/pricing' } },
+  { q: 'Do you have backup power?', a: 'Yes. We run on backup power, so the lights, Wi-Fi, and coffee machines keep going even when the grid doesn\'t. You can work without worrying about outages. We guarantee that your work day won\'t be impacted by the infamous "load shedding".', link: { label: 'See pricing', to: '/pricing' } },
   { q: 'Is there parking and security at Wembley Square?', a: "Yes. On-site secure parking is available, and the building has 24/7 security that you'll only be able to get through if you are registered with Co Work Cape Town. You'll feel safe arriving early, leaving late, or stepping out for a break.", link: { label: 'Directions and parking', to: '/location' } },
   { q: 'Can a UK or US company rent an office for its South African staff?', a: 'Yes. See our International Teams hub for more.', link: { label: 'Office space for your South African team', to: '/international-teams' } },
 ]

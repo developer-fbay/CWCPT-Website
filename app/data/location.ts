@@ -1,6 +1,7 @@
 // Location: the approved copy, draft v9 (Google Doc 1m2DiHBaUN12u6A42Wenzxp5UsL1wFisi8clJnMOYN54, approved
 // 16 Nov 2026), word for word. Replaces the old Gallery. The real Google Maps link is still to confirm with Codi
 // (the Doc gives a bare maps.google.com): the link and the embed below search the approved address.
+import { tourHref } from './tour'
 import { photo } from './types'
 
 export const locationSeo = {
@@ -70,13 +71,13 @@ export const inside = {
 
 export const hours = {
   heading: ['Hours and', 'access'],
-  text: 'Members: 24 hours a day, every day, with an access tag. Staff on site: 7am to 7pm on weekdays. Visitors and tours: 7am to 7pm, the same as staff hours. Security is on duty 24/7, and entry is only for people registered with Co Work Cape Town.',
+  text: 'Members: 24 hours a day, every day, with an access tag. Staff on site: 7am to 7pm on weekdays. Security is on duty 24/7, and entry is only for people registered with Co Work Cape Town.',
 }
 
 export const locationClose = {
   lines: ['Come and', 'see it'],
   actions: [
-    { label: 'Book a tour', to: '/contact-us?for=tour', cta: 'location_band_tour' },
+    { label: 'Book a tour', to: tourHref, cta: 'location_band_tour' },
     { label: 'Check availability', to: '/contact-us', cta: 'location_band_check_availability', variant: 'ghost' as const },
   ],
 }

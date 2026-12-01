@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tourHref } from '~/data/tour'
 import { aboutFacts, aboutHero, aboutSeo, factsChecked, group, mentions, people, whyItExists } from '~/data/about'
 import { reviews } from '~/data/reviews'
 
@@ -15,7 +16,7 @@ const team = people.filter((p) => filled(p.name))
     <PageHero :title="aboutHero.title" :crumbs="crumbs" :image="aboutHero.image" rating>
       <p v-if="filled(aboutHero.intro)">{{ aboutHero.intro }}</p>
       <template #actions>
-        <Btn to="/contact-us?for=tour" cta="about_hero_tour">Book a tour</Btn>
+        <Btn :to="tourHref" cta="about_hero_tour">Book a tour</Btn>
         <Btn to="/pricing" variant="ghost" cta="about_hero_pricing">See pricing</Btn>
       </template>
     </PageHero>

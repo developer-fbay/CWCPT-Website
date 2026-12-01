@@ -110,7 +110,8 @@ export default defineNuxtConfig({
     '/api/**': { headers: { 'cache-control': 'no-store' } },
     // Old addresses: real 301s. Add any old WordPress address that changed here before launch.
     '/gallery': { redirect: { to: '/location', statusCode: 301 } },
-    '/book-a-tour': { redirect: { to: '/contact-us', statusCode: 301 } },
     '/contact': { redirect: { to: '/contact-us', statusCode: 301 } },
+    // The old site's tour address: tours are booked in a popup now, or through the form's tour request (2026-12-01)
+    '/book-a-tour': { redirect: { to: '/contact-us?for=tour', statusCode: 301 } },
   },
 })
