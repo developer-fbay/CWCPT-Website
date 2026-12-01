@@ -13,7 +13,7 @@ const setView = (v: 'grid' | 'list') => { switched.value = true; view.value = v 
 
 <template>
   <div>
-    <PageHero :title="officesHero.title" :crumbs="crumbs" :image="officesHero.image" rating>
+    <PageHero :title="officesHero.title" :crumbs="crumbs" :image="officesHero.image" framed :corner="false">
       <p v-for="p in officesHero.paragraphs" :key="p">{{ p }}</p>
       <template #actions>
         <Btn to="/contact-us?for=office" cta="offices_hero_check_availability">Check availability</Btn>
@@ -62,7 +62,7 @@ const setView = (v: 'grid' | 'list') => { switched.value = true; view.value = v 
       <div class="wrap stack-lg">
         <div class="sec-top">
           <SectionHeading id="inc-h" :lines="officeIncludes.heading" />
-          <div class="row r-body links">
+          <div class="r-body sec-top__end">
             <TextLink v-for="l in officeIncludes.links" :key="l.to" :to="l.to" light>{{ l.label }}</TextLink>
           </div>
         </div>

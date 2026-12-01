@@ -92,6 +92,9 @@
 .h1 { font-size: var(--fs-h1); }
 .h3 { font-size: var(--fs-h3); }
 .sec-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px 56px; align-items: end; }
+/* Links or a rating beside a heading sit on the right edge of the page; under the heading (narrow screens) on the left */
+.sec-top__end { justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px 28px; }
+@media (max-width: 1000px) { .sec-top__end { justify-self: start; justify-content: flex-start; } }
 
 /* ---------- Facts ---------- */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px 0; }

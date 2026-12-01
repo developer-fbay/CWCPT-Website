@@ -15,7 +15,6 @@ export const roomsHero = {
     'Co Work Cape Town offers meeting room hire in Cape Town at Wembley Square, Gardens. Every room has conferencing equipment, a whiteboard, high-speed internet and backup power.',
     'Members book with their monthly credits. Anyone else can hire a room on a quote. You also get bold, quality coffee to fuel any meeting.',
   ],
-  note: 'Quotes answered within 24 hours.',
   image: photo('photos', 'meeting-room-8846', 'A meeting room at Co Work Cape Town, Wembley Square, Gardens'),
 }
 

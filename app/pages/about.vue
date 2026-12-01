@@ -61,7 +61,7 @@ const team = people.filter((p) => filled(p.name))
       <div class="wrap">
         <div class="sec-top">
           <SectionHeading id="rev-h" label="Reviews" :lines="['Members', 'say']" />
-          <div class="row r-body rev-meta"><Rating /></div>
+          <div class="r-body sec-top__end rev-meta"><Rating /></div>
         </div>
       </div>
       <ReviewsMarquee :reviews="reviews" class="rev-marq" />
@@ -100,7 +100,6 @@ const team = people.filter((p) => filled(p.name))
 .person__img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius); background: #111111; }
 .person__n { font-weight: 800; font-size: 18px; }
 .reviews { overflow: hidden; }
-.rev-meta { justify-content: flex-end; }
 .rev-marq { margin-top: 44px; }
-@media (max-width: 960px) { .split { grid-template-columns: 1fr; } .rev-meta { justify-content: flex-start; } }
+@media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
 </style>

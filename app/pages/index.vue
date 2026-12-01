@@ -295,7 +295,7 @@ const officePhotos = [
       <div class="wrap stack">
         <div class="sec-top">
           <SectionHeading id="blog-h" label="Blog" :lines="['From the', 'blog']" />
-          <div class="r-body"><TextLink to="/blog" light cta="home_blog">All posts</TextLink></div>
+          <div class="r-body sec-top__end"><TextLink to="/blog" light cta="home_blog">All posts</TextLink></div>
         </div>
         <div class="post-grid">
           <PostCard v-for="(p, i) in posts" :key="p.slug" :post="p" class="r-item" :style="{ '--i': i }" />

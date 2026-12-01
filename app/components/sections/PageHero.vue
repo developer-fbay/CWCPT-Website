@@ -7,8 +7,8 @@ import { Comment } from 'vue'
  * Slots: default (lead), `actions`, `after` (anything under the buttons). `compactMobile` drops the photo square
  * on phones and tablets, so a page whose job is below the hero (Contact) gets there sooner. `framed`: the photo in
  * a thick white frame with the logo's white square and black mountain line on its bottom-left corner (LogoSections
- * board, 02-design-system "No strip light frames on photos"). For one hero only, so it stays special; not in use
- * since the contact page went back to its original layout (2026-12-01).
+ * board, 02-design-system "No strip light frames on photos"). `:corner="false"` leaves the square off: just the
+ * framed photo (Offices and Meeting rooms, Jesse, 2026-12-01).
  */
 const slots = useSlots()
 // A lead slot whose only child is switched off (v-if) renders nothing, so it leaves no gap
@@ -21,8 +21,11 @@ withDefaults(
     rating?: boolean
     compactMobile?: boolean
     framed?: boolean
+    /** With `framed`: the logo's square on the frame's corner (default) or not */
+    corner?: boolean
   }>(),
   {
+    corner: true,
     image: () => ({
       src: '/images/hero/home-hero-poster-960.webp',
       srcset: '/images/hero/home-hero-poster-960.webp 960w, /images/hero/home-hero-poster-1920.webp 1920w',
@@ -33,7 +36,7 @@ withDefaults(
 </script>
 
 <template>
-  <section class="ph" :class="{ 'ph--compact': compactMobile, 'ph--framed': framed }" data-rv>
+  <section class="ph" :class="{ 'ph--compact': compactMobile, 'ph--framed': framed, 'ph--cornered': framed && corner }" data-rv>
     <div class="wrap ph__grid">
       <!-- The photo rises in inside the frame; the frame and its corner square fade in whole (a clip on the frame
            would cut off the square, which sticks out past it) -->
@@ -41,7 +44,7 @@ withDefaults(
         <div class="ph__photo r-media">
           <img :src="image.src" :srcset="image.srcset" sizes="(max-width: 960px) 90vw, 400px" :alt="image.alt" width="400" height="400" fetchpriority="high">
         </div>
-        <span class="ph__corner" aria-hidden="true"><span class="line-mask ph__corner-line" /></span>
+        <span v-if="corner" class="ph__corner" aria-hidden="true"><span class="line-mask ph__corner-line" /></span>
       </div>
       <div v-else class="ph__sq r-media">
         <img :src="image.src" :srcset="image.srcset" sizes="(max-width: 960px) 90vw, 400px" :alt="image.alt" width="400" height="400" fetchpriority="high">
@@ -87,6 +90,8 @@ withDefaults(
   .ph__sq { max-width: 420px; }
   .ph--compact .ph__sq, .ph--compact .ph__frame { display: none; }
   /* The corner square stays inside the page margin on narrow screens */
-  .ph__frame { max-width: 420px; margin: 0 0 6% 6%; }
+  .ph__frame { max-width: 420px; }
+  /* Room for the corner square to stick out, inside the page margin */
+  .ph--cornered .ph__frame { margin: 0 0 6% 6%; }
 }
 </style>

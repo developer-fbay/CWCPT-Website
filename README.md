@@ -144,8 +144,9 @@ in markdown, commit and push. The file name is the address (`/blog/your-post-add
 - No tour hours anywhere (tour times will come from the booking), no office count ("nine"), no "Available" or
   "Let" on offices, and the closing band carries only its two buttons (Michael's SW-12 and SW-14 to SW-16).
   Anything else is a text link.
-- `PageHero framed` puts the photo in a thick white frame with the logo's square on its bottom-left corner. Use it
-  on one page only, so it stays special (not in use at the moment).
+- `PageHero framed` puts the photo in a thick white frame with the logo's square on its bottom-left corner;
+  `:corner="false"` leaves the square off. Offices and Meeting rooms use the frame without the square; the version
+  with the square is kept for one page, so it stays special (not in use at the moment).
 - Every price in pounds, excluding VAT: no rand figures, no billing-currency lines, no currency switch, and no office
   prices (offices are quoted per office; the figures stay in `app/data/offices.ts` but are never shown).
 - Heading, figure and text sizes come from the `--fs-*` tokens, never a typed size (rules: one scale from the H1). Hero sizes follow the window's height too, so

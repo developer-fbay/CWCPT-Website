@@ -8,13 +8,12 @@ usePageSeo({ ...roomsSeo, path: '/meeting-rooms', breadcrumbs: crumbs, faqs: roo
 
 <template>
   <div>
-    <PageHero :title="roomsHero.title" :crumbs="crumbs" :image="roomsHero.image">
+    <PageHero :title="roomsHero.title" :crumbs="crumbs" :image="roomsHero.image" framed :corner="false">
       <p v-for="p in roomsHero.paragraphs" :key="p">{{ p }}</p>
       <template #actions>
         <Btn to="/contact-us?for=room" cta="rooms_hero_check_availability">Check availability</Btn>
         <Btn :to="tourHref" variant="ghost" cta="rooms_hero_tour">Book a tour</Btn>
       </template>
-      <template #after><p class="label r-btns">{{ roomsHero.note }}</p></template>
     </PageHero>
 
     <!-- The six rooms, on white: things people choose -->
