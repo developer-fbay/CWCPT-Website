@@ -44,9 +44,9 @@ export const hero = {
 }
 
 // "More than just desks" layout, from the WhyBlack board. All three keep the fact strip or big facts and the
-// heading; the reasons are: 'B' a still ruled grid, four across (chosen 2026-11-19); 'A' one strip drifting past;
-// 'C' a ruled list beside big facts.
-export const whyLayout: 'A' | 'B' | 'C' = 'B'
+// heading; the reasons are: 'A' one strip drifting past (the carousel in Codi's homepage task, 1 Dec); 'B' a still
+// ruled grid, four across (chosen 2026-11-19, until then); 'C' a ruled list beside big facts.
+export const whyLayout: 'A' | 'B' | 'C' = 'A'
 // Trial (Jesse, 2026-12-01): "More than just desks" without its label and heading on screen, so the reasons grid
 // follows the hero straight away. The heading stays for screen readers and search engines. true brings it back.
 export const whyShowHeading = false

@@ -9,7 +9,11 @@ import { site } from '~/data/site'
 import { photo, type BlogCard } from '~/data/types'
 import { maps } from '~/data/location'
 
-// Structure and look: the HomeBW board as of 2026-12-01 (section list in _context/03-pages.md). Facts: approved copy.
+// Structure and look: the HomeBW board as of 2026-12-01 (section list in _context/03-pages.md), in the section order
+// and backgrounds of Codi's homepage task (Notion, 1 Dec): hero, reasons, who works here, the international band
+// (white), plans, offices (white), three steps, meeting rooms (white), reviews, then the map before the FAQs (white;
+// Jesse swapped those two back, 2026-12-02), closing band.
+// Facts: approved copy.
 const { siteUrl } = useRuntimeConfig().public
 usePageSeo({
   title: homeSeo.title,
@@ -133,9 +137,9 @@ const officePhotos = [
     <!-- Plans (no strip light above them since 2026-12-01) -->
     <section class="plans-sec" data-rv aria-labelledby="plans-h">
       <div class="wrap">
-        <!-- A narrower block than the page (Jesse, 2026-12-01: smaller cards); the heading row keeps "Full pricing"
-             on the cards' right edge -->
-        <div class="plans-in stack">
+        <!-- The cards fill the container width again (Jesse, 2026-12-02; narrowed to 1080px on 2026-12-01); the
+             heading row keeps "Full pricing" on the cards' right edge -->
+        <div class="stack">
           <div class="sec-top">
             <SectionHeading id="plans-h" label="Pricing" :lines="['Pick your', 'plan']" />
             <div class="r-body plans-more">
@@ -201,9 +205,10 @@ const officePhotos = [
       </div>
     </section>
 
-    <!-- Meeting rooms, MeetingRoomsOptions E: like the offices section. Words, the room names (links to each room) and
-         buttons on the left, the photo on the right; the approved line (HOME-26) in the box under the names. -->
-    <section v-if="roomsLayout === 'E'" class="sec rooms-e" data-rv aria-labelledby="rooms-h">
+    <!-- Meeting rooms, MeetingRoomsOptions E: like the offices section, and on white like it (Codi, 1 Dec). Words, the
+         room names (links to each room) and buttons on the left, the photo on the right; the approved line (HOME-26)
+         in the box under the names. -->
+    <section v-if="roomsLayout === 'E'" class="sec rooms-e on-white" data-rv aria-labelledby="rooms-h">
       <div class="wrap rooms-e__grid">
         <div class="stack">
           <SectionHeading id="rooms-h" :label="homeRooms.label" :lines="homeRooms.heading" />
@@ -218,8 +223,8 @@ const officePhotos = [
           </nav>
           <p class="rooms-e__tip r-body">{{ homeRooms.note }}</p>
           <div class="row r-btns rooms__btns">
-            <Btn :to="homeRooms.action.to" :cta="homeRooms.action.cta">{{ homeRooms.action.label }}</Btn>
-            <TextLink :to="homeRooms.link.to" light cta="home_rooms">{{ homeRooms.link.label }}</TextLink>
+            <Btn :to="homeRooms.action.to" variant="black" :cta="homeRooms.action.cta">{{ homeRooms.action.label }}</Btn>
+            <TextLink :to="homeRooms.link.to" cta="home_rooms">{{ homeRooms.link.label }}</TextLink>
           </div>
         </div>
         <div class="rooms-e__ph zoom r-media">
@@ -257,25 +262,6 @@ const officePhotos = [
       </div>
     </section>
 
-    <!-- Location: the Google map, shown straight away -->
-    <section class="loc" data-rv aria-labelledby="loc-h">
-      <div class="wrap loc__grid">
-        <div class="stack">
-          <SectionHeading id="loc-h" label="Location" :lines="['Find us at', 'Wembley Square']" />
-          <p class="lead r-body"><b>{{ locationTeaser.address }}</b></p>
-          <p v-if="filled(locationTeaser.text)" class="lead muted r-body">{{ locationTeaser.text }}</p>
-          <div class="row r-btns">
-            <Btn :to="tourHref" cta="home_location_tour">Book a tour</Btn>
-            <TextLink to="/location" light cta="home_directions">Directions and parking</TextLink>
-          </div>
-        </div>
-        <MapEmbed :src="maps.embed" class="r-media loc__map" />
-      </div>
-    </section>
-
-    <!-- Trial: the reasons grid's thin rule as a divider, since Location and Reviews are both on black -->
-    <div class="wrap"><hr class="divider"></div>
-
     <!-- Reviews drifting past -->
     <section class="sec reviews" data-rv aria-labelledby="reviews-h">
       <div class="wrap">
@@ -300,6 +286,26 @@ const officePhotos = [
         <div class="post-grid">
           <PostCard v-for="(p, i) in posts" :key="p.slug" :post="p" class="r-item" :style="{ '--i': i }" />
         </div>
+      </div>
+    </section>
+
+    <!-- Trial: the reasons grid's thin rule as a divider, since Reviews and Location are both on black -->
+    <div class="wrap"><hr class="divider"></div>
+
+    <!-- Location: the Google map, shown straight away; before the questions (Jesse, 2026-12-02, swapping back
+         Codi's map-after-FAQs) -->
+    <section class="loc" data-rv aria-labelledby="loc-h">
+      <div class="wrap loc__grid">
+        <div class="stack">
+          <SectionHeading id="loc-h" label="Location" :lines="['Find us at', 'Wembley Square']" />
+          <p class="lead r-body"><b>{{ locationTeaser.address }}</b></p>
+          <p v-if="filled(locationTeaser.text)" class="lead muted r-body">{{ locationTeaser.text }}</p>
+          <div class="row r-btns">
+            <Btn :to="tourHref" cta="home_location_tour">Book a tour</Btn>
+            <TextLink to="/location" light cta="home_directions">Directions and parking</TextLink>
+          </div>
+        </div>
+        <MapEmbed :src="maps.embed" class="r-media loc__map" />
       </div>
     </section>
 
@@ -377,8 +383,6 @@ const officePhotos = [
 
 /* No strip light over the plans since 2026-12-01 (Jesse): plain section spacing under the white band */
 .plans-sec { padding: var(--sec-y) 0; }
-/* The sag runs edge to edge, its ends just off the screen, straight under the white band */
-.plans-in { max-width: 1080px; margin-inline: auto; }
 /* "Full pricing" ends on the cards' right edge; the billing note sits centred under the cards */
 .plans-more { justify-self: end; }
 .plans-note { font-size: 14px; text-align: center; }
@@ -394,7 +398,7 @@ const officePhotos = [
    left (2026-11-19) so the line clears the "Private offices" label and the heading's first letters */
 .bracket__sl { position: absolute; left: -1.9em; top: -1.78em; width: 8.03em; height: 3.64em; z-index: -1; pointer-events: none; }
 
-.moving { padding-top: var(--sec-y); }
+.moving { padding-block: var(--sec-y); }
 .moving__btns { justify-content: flex-end; }
 
 /* Meeting rooms: the kit as a ruled list with glowing icons; the photo darkens at its foot for the room names */
@@ -408,13 +412,12 @@ const officePhotos = [
 .rooms__fade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--black) 90%, transparent)); pointer-events: none; }
 .rooms__names { position: absolute; left: 28px; right: 28px; bottom: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* Meeting rooms, E: the offices section's shape on black. The picked pill turns white and catches the tube light;
-   its room's line sits in a thin outlined box */
+/* Meeting rooms, E: the offices section's shape, on white like it; the approved line sits in a thin outlined box */
 .rooms-e__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
-.rooms-e__tip { padding: 18px 22px; border: 1px solid var(--line-mid); border-radius: var(--radius); font-size: 15px; }
+.rooms-e__tip { padding: 18px 22px; border: 1px solid var(--line-light); border-radius: var(--radius); font-size: 15px; }
 .rooms-e__ph { height: clamp(300px, 52vh, 460px); border-radius: var(--radius); }
 
-.loc { padding-bottom: var(--sec-y); }
+.loc { padding-block: var(--sec-y); }
 /* Map on the left, words on the right (Jesse, 2026-12-01). The words stay first in the page, so phones and
    screen readers get the heading before the map. */
 .loc__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: center; }

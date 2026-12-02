@@ -4,7 +4,8 @@ import { hero } from '~/data/home'
 /**
  * Home hero, E + I from the HeroLetters board. Left, on black: the H1 (the keyword line, styled small like the
  * location line: decided 2026-11-18), then "Co Work / Cape / Town." cut out of the black so the view shows
- * through the letters (the poster still), the lit full stop, "is Lekker", the intro, the buttons and the rating.
+ * through the letters (the poster still), the lit full stop, "is Lekker" straight under the name, the intro, the
+ * buttons, and the rating under them (Codi's homepage task, 1 Dec).
  * Right: the hero video plays inside a big version of the logo's block, darkened, with the white mountain
  * line over it, and the 24/7 card on its corner.
  */
@@ -29,8 +30,8 @@ import { hero } from '~/data/home'
         <p v-if="filled(hero.intro)" class="lead muted hh__intro r-body">{{ hero.intro }}</p>
         <div class="row r-btns hh__btns">
           <Btn v-for="a in hero.actions" :key="a.label" :to="a.to" :variant="a.variant" :cta="a.cta">{{ a.label }}</Btn>
-          <Rating class="hh__rating" />
         </div>
+        <div class="r-btns"><Rating /></div>
       </div>
 
       <div class="hh__art">
@@ -54,7 +55,7 @@ import { hero } from '~/data/home'
 /* The whole hero fits a laptop screen at 125% scaling: sizes follow the window's height as well as its width */
 .hh { padding: clamp(28px, 6vh, 64px) 0 clamp(56px, 8vw, 96px); }
 .hh__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
-.hh__text { display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 24px); min-width: 0; }
+.hh__text { --hh-gap: clamp(14px, 2.4vh, 24px); display: flex; flex-direction: column; gap: var(--hh-gap); min-width: 0; }
 
 /* The H1: the keyword line, set small like the location line (no dash before it: Jesse, 2026-11-20) */
 .badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.4; }
@@ -69,10 +70,10 @@ import { hero } from '~/data/home'
 }
 .see .dot { -webkit-text-fill-color: var(--white); color: var(--white); }
 
-.hh__rot { display: flex; align-items: baseline; gap: 18px; }
+/* "is Lekker" sits straight under the name, without the column's gap (Codi, 1 Dec: higher) */
+.hh__rot { display: flex; align-items: baseline; gap: 18px; margin-top: calc(-1 * var(--hh-gap)); }
 .hh__is { font-size: 26px; font-weight: 800; }
 .hh__intro { max-width: 620px; }
-.hh__rating { margin-left: 10px; }
 
 /* The logo's block with the video and the mountain line */
 .hh__art { position: relative; padding: 0 24px 24px 0; }
@@ -90,13 +91,12 @@ import { hero } from '~/data/home'
 /* Short laptop screens: a 1080p laptop at 150% scaling shows about 1280 x 600 */
 @media (min-width: 961px) and (max-height: 640px) {
   .hh { padding-top: 20px; }
-  .hh__text { gap: 12px; }
+  .hh__text { --hh-gap: 12px; }
   .hh__intro { font-size: 16px; }
 }
 
 @media (max-width: 960px) {
   .hh__grid { grid-template-columns: 1fr; }
   .hh__block { margin-left: 0; }
-  .hh__rating { margin-left: 0; }
 }
 </style>

@@ -4,7 +4,8 @@
 // desk, office space. Since Michael's feedback (Web-developer-feedback, SW-05 to SW-07, HOME-09 to HOME-14; Jesse
 // asked to match it, 2026-12-01): every price in pounds, excluding VAT; no rand, no billing currencies, no office
 // prices (offices are quoted per office). What a hot desk includes is not confirmed (OQ-01): its badge and points
-// stay as [briefs], which the cards hide.
+// stay as [briefs], which the cards hide. The hero's first sentence now opens on "Shared office space in Cape Town"
+// (Jesse, 2026-12-02), so it doesn't repeat "Coworking Cape Town prices" from the title and the price heading.
 import { tourHref } from './tour'
 import { photo, type Faq } from './types'
 
@@ -35,7 +36,7 @@ export const pricingHero = {
   image: photo('photos', 'hot-desking-space-192019', 'A dedicated desk with two screens at Co Work Cape Town'),
   title: 'Coworking and office pricing in Gardens, Cape Town',
   paragraphs: [
-    'Coworking Cape Town prices at Co Work Cape Town start at £150 a month for a hot desk, excluding VAT. A dedicated desk is £200 a month, and office space is priced for your team.',
+    'Shared office space in Cape Town starts at £150 a month for a hot desk, excluding VAT. A dedicated desk is £200 a month, and office space is priced for your team.',
     'Three things, three prices. Parking and additional access tags cost extra. Prices are shown in pounds (£).',
   ],
 }

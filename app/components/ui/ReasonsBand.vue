@@ -1,9 +1,9 @@
 <script setup lang="ts">
 /**
- * The reasons as one ruled strip drifting past (WhyBlack option A), each with the original site's glowing
- * icon, which stutters on hover; hovering pauses the strip. The list runs twice so the loop is seamless; the
- * second run is hidden from screen readers. Reduced motion: the strip stands still and wraps, so every
- * reason stays on screen.
+ * The reasons as one strip drifting past (WhyBlack option A), each with the original site's glowing icon, which
+ * stutters on hover. No rules above and below it, and it keeps moving under the pointer (Jesse, 2026-12-02). The
+ * list runs twice so the loop is seamless; the second run is hidden from screen readers. Reduced motion: the strip
+ * stands still and wraps, so every reason stays on screen.
  */
 defineProps<{ items: { icon: string; label: string }[] }>()
 </script>
@@ -27,8 +27,10 @@ defineProps<{ items: { icon: string; label: string }[] }>()
 </template>
 
 <style scoped>
-.reasons { border-block: 1px solid var(--line-mid); padding: 22px 0; }
+.reasons { padding: 22px 0; }
 .reasons__track { gap: 0; animation-duration: 45s; }
+/* The marquees pause under the pointer (system.css); this one doesn't */
+.reasons:hover .reasons__track { animation-play-state: running; }
 .reasons__item { display: inline-flex; align-items: center; gap: 14px; padding: 0 40px; white-space: nowrap; }
 .reasons__item p { font-size: 17px; font-weight: 800; font-stretch: 104%; line-height: 1.3; }
 
