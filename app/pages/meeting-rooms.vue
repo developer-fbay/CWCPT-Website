@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { tourHref } from '~/data/tour'
-import { booths, everyRoom, members, notMember, roomFaqs, rooms, roomsClose, roomsHero, roomsIntro, roomsSeo } from '~/data/meetingRooms'
+import { booths, dayHire, everyRoom, members, roomFaqs, rooms, roomsClose, roomsHeading, roomsHero, roomsSeo } from '~/data/meetingRooms'
 
 const crumbs = [{ label: 'Home', to: '/' }, { label: 'Meeting rooms' }]
 usePageSeo({ ...roomsSeo, path: '/meeting-rooms', breadcrumbs: crumbs, faqs: roomFaqs })
@@ -12,17 +11,13 @@ usePageSeo({ ...roomsSeo, path: '/meeting-rooms', breadcrumbs: crumbs, faqs: roo
       <p v-for="p in roomsHero.paragraphs" :key="p">{{ p }}</p>
       <template #actions>
         <Btn to="/contact-us?for=room" cta="rooms_hero_check_availability">Check availability</Btn>
-        <Btn :to="tourHref" variant="ghost" cta="rooms_hero_tour">Book a tour</Btn>
       </template>
     </PageHero>
 
     <!-- The six rooms, on white: things people choose -->
     <section class="sec on-white" data-rv aria-labelledby="rooms-h">
       <div class="wrap stack-lg">
-        <div class="sec-top">
-          <SectionHeading id="rooms-h" :lines="roomsIntro.heading" />
-          <p class="lead r-body">{{ roomsIntro.text }}</p>
-        </div>
+        <SectionHeading id="rooms-h" :lines="roomsHeading" />
         <div class="rooms">
           <article v-for="(r, i) in rooms" :id="r.anchor" :key="r.anchor" class="card-w lift room r-item" :style="{ '--i': i % 3 }">
             <div class="zoom room__img">
@@ -44,7 +39,7 @@ usePageSeo({ ...roomsSeo, path: '/meeting-rooms', breadcrumbs: crumbs, faqs: roo
       </div>
     </section>
 
-    <section class="sec" data-rv aria-label="Members and visitors">
+    <section class="sec" data-rv aria-label="Members and day hire">
       <div class="wrap split">
         <div class="stack">
           <SectionHeading :lines="members.heading" />
@@ -52,11 +47,9 @@ usePageSeo({ ...roomsSeo, path: '/meeting-rooms', breadcrumbs: crumbs, faqs: roo
           <div class="r-btns"><TextLink :to="members.link.to" light>{{ members.link.label }}</TextLink></div>
         </div>
         <div class="stack">
-          <div class="sh">
-            <h2 class="mono h2"><span class="mask"><span>{{ notMember.heading[0] }}<span class="dot">?</span></span></span></h2>
-          </div>
-          <p v-for="p in notMember.paragraphs" :key="p" class="lead muted r-body">{{ p }}</p>
-          <div class="r-btns"><TextLink :to="notMember.link.to" light>{{ notMember.link.label }}</TextLink></div>
+          <SectionHeading :lines="dayHire.heading" />
+          <p v-for="p in dayHire.paragraphs" :key="p" class="lead muted r-body">{{ p }}</p>
+          <div class="r-btns"><TextLink :to="dayHire.link.to" light cta="rooms_day_hire_check_availability">{{ dayHire.link.label }}</TextLink></div>
         </div>
       </div>
     </section>
@@ -81,7 +74,7 @@ usePageSeo({ ...roomsSeo, path: '/meeting-rooms', breadcrumbs: crumbs, faqs: roo
       </div>
     </section>
 
-    <ClosingBand :lines="roomsClose.lines" :actions="roomsClose.actions" />
+    <ClosingBand :lines="roomsClose.lines" :actions="roomsClose.actions" whole />
   </div>
 </template>
 

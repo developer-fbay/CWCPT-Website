@@ -1,36 +1,34 @@
 // Meeting rooms: the approved copy, draft v5 (Google Doc 1sv9hLUnEUhkodMKwG1OQ__4Ob_8eOMSkceCHe2Ot96o, approved
-// 16 Nov 2026), word for word. Room sizes and capacities are not published. Which photo shows which room is
-// still to confirm, so room cards carry a generic photo alt.
+// 16 Nov 2026), word for word, with Nicayla's review on top (Web-developer-feedback, ROOM-01 to ROOM-22, 2026-12-07):
+// rooms are mainly for members, and day hire is for events, on request. Room sizes and capacities are not published.
+// Which photo shows which room is still to confirm, so room cards carry a generic photo alt.
 import { photo, type Faq } from './types'
 
 export const roomsSeo = {
   title: 'Meeting room hire in Cape Town',
   description:
-    'Meeting room and boardroom hire at Wembley Square, Gardens, Cape Town. Conferencing kit, whiteboards and backup power. Request a quote today.',
+    'Meeting room and boardroom hire at Wembley Square, Gardens, Cape Town. Conferencing kit, whiteboards and backup power. Day hire for events on request.',
 }
 
 export const roomsHero = {
   title: 'Meeting rooms and boardroom hire in Gardens, Cape Town',
   paragraphs: [
     'Co Work Cape Town offers meeting room hire in Cape Town at Wembley Square, Gardens. Every room has conferencing equipment, a whiteboard, high-speed internet and backup power.',
-    'Members book with their monthly credits. Anyone else can hire a room on a quote. You also get bold, quality coffee to fuel any meeting.',
+    'Members book rooms with their monthly credits. Day hire for events is available on request.',
   ],
   image: photo('photos', 'meeting-room-8846', 'A meeting room at Co Work Cape Town, Wembley Square, Gardens'),
 }
 
-export const roomsIntro = {
-  heading: ['Meeting room hire', 'at Wembley Square'],
-  text: 'Pick a room by name and we will confirm its size and capacity when you enquire. What each room has is listed further down this page.',
-}
+export const roomsHeading = ['Meeting rooms', 'at Wembley Square']
 
 const roomPhotos = ['meeting-room-8846', 'meeting-room-8848', 'meeting-room-8850']
 export const rooms = [
-  { name: 'Just Now', anchor: 'just-now', line: 'Ask us about capacity for board meetings and workshops.' },
-  { name: 'Right Now', anchor: 'right-now', line: 'Ask us about capacity for client presentations.' },
-  { name: 'Ag Man', anchor: 'ag-man', line: 'Ask us about capacity for team meetings.' },
-  { name: 'Ja Now', anchor: 'ja-now', line: 'Ask us whether it suits your interview or call.' },
-  { name: 'Now Now', anchor: 'now-now', line: 'Ask us whether it suits your interview or call.' },
-  { name: 'Ja Nee', anchor: 'ja-nee', line: 'Ask us whether it suits your one-to-one or private call.' },
+  { name: 'Just Now', anchor: 'just-now', line: 'Ask us if it suits your board meeting or workshop.' },
+  { name: 'Right Now', anchor: 'right-now', line: 'Ask us if it suits your client presentation.' },
+  { name: 'Ag Man', anchor: 'ag-man', line: 'Ask us if it suits your team meeting.' },
+  { name: 'Ja Now', anchor: 'ja-now', line: 'Ask us if it suits your interview or call.' },
+  { name: 'Now Now', anchor: 'now-now', line: 'Ask us if it suits your interview or call.' },
+  { name: 'Ja Nee', anchor: 'ja-nee', line: 'Ask us if it suits your one-to-one or private call.' },
 ].map((r, i) => ({ ...r, image: photo('photos', roomPhotos[i % roomPhotos.length]!, 'A meeting room at Co Work Cape Town') })) // stand-in photos until each room's own is confirmed (PLAN.md), so the alt does not name the room
 
 export const booths = {
@@ -41,21 +39,17 @@ export const booths = {
 export const members = {
   heading: ['Members'],
   paragraphs: [
-    "Desks and private offices both include meeting room credits each month. Members book rooms with credits through our booking system, and your company can buy more. Purchased credits never expire and are shared across your company's users. Ask us how many credits your plan includes.",
+    "Dedicated desks and private offices include meeting room credits each month. Members book rooms with credits through our booking system, and your company can buy more. Purchased credits never expire and are shared across your company's users. Ask us how many credits your plan includes.",
   ],
   link: { label: 'See what each plan includes on our Pricing page', to: '/pricing' },
 }
 
-export const notMember = {
-  heading: ['Not a member'],
-  question: true,
+export const dayHire = {
+  heading: ['Day hire', 'for events'],
   paragraphs: [
-    'You can hire a room without joining. Tell us the date, time and headcount and we will quote.',
-    'It suits visiting teams, interviews and offsites.',
-    'Planning for a larger group? Send us your headcount and we will confirm what we can offer.',
-    'Send your details through our quote form and say in your message that it is a meeting room enquiry.',
+    "Rooms can be hired by the day for events, such as offsites, interview days and visiting teams. You don't need to be a member. Tell us the date, your headcount and what you have planned, and we will send you a quote. For larger groups, we will confirm what we can offer.",
   ],
-  link: { label: 'Quote form', to: '/contact-us?for=room' },
+  link: { label: 'Check availability', to: '/contact-us?for=room' },
 }
 
 export const everyRoom = {
@@ -70,13 +64,13 @@ export const everyRoom = {
 }
 
 export const roomFaqs: Faq[] = [
-  { q: "Can I hire a meeting room if I'm not a member?", a: 'Yes. Tell us the date, time and headcount through the quote form and we will send you a quote.', link: { label: 'Quote form', to: '/contact-us?for=room' } },
-  { q: 'How much does a boardroom cost for a day?', a: 'It is quoted, so tell us your date and headcount.' },
+  { q: "Can I hire a meeting room if I'm not a member?", a: 'Yes, for events. Tell us the date, time and headcount and we will send you a quote.', link: { label: 'Check availability', to: '/contact-us?for=room' } },
+  { q: 'How much does a boardroom cost for a day?', a: 'Meeting rooms can be booked out by members using their monthly credits. Day hire for events is quoted, so tell us your date and headcount.' },
   { q: 'Is there parking for visitors?', a: 'On-site secure parking is available at Wembley Square. Visitor parking is sold at its own rate by Wembley Square.', link: { label: 'Directions and parking', to: '/location' } },
-  { q: 'Can you host an interview day or an offsite?', a: 'Tell us what you have planned and we will confirm which rooms and times we can offer.' },
+  { q: 'Can you host an interview day or an offsite?', a: 'Yes, on request. Tell us what you have planned and we will confirm which rooms and dates we can offer.' },
 ]
 
 export const roomsClose = {
-  lines: ['Need a room next week?', 'Ask for a quote today'],
+  lines: ['Planning an event?', 'Ask about day hire'],
   actions: [{ label: 'Check availability', to: '/contact-us?for=room', cta: 'rooms_band_check_availability' }],
 }

@@ -24,7 +24,7 @@ usePageSeo({ ...pricingSeo, path: '/pricing', breadcrumbs: crumbs, faqs: pricing
     <section class="sec" data-rv aria-labelledby="inc-h">
       <div class="wrap stack-lg">
         <SectionHeading id="inc-h" :lines="included.heading" />
-        <DataTable :columns="['', ...included.columns]" :rows="included.rows" caption="What's included with each plan" />
+        <IncludedTable :columns="included.columns" :rows="included.rows" :featured="plans.find((p) => p.featured)?.name" caption="What's included with each plan" />
         <p class="muted r-body note">{{ included.note }}</p>
       </div>
     </section>
@@ -35,10 +35,7 @@ usePageSeo({ ...pricingSeo, path: '/pricing', breadcrumbs: crumbs, faqs: pricing
         <dl class="terms">
           <div v-for="(t, i) in terms.items" :key="t.title" class="terms__item r-item" :style="{ '--i': i }">
             <dt class="terms__t">{{ t.title }}</dt>
-            <dd class="terms__d">
-              {{ t.text }}
-              <TextLink v-if="t.link" :to="t.link.to" light>{{ t.link.label }}</TextLink>
-            </dd>
+            <dd class="terms__d">{{ t.text }}</dd>
           </div>
         </dl>
       </div>
@@ -71,7 +68,7 @@ usePageSeo({ ...pricingSeo, path: '/pricing', breadcrumbs: crumbs, faqs: pricing
 .terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 40px; border-top: 2px solid currentColor; margin: 0; }
 .terms__item { padding: 26px 0; border-bottom: 1px solid var(--line-mid); display: flex; flex-direction: column; gap: 10px; }
 .terms__t { font-size: 20px; font-weight: 800; font-stretch: 106%; }
-.terms__d { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.terms__d { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
 .links { gap: 10px 28px; }
 .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; }
 @media (max-width: 960px) { .faq-grid { grid-template-columns: 1fr; } }

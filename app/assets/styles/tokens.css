@@ -10,6 +10,7 @@
   --grey: #9a9a9a;
   --muted: #bdbdbd;        /* secondary text on black */
   --muted-dark: #555555;   /* secondary text on white */
+  --soft: #f3f3f3;         /* soft blocks on white (the FAQ page's questions) */
   --line-dark: #222222;
   --line-light: #e4e4e4;
   --line-mid: #2e2e2e;      /* rules between rows on black */

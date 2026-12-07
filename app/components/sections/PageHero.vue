@@ -61,7 +61,7 @@ withDefaults(
         <h1 class="mono h1"><span class="mask"><span>{{ title }}<span class="dot">.</span></span></span></h1>
         <div v-if="hasLead" class="lead muted ph__lead r-body"><slot /></div>
         <div v-if="$slots.actions" class="row r-btns"><slot name="actions" /></div>
-        <Rating v-if="rating" class="r-btns" :link="{ label: 'read them', to: '/about#reviews' }" />
+        <Rating v-if="rating" class="r-btns" :link="{ label: 'Read them', to: '/about#reviews' }" />
         <slot name="after" />
       </div>
     </div>

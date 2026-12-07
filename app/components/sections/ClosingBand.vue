@@ -16,6 +16,8 @@ const props = withDefaults(
     actions?: { label: string; to: string; cta?: string; variant?: 'white' | 'ghost' }[]
     /** A text link under the buttons ("Email us" by default) */
     link?: { label: string; to: string; cta?: string }
+    /** Keep each heading line whole on wide screens: the line art gives way to the words */
+    whole?: boolean
   }>(),
   {},
 )
@@ -27,7 +29,7 @@ const link = computed(() => props.link)
 
 <template>
   <section class="band" data-rv aria-label="Book a tour">
-    <div class="band__inner">
+    <div class="band__inner" :class="{ 'is-whole': whole }">
       <div class="band__art"><StripLight shape="mountain" /></div>
       <div class="band__text">
         <p v-if="label" class="label r-label">{{ label }}</p>
@@ -55,7 +57,11 @@ const link = computed(() => props.link)
 }
 .band__art { width: 100%; max-width: var(--band-max); }
 .band__text { display: flex; flex-direction: column; gap: 22px; align-items: flex-end; text-align: right; min-width: 0; }
-.band__h { font-size: var(--fs-band); }
+.band__h { font-size: var(--fs-band); text-wrap: balance; }
+@media (min-width: 961px) {
+  .is-whole { grid-template-columns: minmax(0, 1fr) max-content; }
+  .is-whole .mask { white-space: nowrap; }
+}
 .band__btns { justify-content: flex-end; }
 .band__p { max-width: 460px; }
 @media (max-width: 960px) {

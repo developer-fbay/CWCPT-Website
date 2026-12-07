@@ -1,5 +1,6 @@
 // FAQ hub: the seven categories from the wireframe (FAQ.dc.html). Every question and answer is word for word
-// from the approved page copy (Offices v8, Pricing v4, Meeting rooms v5) or the live site, never written new.
+// from the approved page copy (Offices v8, Pricing v4, Meeting rooms v5) or the live site, never written new; Nicayla's
+// review (Web-developer-feedback, FAQ-01 to FAQ-18, 2026-12-07) changed some answers.
 // FAQPage schema lives here and on any page that shows questions.
 import { homeFaqs } from './home'
 import { roomFaqs } from './meetingRooms'
@@ -19,14 +20,14 @@ export const faqHero = {
 }
 
 const live = {
-  included: { q: "What's included in the membership fee?", a: 'Your desk, fast internet (in fact, we run backups to the backup), good coffee, breakfast cereals and fruit and access to meeting rooms, breakout spots and collaboration areas.' },
+  included: { q: "What's included in the membership fee?", a: 'Your desk, fast internet with a backup connection, good coffee, and breakfast cereals and fruit. You also get access to meeting rooms, breakout spots and collaboration areas.' },
 } satisfies Record<string, Faq>
 
 const pick = (list: Faq[], q: string) => list.find((f) => f.q === q)!
 
 export const faqCategories: { id: string; title: string; items: Faq[] }[] = [
   { id: 'pricing', title: 'Pricing and terms', items: [pick(officeFaqs, 'What is the minimum term?'), pick(roomFaqs, 'How much does a boardroom cost for a day?')] },
-  { id: 'desks', title: 'Dedicated desks', items: [live.included, pick(pricingFaqs, 'Do you offer day passes or hot desks?')] },
+  { id: 'desks', title: 'Dedicated desks', items: [live.included, pick(pricingFaqs, 'Do you offer hot desks?')] },
   { id: 'offices', title: 'Private offices', items: [pick(officeFaqs, 'How much does a private office in Gardens cost?'), pick(officeFaqs, 'Can we grow into a bigger office?')] },
   { id: 'rooms', title: 'Meeting rooms', items: [pick(roomFaqs, "Can I hire a meeting room if I'm not a member?"), pick(roomFaqs, 'Can you host an interview day or an offsite?')] },
   { id: 'power', title: 'Power and internet', items: [pick(homeFaqs, 'Do you have backup power?')] },

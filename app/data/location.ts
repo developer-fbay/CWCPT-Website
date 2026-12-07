@@ -1,6 +1,8 @@
 // Location: the approved copy, draft v9 (Google Doc 1m2DiHBaUN12u6A42Wenzxp5UsL1wFisi8clJnMOYN54, approved
 // 16 Nov 2026), word for word. Replaces the old Gallery. The real Google Maps link is still to confirm with Codi
 // (the Doc gives a bare maps.google.com): the link and the embed below search the approved address.
+// Nicayla's review on top (Web-developer-feedback, LOC-03 to LOC-16, 2026-12-07): names only on the reviews, whole
+// captions as links, fewer tour buttons.
 import { tourHref } from './tour'
 import { photo } from './types'
 
@@ -34,8 +36,8 @@ export const around = {
   heading: ['Around Wembley Square', 'in Gardens, Cape Town'],
   intro: 'Wondering if your team will like coming in? Table Mountain is your backdrop, the coffee is all you can drink, and breakfast cereals and fruit come with the membership.',
   quotes: [
-    { lead: 'Tyrique Slingers said:', quote: "As a creative, I found this space to be quite interesting. It isn't the average co-working space. My favourite part is being able to go to the gym which is right next door!" },
-    { lead: 'Lauren Gracie mentions', quote: 'a pool table, cute meeting booths, and multiple coffee stations' },
+    { name: 'Tyrique Slingers', quote: "As a creative, I found this space to be quite interesting. It isn't the average co-working space. My favourite part is being able to go to the gym which is right next door!" },
+    { name: 'Lauren Gracie', quote: 'a pool table, cute meeting booths, and multiple coffee stations' },
   ],
   venues: {
     before: 'The ',
@@ -60,10 +62,10 @@ export const inside = {
   heading: ['Inside', 'the space'],
   intro: 'Here is a look around, with versatile spaces for teamwork and solo focus.',
   zones: [
-    { caption: 'Open plan coworking:', link: { label: 'desks', to: '/pricing#dedicated-desks' }, img: photo('photos', 'hot-desking-space-192005', 'Open plan coworking desks at Co Work Cape Town') },
-    { caption: 'Private offices:', link: { label: 'offices', to: '/offices' }, img: photo('photos', 'office-for-sale-6532', 'A private office at Co Work Cape Town') },
-    { caption: 'Just Now meeting room:', link: { label: 'rooms', to: '/meeting-rooms' }, img: photo('photos', 'meeting-room-8846', 'A meeting room at Co Work Cape Town') },
-    { caption: 'The open-plan area, the only one in the space, with 46 coworking desks', img: photo('photos', 'seating-area-5522', 'The open-plan area at Co Work Cape Town') },
+    { caption: 'Open-plan coworking', to: '/pricing#dedicated-desks', img: photo('photos', 'hot-desking-space-192005', 'Open plan coworking desks at Co Work Cape Town') },
+    { caption: 'Private offices', to: '/offices', img: photo('photos', 'office-for-sale-6532', 'A private office at Co Work Cape Town') },
+    { caption: 'Just Now meeting room', to: '/meeting-rooms', img: photo('photos', 'meeting-room-8846', 'A meeting room at Co Work Cape Town') },
+    { caption: 'The open-plan coworking area', img: photo('photos', 'seating-area-5522', 'The open-plan area at Co Work Cape Town') },
     { caption: 'Meeting booths: open, café-style booths in the shared area, first come, first served', img: photo('photos', 'meeting-booth-8854', 'An open meeting booth at Co Work Cape Town') },
     { caption: 'Kitchen and coffee station', img: photo('photos', 'kitchen-5567', 'The kitchen and coffee station at Co Work Cape Town') },
   ],

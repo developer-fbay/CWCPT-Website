@@ -88,7 +88,7 @@ export const abroad = {
 
 export const officeFaqs: Faq[] = [
   { q: 'How much does a private office in Gardens cost?', a: 'Private offices range from £3,000 to £15,000 a month, excluding VAT, depending on the size of the office. Each office is quoted individually. Tell us how many people you have and when you want to start, and we will send you a price.' },
-  { q: 'What is the minimum term?', a: 'The team will confirm contract terms when you enquire. Pay as you grow terms on a private office run in a 3 month cycle, and month 4 is charged at full price.' },
+  { q: 'What is the minimum term?', a: 'The team will confirm contract terms when you enquire.' },
   { q: 'Is parking included?', a: 'No. A dedicated parking bay can be added for a fixed monthly cost.' },
   { q: 'Can a UK or US company rent an office for its South African staff?', a: 'Yes. See our International Teams hub for more.', link: { label: 'International Teams hub', to: '/international-teams' } },
   { q: 'Can we grow into a bigger office?', a: 'Our offices run from 6 to 42 desks. Contact us and we will talk through what is available as your team grows.', link: { label: 'Contact us', to: '/contact-us?for=office' } },

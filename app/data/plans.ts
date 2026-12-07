@@ -6,6 +6,9 @@
 // prices (offices are quoted per office). What a hot desk includes is not confirmed (OQ-01): its badge and points
 // stay as [briefs], which the cards hide. The hero's first sentence now opens on "Shared office space in Cape Town"
 // (Jesse, 2026-12-02), so it doesn't repeat "Coworking Cape Town prices" from the title and the price heading.
+// Nicayla's review (Web-developer-feedback, PRI-02 to PRI-23, 2026-12-07): the office range in the hero, no parking
+// price, no tag replacement fee, no room hire column, and no "Pay as you grow" anywhere (an offer for current EOR
+// clients only).
 import { tourHref } from './tour'
 import { photo, type Faq } from './types'
 
@@ -36,8 +39,8 @@ export const pricingHero = {
   image: photo('photos', 'hot-desking-space-192019', 'A dedicated desk with two screens at Co Work Cape Town'),
   title: 'Coworking and office pricing in Gardens, Cape Town',
   paragraphs: [
-    'Shared office space in Cape Town starts at £150 a month for a hot desk, excluding VAT. A dedicated desk is £200 a month, and office space is priced for your team.',
-    'Three things, three prices. Parking and additional access tags cost extra. Prices are shown in pounds (£).',
+    'Shared office space in Cape Town starts at £150 a month for a hot desk, excluding VAT. A dedicated desk is £200 a month, and private offices range from £3,000 to £15,000 a month.',
+    'Parking and extra access tags are charged separately.',
   ],
 }
 
@@ -73,10 +76,10 @@ export const plans: Plan[] = [
     name: 'Private office', // HOME-28
     price: 'Quoted',
     note: 'per office',
-    list: ['6 to 42 desks', 'Move in 48 hours if the office is free', 'Pay as you grow'],
+    list: ['6 to 42 desks', 'Move in 48 hours if the office is free'],
     text: [
       'Quoted, per office.',
-      'Sealed-off private offices, each with a door you can close. A screen is included. Backup power, backup internet, all the coffee you can drink, 24/7/365 security and meeting room credits are included. Ask us what is available.',
+      'Sealed-off private offices, each with a door you can close. A screen is included. Backup power, backup internet, all the coffee you can drink, 24/7/365 security and meeting room credits are included.',
     ],
     action: { label: 'Check availability', to: '/contact-us?for=office', cta: 'plans_office_check_availability' },
     link: { label: 'See the offices', to: '/offices#the-offices' },
@@ -86,37 +89,38 @@ export const plans: Plan[] = [
 
 export const plansHomeLead = 'Prices exclude VAT.' // HOME-14
 
+// A plan whose answers are all [briefs] is left out of the table, so "Hot desk" shows by itself once OQ-01 is
+// answered (PRI-10). Tag prices wait on OQ-02 (PRI-13).
 export const included = {
   heading: ["What's", 'included'],
-  columns: ['Hot desk', 'Dedicated desk', 'Private office', 'Room hire'],
+  columns: ['Hot desk', 'Dedicated desk', 'Private office'],
   rows: [
-    ['Backup power', '[to confirm]', 'Yes', 'Yes', 'Yes'],
-    ['Internet', '[to confirm]', 'High-speed, with backup internet', 'High-speed, with backup internet', 'High-speed'],
-    ['24/7 access and security', '[to confirm]', 'Yes', 'Yes', 'Ask us'],
-    ['Screen', '[to confirm]', 'Yes, one with every desk', 'Yes, included', 'Not applicable'],
-    ['Meeting room credits', '[to confirm]', 'Monthly allowance included', 'Included', 'Quoted'],
-    ['Coffee, cereals and fruit', '[to confirm]', 'All the coffee you can drink, plus breakfast cereals and fruit', 'All the coffee you can drink', 'We can handle meeting room catering'],
-    ['Secure parking', '[to confirm]', 'Extra, £96.74 a month', 'Extra, £96.74 a month', 'Visitor parking is sold at its own rate by Wembley Square'],
-    ['Access tags', '[to confirm]', 'First tag for each desk free, extra tags £9.00 each', 'First tag for each desk free, extra tags £9.00 each', 'Not applicable'],
-    ['Invoicing', '[to confirm]', 'Monthly', 'Monthly', 'On quote'],
+    ['Backup power', '[to confirm]', 'Yes', 'Yes'],
+    ['Internet', '[to confirm]', 'High-speed, with backup internet', 'High-speed, with backup internet'],
+    ['24/7 access and security', '[to confirm]', 'Yes', 'Yes'],
+    ['Screen', '[to confirm]', 'Yes, one with every desk', 'Yes, included'],
+    ['Meeting room credits', '[to confirm]', 'Monthly allowance included', 'Included'],
+    ['Coffee, cereals and fruit', '[to confirm]', 'All the coffee you can drink, plus breakfast cereals and fruit', 'All the coffee you can drink'],
+    ['Secure parking', '[to confirm]', 'Extra, at a fixed monthly cost', 'Extra, at a fixed monthly cost'],
+    ['Access tags', '[to confirm]', 'First tag for each desk free, extra tags £9.00 each', 'First tag for each desk free, extra tags £9.00 each'],
+    ['Invoicing', '[to confirm]', 'Monthly', 'Monthly'],
   ],
-  note: 'A lost access tag costs £44.99 to replace. The number of meeting room credits is confirmed when you enquire.',
+  note: 'The number of meeting room credits is confirmed when you enquire.',
 }
 
 export const terms = {
   heading: ['Terms, in', 'plain words'],
   items: [
     { title: 'VAT', text: 'Prices exclude VAT.' },
-    { title: 'Minimum term, notice and deposit', text: 'Our team will confirm these when you enquire.', link: { label: 'Ask us about terms', to: '/contact-us?for=question' } },
-    { title: 'Pay as you grow', text: 'Pay as you grow terms on a private office last for a 3 month cycle. Month 4 is charged at full price.' },
-    { title: 'Moving from a desk to an office', text: 'Yes, if you want to pay the standard pricing for it.' },
+    { title: 'Minimum term, notice and deposit', text: 'Our team will confirm these when you enquire.' },
+    { title: 'Moving from a desk to an office', text: 'You can move from a desk to an office. The office is charged at its quoted price.' },
   ],
 }
 
 export const pricingFaqs: Faq[] = [
-  { q: 'Is parking included?', a: 'No. Secure on-site parking is an extra £96.74 a month for one bay, excluding VAT. Tell us if you need it when you enquire.' },
-  { q: 'Do you offer day passes or hot desks?', a: 'Yes, hot desks: £150 a month excluding VAT. A dedicated desk, yours alone, is £200 a month excluding VAT. Ask us about day passes.', link: { label: 'Enquire', to: '/contact-us?for=desk' } },
-  { q: 'What does a boardroom cost for a day?', a: 'Meeting room hire is quoted. Our team will give you a price when you ask for a room quote.', link: { label: 'Check availability', to: '/contact-us?for=room' } },
+  { q: 'Is parking included?', a: 'No. A dedicated parking bay can be added for a fixed monthly cost. Tell us if you need it when you enquire.' },
+  { q: 'Do you offer hot desks?', a: 'Yes. A hot desk is £150 a month excluding VAT. A dedicated desk, yours alone, is £200 a month excluding VAT.', link: { label: 'Check availability', to: '/contact-us?for=desk' } },
+  { q: 'What does a boardroom cost for a day?', a: 'Meeting rooms are mainly for members, who book them with their monthly credits. Day hire for events is available on request, and we will give you a price when you ask.', link: { label: 'Check availability', to: '/contact-us?for=room' } },
 ]
 
 export const pricingClose = {

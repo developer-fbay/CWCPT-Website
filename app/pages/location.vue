@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { tourHref } from '~/data/tour'
 import { around, gettingHere, hours, inside, locationClose, locationHero, locationSeo, maps } from '~/data/location'
 import { site } from '~/data/site'
 
@@ -14,7 +13,7 @@ usePageSeo({ ...locationSeo, titleWhole: true, path: '/location', breadcrumbs: c
       <p>{{ locationHero.text }}</p>
       <template #actions>
         <Btn :to="maps.link" cta="location_maps">Open in Google Maps</Btn>
-        <Btn :to="tourHref" variant="ghost" cta="location_hero_tour">Book a tour</Btn>
+        <Btn to="/contact-us" variant="ghost" cta="location_hero_check_availability">Check availability</Btn>
       </template>
     </PageHero>
 
@@ -38,8 +37,8 @@ usePageSeo({ ...locationSeo, titleWhole: true, path: '/location', breadcrumbs: c
             <p class="lead muted r-body">{{ around.intro }}</p>
           </div>
           <div class="stack quotes r-body">
-            <figure v-for="q in around.quotes" :key="q.lead" class="quote">
-              <figcaption class="label">{{ q.lead }}</figcaption>
+            <figure v-for="q in around.quotes" :key="q.name" class="quote">
+              <figcaption class="label">{{ q.name }}</figcaption>
               <blockquote>"{{ q.quote }}"</blockquote>
             </figure>
             <p class="muted">{{ around.venues.before }}<a :href="around.venues.link.to" target="_blank" rel="noopener">{{ around.venues.link.label }}</a>{{ around.venues.after }}</p>
@@ -63,7 +62,7 @@ usePageSeo({ ...locationSeo, titleWhole: true, path: '/location', breadcrumbs: c
         <div class="gallery">
           <figure v-for="(z, i) in inside.zones" :key="z.caption" class="zone r-item" :style="{ '--i': i % 3 }">
             <div class="zoom zone__img"><img :src="z.img.src" :srcset="z.img.srcset" sizes="(max-width: 720px) 92vw, 380px" :alt="z.img.alt" width="800" height="600" loading="lazy" decoding="async"></div>
-            <figcaption class="zone__cap">{{ z.caption }} <NuxtLink v-if="z.link" :to="z.link.to">{{ z.link.label }}</NuxtLink></figcaption>
+            <figcaption class="zone__cap"><NuxtLink v-if="z.to" :to="z.to">{{ z.caption }}</NuxtLink><template v-else>{{ z.caption }}</template></figcaption>
           </figure>
         </div>
       </div>
@@ -82,7 +81,6 @@ usePageSeo({ ...locationSeo, titleWhole: true, path: '/location', breadcrumbs: c
             <dt>Phone</dt><dd><a :href="site.phoneHref">{{ site.phone }}</a></dd>
             <dt>Address</dt><dd>{{ site.address.line }}</dd>
           </dl>
-          <div class="r-btns"><Btn :to="tourHref" cta="location_contact_tour">Book a tour</Btn></div>
         </div>
       </div>
     </section>

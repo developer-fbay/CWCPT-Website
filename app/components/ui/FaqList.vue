@@ -4,9 +4,11 @@
  * plain: only its closing "?" lights, as a neon tube that flickers on. Answers are always in the HTML (for
  * Google and FAQPage schema); the first is open. Answers may hold a link deeper (`link`).
  * Text is word for word from approved or live copy; questions are given without their "?".
+ * `soft` (the FAQ page, FAQ-03: too many lines): no rules. Each question is a soft grey block on white, and the open
+ * one turns black, so its "?" can light.
  */
 interface Faq { q: string; a: string; link?: { label: string; to: string } }
-const props = withDefaults(defineProps<{ items: Faq[]; firstOpen?: boolean }>(), { firstOpen: true })
+const props = withDefaults(defineProps<{ items: Faq[]; firstOpen?: boolean; soft?: boolean }>(), { firstOpen: true })
 const open = ref<number | null>(props.firstOpen ? 0 : null)
 const uid = useId()
 const toggle = (i: number) => { open.value = open.value === i ? null : i }
@@ -14,7 +16,7 @@ const qText = (q: string) => q.replace(/\?\s*$/, '')
 </script>
 
 <template>
-  <div class="faq">
+  <div class="faq" :class="{ 'faq--soft': soft }">
     <div v-for="(f, i) in items" :key="f.q" class="faq-item" :class="{ 'is-open': open === i }">
       <h3 style="margin: 0; font: inherit">
         <button
