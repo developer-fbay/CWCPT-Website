@@ -72,7 +72,8 @@ function validate() {
   for (const k of Object.keys(errors)) delete errors[k]
   if (!form.name.trim()) errors.name = 'Add your name'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) errors.email = 'Add an email we can reply to'
-  if (form.phone.trim() && !/^[0-9+()\-./\s]{6,40}$/.test(form.phone.trim())) errors.phone = 'Check the number, or leave it empty'
+  if (!form.phone.trim()) errors.phone = 'Add your phone number'
+  else if (!/^[0-9+()\-./\s]{6,40}$/.test(form.phone.trim())) errors.phone = 'Check your phone number'
   return Object.keys(errors).length === 0
 }
 
@@ -135,7 +136,7 @@ async function submit() {
         </div>
         <div class="field">
           <label for="f-phone">Phone</label>
-          <input id="f-phone" v-model="form.phone" type="tel" class="input" autocomplete="tel" maxlength="40" placeholder="+44 or +27" :aria-invalid="!!errors.phone" :aria-describedby="errors.phone ? 'e-phone' : undefined">
+          <input id="f-phone" v-model="form.phone" type="tel" class="input" autocomplete="tel" maxlength="40" placeholder="+44 or +27" :aria-invalid="!!errors.phone" :aria-describedby="errors.phone ? 'e-phone' : undefined" required>
           <span v-if="errors.phone" id="e-phone" class="err">✕ {{ errors.phone }}</span>
         </div>
         <div class="field">

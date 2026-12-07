@@ -115,7 +115,7 @@ export default defineEventHandler(async (event) => {
 
   if (!f.name || !EMAIL.test(f.email)) return fail(422, 'Please add your name and a valid email, then send it again.')
   if (/https?:|www\.|[<>]/i.test(f.name)) return fail(422, 'Please give your name without a web address or < > in it.')
-  if (f.phone && !PHONE.test(f.phone)) return fail(422, 'Please check your phone number, or leave it empty.')
+  if (!PHONE.test(f.phone)) return fail(422, 'Please add a valid phone number, then send it again.')
   if ((f.message.match(LINK) ?? []).length > MAX_LINKS) return fail(422, `Please keep it to ${MAX_LINKS} links at most.`)
 
   const key = [mode.tab, f.email.toLowerCase(), f.looking, f.slot, f.message].join('|')

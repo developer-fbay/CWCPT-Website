@@ -51,7 +51,7 @@ The form (`ContactForm`, one form, no tabs) posts to `/api/contact`, which sends
 where the visit came from: `utmSource`, `utmMedium`, `utmCampaign`, `clickId` (Google, Meta or LinkedIn ad click),
 `landing`, `referrer`, plus `site` (the address it was sent from), `live` and `id`) with
 the header `x-cwcpt-secret`. `tab` is `quote` for "Check availability" and `tour` for a tour request (`?for=tour`,
-with `slot`).
+with `slot`). Name, email and phone are required; everything else may be empty.
 
 - **Any address.** The same code and settings work on the `*.ondigitalocean.app` preview and on coworkcapetown.com.
   `live` is true only on the real address (`NUXT_PUBLIC_SITE_URL`, with or without www.), so n8n can mark anything
