@@ -135,6 +135,7 @@
 .faq-q:hover .plus { transform: scale(1.12); }
 .is-open .plus { transform: rotate(45deg); }
 .is-open .faq-q:hover .plus { transform: rotate(45deg) scale(1.12); }
+.faq-q .q-end { white-space: nowrap; }
 .faq-q .qm { --qm-a: 0.72; position: relative; display: inline-block; }
 .faq-q .qm-core { position: absolute; left: 0; top: 0; color: #ffffff; opacity: 0; pointer-events: none; transition: opacity var(--dur-quick) var(--ease-out); }
 .is-open .faq-q .qm {

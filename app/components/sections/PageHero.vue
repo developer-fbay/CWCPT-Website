@@ -8,7 +8,8 @@ import { Comment } from 'vue'
  * on phones and tablets, so a page whose job is below the hero (Contact) gets there sooner. `framed`: the photo in
  * a thick white frame with the logo's white square and black mountain line on its bottom-left corner (LogoSections
  * board, 02-design-system "No strip light frames on photos"). `:corner="false"` leaves the square off: just the
- * framed photo (Offices and Meeting rooms, Jesse, 2026-12-01).
+ * framed photo (Offices and Meeting rooms, Jesse, 2026-12-01). `small`: a smaller photo and less space, so the form
+ * shows sooner (Contact, Nicayla's CONTACT-04).
  */
 const slots = useSlots()
 // A lead slot whose only child is switched off (v-if) renders nothing, so it leaves no gap
@@ -21,6 +22,7 @@ withDefaults(
     rating?: boolean
     compactMobile?: boolean
     framed?: boolean
+    small?: boolean
     /** With `framed`: the logo's square on the frame's corner (default) or not */
     corner?: boolean
   }>(),
@@ -36,7 +38,7 @@ withDefaults(
 </script>
 
 <template>
-  <section class="ph" :class="{ 'ph--compact': compactMobile, 'ph--framed': framed, 'ph--cornered': framed && corner }" data-rv>
+  <section class="ph" :class="{ 'ph--compact': compactMobile, 'ph--small': small, 'ph--framed': framed, 'ph--cornered': framed && corner }" data-rv>
     <div class="wrap ph__grid">
       <!-- The photo rises in inside the frame; the frame and its corner square fade in whole (a clip on the frame
            would cut off the square, which sticks out past it) -->
@@ -85,6 +87,8 @@ withDefaults(
 .ph__photo img { width: 100%; height: 100%; object-fit: cover; }
 .ph__corner { position: absolute; left: -6%; bottom: -6%; width: 25%; aspect-ratio: 1 / 1; overflow: hidden; background: var(--white); }
 .ph__corner-line { position: absolute; left: -2%; top: 2%; width: 104%; height: 104%; background-color: var(--black); }
+.ph--small { padding: clamp(20px, 4vh, 40px) 0 clamp(24px, 3vw, 40px); }
+@media (min-width: 961px) { .ph--small .ph__grid { grid-template-columns: minmax(0, min(280px, calc(100vh - var(--header-h) - 110px))) 1fr; } }
 @media (max-width: 960px) {
   .ph__grid { grid-template-columns: 1fr; }
   .ph__sq { max-width: 420px; }

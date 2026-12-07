@@ -158,12 +158,11 @@ Nothing unfinished shows on the site. Two mechanisms, both automatic:
 
 Each item fills a hidden block or settles a question; the data file is named so it can be dropped straight in.
 
-- [ ] **Contact** (`contact.ts`): the intro, the three "What happens next" steps (with the tour's length), the
-      thank-you line; approve or replace the consent line written from the privacy policy
+- [ ] **Contact** (`contact.ts`): the intro, the three "What happens next" steps (with the tour's length)
 - [ ] **FAQ** (`faq.ts`): the intro and the two help lines ("Still have a question?", "Rather just see it?")
 - [ ] **Home** (`home.ts`): the "More than just desks" copy (about 150 words) and the location teaser (about 60 words)
 - [ ] **About** (`about.ts`): the hero paragraph and "Facts checked: month and year", plus the hidden sections above
-- [ ] **International Teams and UK** (`international.ts`): both hero intros, plus the hidden blocks above
+- [ ] **International Teams and UK** (`international.ts`): the hidden blocks above
 - [ ] **404** (`site.ts` notFound): the message
 - [ ] **Meeting rooms**: which photo is which room. img-5124, img-5150, img-5153 and img-5170 in `public/images/photos`
       look like the rooms; the cards use three stand-ins (capacities stay unpublished, as approved)

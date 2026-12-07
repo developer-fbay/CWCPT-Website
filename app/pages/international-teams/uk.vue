@@ -8,20 +8,16 @@ usePageSeo({ ...ukSeo, path: '/international-teams/uk', breadcrumbs: crumbs, faq
 <template>
   <div>
     <PageHero :title="ukHero.title" :crumbs="crumbs" :image="ukHero.image" rating>
-      <p v-if="filled(ukHero.intro)">{{ ukHero.intro }}</p>
       <template #actions>
-        <Btn to="/international-teams/offshore-team-cost" variant="ghost" cta="uk_hero_cost">Seat costs in pounds</Btn>
+        <Btn :to="ukHero.action.to" :cta="ukHero.action.cta">{{ ukHero.action.label }}</Btn>
       </template>
     </PageHero>
 
     <section class="sec" data-rv aria-labelledby="day-h">
-      <div class="wrap stack-lg">
-        <SectionHeading id="day-h" :lines="workingDay.heading" />
-        <DataTable
-          :columns="['', 'London', 'Cape Town', '']"
-          :rows="workingDay.rows.map((r) => [r.season, r.london, r.capeTown, r.note])"
-          caption="The working day in London and Cape Town"
-        />
+      <div class="wrap">
+        <WorkingDay :rows="workingDay.rows">
+          <SectionHeading id="day-h" :lines="workingDay.heading" />
+        </WorkingDay>
       </div>
     </section>
 
@@ -58,13 +54,12 @@ usePageSeo({ ...ukSeo, path: '/international-teams/uk', breadcrumbs: crumbs, faq
       </div>
     </section>
 
-    <ClosingBand :lines="ukClose.lines" />
+    <ClosingBand :lines="ukClose.lines" :actions="ukClose.actions" whole />
   </div>
 </template>
 
 <style scoped>
 .stack { display: flex; flex-direction: column; gap: 22px; }
-.stack-lg { display: flex; flex-direction: column; gap: 40px; }
 .split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; }
 .lines { display: grid; grid-template-columns: 160px 1fr; margin: 0; border-top: 2px solid var(--black); }
 .lines > * { padding: 16px 0; border-bottom: 1px solid #d8d8d8; margin: 0; font-size: 16px; line-height: 1.5; }

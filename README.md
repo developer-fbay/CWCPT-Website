@@ -44,15 +44,26 @@ DigitalOcean App Platform, from this repo's `main` (decided with Codi, 2026-11-2
 | Run command | `npm start` |
 | HTTP port | `8080` (App Platform passes it as `PORT`, which the server reads) |
 | Node | 22 or newer, from `engines` in `package.json` (builds tested on Node 24) |
-| Env, run time (encrypted) | `NUXT_N8N_CONTACT_WEBHOOK`: the **Production URL** (`/webhook/`, not `/webhook-test/`) of the n8n workflow "CWCPT Website Contact Form"; `NUXT_N8N_WEBHOOK_SECRET`: the value of that workflow's `x-cwcpt-secret` Header Auth credential (and the Supabase ones if used) |
+| Env, run time (encrypted) | `NUXT_N8N_CONTACT_WEBHOOK`: the **Production URL** (`/webhook/`, not `/webhook-test/`) of the n8n workflow "CWCPT Website Contact Form"; `NUXT_N8N_WEBHOOK_SECRET`: the value of that workflow's `x-cwcpt-secret` Header Auth credential (and the Supabase ones if used). Optional: `NUXT_CONTACT_FALLBACK_SLACK_URL` (a Slack incoming webhook, used when n8n doesn't take an enquiry) and `NUXT_CONTACT_FORM_SECRET` (signs the form's anti-spam token; else the n8n secret does) |
 
 The form (`ContactForm`, one form, no tabs) posts to `/api/contact`, which sends n8n a JSON body (`tab`, `tabLabel`,
-`name`, `company`, `email`, `phone`, `country`, `looking`, `people`, `start`, `slot`, `message`, `ref`, `consent`,
-`page`, `receivedAt`, and where the visit came from: `utmSource`, `utmMedium`, `utmCampaign`, `clickId` (Google,
-Meta or LinkedIn ad click), `landing`, `referrer`) with the header
-`x-cwcpt-secret`. If n8n refuses or doesn't answer within 10 seconds, the visitor sees "The form could not be sent"
-and the reason goes to the runtime log (403: the secrets differ; 404: the workflow isn't published). `tab` is
-`quote` for "Check availability" and `tour` for a tour request (`?for=tour`, with `slot`).
+`name`, `company`, `email`, `phone`, `country`, `looking`, `slot`, `message`, `ref`, `page`, `receivedAt`, and
+where the visit came from: `utmSource`, `utmMedium`, `utmCampaign`, `clickId` (Google, Meta or LinkedIn ad click),
+`landing`, `referrer`, plus `site` (the address it was sent from), `live` and `id`) with
+the header `x-cwcpt-secret`. `tab` is `quote` for "Check availability" and `tour` for a tour request (`?for=tour`,
+with `slot`).
+
+- **Any address.** The same code and settings work on the `*.ondigitalocean.app` preview and on coworkcapetown.com.
+  `live` is true only on the real address (`NUXT_PUBLIC_SITE_URL`, with or without www.), so n8n can mark anything
+  else as a test. Locally too, so `npm run dev` with the real webhook in `.env` sends real (test-marked) enquiries.
+- **n8n must answer `{ "ok": true }`**, once the enquiry is safely in Slack. Any other answer counts as a failure, so
+  nobody sees "Thanks" for an enquiry that went nowhere. The site tries three times, then posts to Slack itself if
+  `NUXT_CONTACT_FALLBACK_SLACK_URL` is set; if that fails too, the visitor is asked to try again or email. The reason
+  goes to the runtime log (403: the secrets differ; 404: the workflow isn't published).
+- **Spam** (the Effer Ventures pattern, `server/utils/contactGuard.ts`): only our own pages may post; a hidden field
+  only bots fill in; a signed token that must be 3 seconds old; at most 3 links; the same enquiry twice is sent once;
+  5 enquiries per IP address every 10 minutes (DigitalOcean's `do-connecting-ip` header). At launch keep
+  coworkcapetown.com **DNS only** in Cloudflare: proxied, many visitors could seem to share one address.
 
 ## Tracking
 
@@ -101,7 +112,7 @@ the sitemap must name the real address, never the `*.ondigitalocean.app` one. Pu
 | `app/composables/usePageSeo.ts` | One call per page for title, description, canonical, Open Graph, breadcrumbs, FAQPage and other JSON-LD |
 | `app/pages` | One file per address |
 | `content/blog` | Blog posts, one markdown file each (see `content/blog/README.md`) |
-| `server/api` | `/api/contact` (form to n8n) and `/api/blog` (read at build time) |
+| `server/api` | `/api/contact` (form to n8n), `/api/contact-token` (its anti-spam token) and `/api/blog` (read at build time) |
 | `public/images` | Web images: `brand/`, `photos/`, `stock/`, `hero/`, `blog/` |
 
 ## Add a blog post

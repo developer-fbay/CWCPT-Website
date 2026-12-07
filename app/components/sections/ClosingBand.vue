@@ -28,7 +28,7 @@ const link = computed(() => props.link)
 </script>
 
 <template>
-  <section class="band" data-rv aria-label="Book a tour">
+  <section class="band" data-rv :aria-label="actions[0]?.label">
     <div class="band__inner" :class="{ 'is-whole': whole }">
       <div class="band__art"><StripLight shape="mountain" /></div>
       <div class="band__text">

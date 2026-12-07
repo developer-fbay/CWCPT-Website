@@ -2,7 +2,8 @@
 // tabs; "Book a tour" opens a Calendly popup (tour.ts), or this form as a tour request until then. Fields from the
 // wireframe (Contact.dc.html).
 // No approved Contact copy yet: [bracketed] lines are briefs and stay hidden. Facts (email, phone, address, hours)
-// are approved.
+// are approved. Nicayla's review on top (Web-developer-feedback, CONTACT-06 to CONTACT-12, 2026-12-07): a shorter form
+// with no tick box.
 import { photo } from './types'
 
 export const contactSeo = {
@@ -30,10 +31,11 @@ export const formModes = {
 } as const
 
 /**
- * What a ?for= link fills in on the contact page (?for=desk | office | room | quote, &ref=<office or room>).
+ * What a ?for= link fills in on the contact page (?for=hot-desk | desk | office | room | quote, &ref=<office or room>).
  * ?for=tour (old links) goes on to the tour page.
  */
 export const forMap: Record<string, (typeof lookingAt)[number] | undefined> = {
+  'hot-desk': 'Hot desk',
   desk: 'Dedicated desk',
   office: 'Private office',
   room: 'Meeting room',
@@ -41,11 +43,11 @@ export const forMap: Record<string, (typeof lookingAt)[number] | undefined> = {
   question: undefined,
 }
 
-// Written 2026-11-20 from the live privacy policy ("automatic consent is given to use this information internally
-// to provide the best possible service"): to approve or replace with the Contact copy's own line.
-export const consent = {
-  text: 'I agree to Co Work Cape Town using these details to reply to my enquiry, as set out in the',
+// The line beside the button. No tick box (CONTACT-11): answering an enquiry doesn't need one, but people should be told
+// what their details are for.
+export const privacyNote = {
+  text: 'We use your details to reply to your enquiry. See our',
   link: { label: 'privacy and cookie policy', to: '/privacy-policy' },
 }
-// The thank-you: "Thanks, Name." plus the confirmation line once it is written
-export const thanks = { line: (name: string) => (name ? `Thanks, ${name}.` : 'Thanks.'), text: '[Confirmation text from the Contact copy.]' }
+// The thank-you: "Thanks, Name." and the confirmation line (CONTACT-12)
+export const thanks = { line: (name: string) => (name ? `Thanks, ${name}.` : 'Thanks.'), text: 'We have your enquiry and will be in touch.' }

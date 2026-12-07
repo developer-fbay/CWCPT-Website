@@ -27,7 +27,7 @@ watch(() => route.query.for, applyFor)
 
 <template>
   <div>
-    <PageHero :title="contactHero.title" :crumbs="crumbs" :image="contactHero.image" rating compact-mobile>
+    <PageHero :title="contactHero.title" :crumbs="crumbs" :image="contactHero.image" rating compact-mobile small>
       <p v-if="filled(contactHero.intro)">{{ contactHero.intro }}</p>
     </PageHero>
 
@@ -51,7 +51,7 @@ watch(() => route.query.for, applyFor)
             </a>
           </div>
           <div class="blk">
-            <h3 class="label">Not ready yet</h3>
+            <h3 class="label">Not ready yet?</h3>
             <div class="links">
               <TextLink to="/pricing" light>See pricing</TextLink>
               <TextLink to="/offices" light>Browse the offices</TextLink>
@@ -70,7 +70,7 @@ watch(() => route.query.for, applyFor)
 /* The form section fits one laptop screen: less space above it than a normal section */
 .cpage { padding-top: clamp(28px, 5vh, 56px); scroll-margin-top: var(--header-h); }
 .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
-/* A little more room above "Find us" and "Not ready yet" than inside each block (Jesse, 2026-12-01) */
+/* A little more room above "Find us" and "Not ready yet?" than inside each block (Jesse, 2026-12-01) */
 .side { display: flex; flex-direction: column; gap: 48px; }
 .blk { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .contact { display: grid; grid-template-columns: 90px 1fr; width: 100%; margin: 0; border-top: 2px solid var(--white); }

@@ -57,7 +57,7 @@ export const plans: Plan[] = [
       '£150 a month, excluding VAT.',
       '[What a hot desk includes, in the approved words: to confirm with Alex.]',
     ],
-    action: { label: 'Check availability', to: '/contact-us?for=desk', cta: 'plans_hot_check_availability' },
+    action: { label: 'Check availability', to: '/contact-us?for=hot-desk', cta: 'plans_hot_check_availability' },
   },
   {
     id: 'dedicated-desks',
@@ -119,7 +119,7 @@ export const terms = {
 
 export const pricingFaqs: Faq[] = [
   { q: 'Is parking included?', a: 'No. A dedicated parking bay can be added for a fixed monthly cost. Tell us if you need it when you enquire.' },
-  { q: 'Do you offer hot desks?', a: 'Yes. A hot desk is £150 a month excluding VAT. A dedicated desk, yours alone, is £200 a month excluding VAT.', link: { label: 'Check availability', to: '/contact-us?for=desk' } },
+  { q: 'Do you offer hot desks?', a: 'Yes. A hot desk is £150 a month excluding VAT. A dedicated desk, yours alone, is £200 a month excluding VAT.', link: { label: 'Check availability', to: '/contact-us?for=hot-desk' } },
   { q: 'What does a boardroom cost for a day?', a: 'Meeting rooms are mainly for members, who book them with their monthly credits. Day hire for events is available on request, and we will give you a price when you ask.', link: { label: 'Check availability', to: '/contact-us?for=room' } },
 ]
 

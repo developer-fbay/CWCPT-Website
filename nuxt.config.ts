@@ -49,9 +49,12 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     // Server only: never sent to the browser. Set as encrypted environment variables in DigitalOcean, and in .env
-    // locally. NUXT_N8N_CONTACT_WEBHOOK, NUXT_N8N_WEBHOOK_SECRET, NUXT_SUPABASE_SERVICE_KEY override these.
+    // locally. NUXT_N8N_CONTACT_WEBHOOK, NUXT_N8N_WEBHOOK_SECRET, NUXT_CONTACT_FALLBACK_SLACK_URL,
+    // NUXT_CONTACT_FORM_SECRET and NUXT_SUPABASE_SERVICE_KEY override these.
     n8nContactWebhook: '',
     n8nWebhookSecret: '',
+    contactFallbackSlackUrl: '',
+    contactFormSecret: '',
     supabaseServiceKey: '',
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://coworkcapetown.com',

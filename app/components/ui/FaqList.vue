@@ -13,6 +13,9 @@ const open = ref<number | null>(props.firstOpen ? 0 : null)
 const uid = useId()
 const toggle = (i: number) => { open.value = open.value === i ? null : i }
 const qText = (q: string) => q.replace(/\?\s*$/, '')
+// The "?" is its own element (it lights), so it stays with the last word or it can drop onto a line alone
+const qEnd = (q: string) => qText(q).split(' ').at(-1)!
+const qStart = (q: string) => qText(q).slice(0, -qEnd(q).length)
 </script>
 
 <template>
@@ -27,7 +30,7 @@ const qText = (q: string) => q.replace(/\?\s*$/, '')
           :aria-controls="`${uid}-a${i}`"
           @click="toggle(i)"
         >
-          <span>{{ qText(f.q) }}<span class="qm">?<span class="qm-core" aria-hidden="true">?</span></span></span>
+          <span>{{ qStart(f.q) }}<span class="q-end">{{ qEnd(f.q) }}<span class="qm">?<span class="qm-core" aria-hidden="true">?</span></span></span></span>
           <span class="plus" aria-hidden="true" />
         </button>
       </h3>
