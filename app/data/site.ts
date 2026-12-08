@@ -34,14 +34,13 @@ export const site = {
 // The blog hides itself until the first post exists (no need to list it here).
 export const hiddenPages: string[] = ['/international-teams/offshore-team-cost', '/office-cost-cape-town']
 
-// Until there is a Coworking page, "Coworking" opens the Pricing page at its hero ("Coworking and office pricing
-// in Gardens, Cape Town") and "Pricing" goes straight to the prices, in the table (Jesse, 2026-11-19; PRI-24).
+// "Coworking" and "Pricing" each open their own page (Jesse, 2026-12-08). Until then both opened /pricing.
 export const mainNav = [
   { label: 'Offices', to: '/offices' },
-  { label: 'Coworking', to: '/pricing' },
+  { label: 'Coworking', to: '/coworking' },
   { label: 'Meeting Rooms', to: '/meeting-rooms' },
   { label: 'International Teams', to: '/international-teams' },
-  { label: 'Pricing', to: '/pricing#plans' },
+  { label: 'Pricing', to: '/pricing' },
   { label: 'Contact', to: '/contact-us' },
 ]
 
@@ -50,7 +49,7 @@ export const footerColumns = [
     title: 'Workspace',
     links: [
       { label: 'Private offices', to: '/offices' },
-      { label: 'Dedicated desks', to: '/pricing#dedicated-desks' },
+      { label: 'Dedicated desks', to: '/coworking#dedicated-desks' },
       { label: 'Meeting rooms', to: '/meeting-rooms' },
       { label: 'Pricing', to: '/pricing' },
     ],

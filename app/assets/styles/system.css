@@ -230,6 +230,40 @@ select.input:has(option[value='']:checked) { color: color-mix(in srgb, var(--bla
 .dt dt { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 15px; }
 .card-b .dt > * { border-color: #333333; }
 
+/* ---------- Panel table: each column is a rounded panel, the row names sit outside on the left (Pricing's plans in
+   IncludedTable.vue, Coworking's comparison in CompareTable.vue). White panels on black, soft grey ones on white;
+   .is-dark is the column that stands out. Still one real table: it is laid out as a grid, its sections and rows step
+   aside (display: contents), and every cell is placed by its row (--r) and its column (--c). Each table sets its own
+   small-screen layout. ---------- */
+.ptab { --pad: clamp(18px, 2.2vw, 32px); --panel: var(--white); --panel-line: var(--line-light); --panel-edge: var(--white); position: relative; display: grid; grid-template-columns: minmax(150px, 0.6fr) repeat(var(--cols), minmax(0, 1fr)); column-gap: 16px; width: 100%; }
+.on-white .ptab { --panel: var(--soft); --panel-line: var(--line-soft); --panel-edge: var(--black); }
+:where(.ptab) :is(thead, tbody, tr) { display: contents; }
+:where(.ptab) :is(th, td) { text-align: left; font-weight: inherit; padding: 0; }
+.ptab__row { grid-column: 1; grid-row: calc(var(--r) + 1); display: flex; align-items: center; padding: 17px 0; font-size: 16px; font-weight: 800; line-height: 1.35; }
+.ptab__box { position: relative; grid-column: calc(var(--c) + 2); grid-row: calc(var(--r) + 1); padding-inline: var(--pad); background: var(--panel); color: var(--black); border: 0 solid var(--panel-edge); }
+.ptab__box.is-dark { background: var(--black); color: var(--white); border-inline-width: 2px; }
+.ptab__head { padding-block: 28px 14px; border-radius: var(--radius) var(--radius) 0 0; }
+.ptab__head.is-dark { border-top-width: 2px; padding-top: 26px; }
+.ptab__cell { display: flex; align-items: center; padding-block: 17px; font-size: 15px; line-height: 1.45; }
+/* The bottom of a panel, with its button */
+.ptab__foot { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 12px; padding-block: 22px 28px; border-radius: 0 0 var(--radius) var(--radius); }
+.ptab__foot.is-dark { border-bottom-width: 2px; padding-bottom: 26px; }
+/* One hairline between answers, held inside the panel */
+.ptab__cell::after { content: ''; position: absolute; inset: 0 var(--pad) auto; height: 1px; background: var(--panel-line); }
+.ptab__cell.is-dark::after { background: var(--line-mid); }
+.ptab__name { font-size: clamp(17px, 1.5vw, 22px); }
+.ptab .dot { color: var(--black); text-shadow: none; }
+.ptab .is-dark .dot { color: var(--white); text-shadow: var(--lit-text); }
+.ptab__val { display: flex; align-items: flex-start; gap: 12px; }
+/* The marks (TableMark.vue): a solid tick, or an outlined plus or cross */
+.ptab__mark { flex: none; width: 22px; height: 22px; fill: currentColor; }
+.ptab__mark path { fill: none; stroke: var(--white); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.is-dark .ptab__mark path { stroke: var(--black); }
+.ptab__mark:is(.is-extra, .is-no) { fill: none; }
+.ptab__mark:is(.is-extra, .is-no) :is(circle, path) { stroke: currentColor; stroke-width: 2; }
+/* Hidden from sight only: screen readers still need the corner and the row names to line the columns up */
+.ptab__hid { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* ---------- Steps ---------- */
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px; }
 .step { display: flex; flex-direction: column; gap: 16px; border-top: 4px solid currentColor; padding-top: 22px; }

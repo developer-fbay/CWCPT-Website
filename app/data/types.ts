@@ -1,6 +1,8 @@
 // Shared content types.
 export interface Faq { q: string; a: string; link?: { label: string; to: string } }
 export interface Link { label: string; to: string }
+/** One answer in a comparison table, with the mark beside it (TableMark) */
+export interface Answer { text: string; mark?: 'yes' | 'extra' | 'no' }
 export interface Img { src: string; alt: string; srcset?: string }
 
 /** A blog post as listed (from server/api/blog) */

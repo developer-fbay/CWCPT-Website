@@ -62,7 +62,7 @@ export const inside = {
   heading: ['Inside', 'the space'],
   intro: 'Here is a look around, with versatile spaces for teamwork and solo focus.',
   zones: [
-    { caption: 'Open-plan coworking', to: '/pricing#dedicated-desks', img: photo('photos', 'hot-desking-space-192005', 'Open plan coworking desks at Co Work Cape Town') },
+    { caption: 'Open-plan coworking', to: '/coworking', img: photo('photos', 'hot-desking-space-192005', 'Open plan coworking desks at Co Work Cape Town') },
     { caption: 'Private offices', to: '/offices', img: photo('photos', 'office-for-sale-6532', 'A private office at Co Work Cape Town') },
     { caption: 'Just Now meeting room', to: '/meeting-rooms', img: photo('photos', 'meeting-room-8846', 'A meeting room at Co Work Cape Town') },
     { caption: 'The open-plan coworking area', img: photo('photos', 'seating-area-5522', 'The open-plan area at Co Work Cape Town') },

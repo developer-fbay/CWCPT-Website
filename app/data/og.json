@@ -1,6 +1,7 @@
 [
   { "path": "/", "headline": "Coworking space in Gardens, Cape Town", "photo": "/images/hero/home-hero-poster-1920.webp", "alt": "Lion's Head and Table Mountain at dusk" },
   { "path": "/offices", "headline": "Private offices to rent in Gardens", "photo": "/images/photos/aweh-office-5519-1600.webp", "alt": "Aweh, a private office at Co Work Cape Town" },
+  { "path": "/coworking", "headline": "Shared workspace and desks", "photo": "/images/photos/hot-desking-space-192005-1600.webp", "alt": "The open-plan coworking area" },
   { "path": "/pricing", "headline": "Coworking and office pricing", "photo": "/images/photos/hot-desking-space-192019-1600.webp", "alt": "A dedicated desk with two screens" },
   { "path": "/meeting-rooms", "headline": "Meeting rooms and boardroom hire", "photo": "/images/photos/meeting-room-8846-1600.webp", "alt": "A meeting room at Co Work Cape Town" },
   { "path": "/location", "headline": "At Wembley Square, Gardens", "photo": "/images/photos/entrance-5559-1600.webp", "alt": "The entrance to Co Work Cape Town" },

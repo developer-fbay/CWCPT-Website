@@ -97,7 +97,7 @@ export const whoWorks = {
       label: 'Coworking',
       title: 'Dedicated desks',
       text: 'Your own dedicated desk, never shared, with a screen. £200 a month, excl. VAT.',
-      to: '/pricing#dedicated-desks',
+      to: '/coworking',
       img: photo('photos', 'hot-desking-space-192005', 'The coworking floor at Co Work Cape Town'),
     },
   ],

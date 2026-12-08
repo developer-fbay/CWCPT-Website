@@ -43,6 +43,7 @@ usePageSeo({ ...faqSeo, path: '/faq', breadcrumbs: crumbs, faqs: faqCategories.f
           <h2 class="mono h3">Related<span class="dot">.</span></h2>
           <div class="links">
             <TextLink to="/pricing" light>Pricing</TextLink>
+            <TextLink to="/coworking" light>Coworking</TextLink>
             <TextLink to="/offices" light>The offices</TextLink>
             <TextLink to="/meeting-rooms" light>Meeting rooms</TextLink>
             <TextLink to="/location" light>Location and parking</TextLink>

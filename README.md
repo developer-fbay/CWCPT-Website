@@ -105,8 +105,8 @@ the sitemap must name the real address, never the `*.ondigitalocean.app` one. Pu
 | `app/assets/styles/tokens.css` | Colours, glows (`--tube`, `--lit-text`, `--glow-icon`), motion, radius, fonts, the type scale (`--fs-display`, `--fs-h1`, `--fs-h2`...), spacing. Change a value here and it changes everywhere |
 | `app/assets/styles/base.css` | Reset and type: `.wrap`, `.sec`, `.on-white`, `.mono` (headings), `.label`, `.lead`, `.muted`, `.dot` (the lit full stop), `.script`, `.prose`, `.crumbs` |
 | `app/assets/styles/system.css` | The design system's shared classes: buttons, text link, tags with the light bar, chips, cards, facts, FAQ, form fields, tabs, tables, steps, the strip light and the scroll reveal |
-| `app/components/ui` | Small reusable parts: Btn, TextLink, Tag, Rating, SectionHeading, Facts, FaqList, FeatureList, ReasonsBand, IconGrid, DataTable, StepsList, MapEmbed, PostCard, LogoStrip, RotatingWords, BackgroundVideo, StripLight, StripDefs |
-| `app/components/sections` | Whole page sections: HomeHero, PageHero, PlanCards (Home), IncludedTable (the Pricing table), OfficeCard, OfficeRow (the Offices list view), ReviewsMarquee, ClosingBand |
+| `app/components/ui` | Small reusable parts: Btn, TextLink, Tag, Rating, SectionHeading, Facts, FaqList, FeatureList, ReasonsBand, IconGrid, DataTable, TableMark, StepsList, MapEmbed, PostCard, LogoStrip, RotatingWords, BackgroundVideo, StripLight, StripDefs |
+| `app/components/sections` | Whole page sections: HomeHero, PageHero, PlanCards (Home and Coworking), IncludedTable (the Pricing table), CompareTable (Coworking's comparison, in the same style), OfficeCard, OfficeRow (the Offices list view), ReviewsMarquee, ClosingBand |
 | `app/components/layout` | AppHeader (with the phone menu), AppFooter |
 | `app/data` | All page content as typed data. Approved copy goes here, word for word |
 | `app/composables/usePageSeo.ts` | One call per page for title, description, canonical, Open Graph, breadcrumbs, FAQPage and other JSON-LD |
@@ -144,13 +144,12 @@ in markdown, commit and push. The file name is the address (`/blog/your-post-add
   `SLACK` set how strongly). It never pulls a slow scroll back, and it is off on phones and for visitors who turn
   animations off. To turn it on for everyone, remove its two `return` lines at the top.
 - British English, no em dashes. Members use "tags", not "access cards". Review and FAQ text word for word.
-- Buttons say only two things. "Book a tour" opens a Calendly popup over the page (`TourBooking.vue`) once
-  `calendlyUrl` is set in `app/data/tour.ts`; there is no tour page. Every tour link points at `/contact-us?for=tour`
-  (the contact form as a tour request, with a day-and-time field): that is where it goes until Calendly is set, and
-  the fallback for Ctrl or Cmd clicks and for visitors without JavaScript. The old `/book-a-tour` address redirects
-  there. To see the popup before the Calendly link exists: on the dev server it opens with a dummy calendar
-  (`CalendlyPreview`; `?tourpreview=off` turns that off), and on the live site add `?tourpreview` to the address.
-  Previews are never tracked. "Check availability" opens `/contact-us`: the page hero, then the details on the left and one form (no
+- Buttons say only two things. "Book a tour" opens a Calendly popup over the page (`TourBooking.vue`); its link is
+  `calendlyUrl` in `app/data/tour.ts`, and the tour's length, times and place are set in Calendly. There is no tour
+  page. Every tour link points at `/contact-us?for=tour` (the contact form as a tour request, with a day-and-time
+  field): the fallback for Ctrl or Cmd clicks, for visitors without JavaScript, and if `calendlyUrl` is ever emptied
+  (the dev server then shows a dummy calendar, `CalendlyPreview`, never tracked; `?tourpreview` shows it on the live
+  site). The old `/book-a-tour` address redirects there. "Check availability" opens `/contact-us`: the page hero, then the details on the left and one form (no
   tabs) on the right, the whole form section on one laptop screen; `?for=desk|office|room` fills in "What are you looking at?" and `&ref=` names the office or room.
 - No tour hours anywhere (tour times will come from the booking), no office count ("nine"), no "Available" or
   "Let" on offices, and the closing band carries only its two buttons (Michael's SW-12 and SW-14 to SW-16).

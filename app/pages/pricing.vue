@@ -14,7 +14,7 @@ usePageSeo({ ...pricingSeo, path: '/pricing', breadcrumbs: crumbs, faqs: pricing
     <!-- The three plans in one table, under the sagging strip light: prices in pounds, what's included, buttons -->
     <section class="plans-sec" data-rv aria-labelledby="inc-h">
       <div class="plans-sl"><StripLight shape="sag" /></div>
-      <!-- #plans: where "Pricing" in the menu lands, past the strip light -->
+      <!-- #plans: a link straight to the prices, past the strip light -->
       <div id="plans" class="wrap stack-lg plans-at">
         <SectionHeading id="inc-h" :lines="included.heading" />
         <IncludedTable :plans="plans" :rows="included.rows" :ask="included.ask" :caption="included.caption" />

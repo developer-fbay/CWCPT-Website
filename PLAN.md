@@ -38,7 +38,7 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
       commits go straight to `main`
 - [ ] The CTA section design the marketing team discussed on the DigitalOcean build (the closing band from the
       design canvas stands in for now)
-- [ ] "Coworking" in the menu: placed for now, linking to the dedicated desks plan on Pricing
+- [x] "Coworking" in the menu opens its own page, `/coworking`, and "Pricing" opens `/pricing` (2026-12-08)
 - [x] Prices: every price in pounds, excluding VAT, no rand, no office prices (Michael's feedback, matched 2026-12-01)
 - [ ] Contact form: one normal form now (2026-12-01), not four tabs: which fields stay
 - [ ] The open QA points in the approved copy for Offices, Pricing, Meeting rooms and Location
@@ -78,10 +78,11 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
 ## Next (decided 2026-12-01)
 
 - [x] **Two buttons only, in the code** (2026-12-01): every contact button says "Book a tour" or "Check availability"
-- [ ] **Tour booking as a Calendly popup** (built 2026-12-01, replaces the tour page): every "Book a tour" opens it
-      once `calendlyUrl` is set in `app/data/tour.ts`; until then the contact form as a tour request. Tracking in
-      README "Tracking" (`tour_booked` and `contact_form_submitted` are the key events). **Needs the Calendly event
-      link**; then name Calendly in the privacy policy; consider Calendly's webhook to n8n so bookings reach Close
+- [x] **Tour booking as a Calendly popup** (built 2026-12-01, replaces the tour page): every "Book a tour" opens Co
+      Work Cape Town's own event, "CWCPT Office Tour" (link set 2026-12-08 in `app/data/tour.ts`). Tracking in README
+      "Tracking" (`tour_booked` and `contact_form_submitted` are the key events)
+- [ ] **Calendly, still to do:** the event's location is a video call and it lasts 15 minutes: set it to Wembley Square
+      in Calendly; name Calendly in the privacy policy; consider its webhook to n8n so bookings reach Close
 - [ ] **GTM and GA4** at launch, after cookie consent: triggers and tags for the events in README "Tracking"; mark
       `tour_booked` and `contact_form_submitted` as key events; n8n maps the lead source fields into Close
 - [x] **Contact page as one form** (2026-12-01): no tabs; every "Check availability" points here; the button that
@@ -94,7 +95,10 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
       exists)
 - [ ] **Hot desk details:** points, badge and the "What's included" column are `[to confirm]` (Alex; Michael's OQ-01).
       The card shows £150 a month, excl. VAT, and Check availability only
-- [ ] **Coworking page** (`/coworking`): drawn on the canvas, not built
+- [x] **Coworking page** (`/coworking`, built 2026-12-08): both desks, from the board and wireframe, with approved copy
+      from other pages where there is some
+- [ ] **Coworking page, waiting for answers** (in `app/data/coworking.ts` as `[brackets]`, hidden until filled in): the
+      Cost and Commitment rows of the comparison, the lockable drawer, two questions, and copy sign-off
 - [x] Partner logos off the site; new plans and prices (hot desk, dedicated desk, office space custom), pounds only,
       no currency switch (2026-12-01, not pushed yet)
 

@@ -2,13 +2,13 @@
 import type { Plan } from '~/data/plans'
 
 /**
- * The three plans as cards (Home; the Pricing page has them in IncludedTable instead): white cards on black, the
+ * The plans as cards (all three on Home, the two desks on Coworking; the Pricing page has them in IncludedTable instead): white cards on black, the
  * featured one reversed (black with a white outline), never pink. No badges since 2026-12-01; the points are bulleted.
  * Prices in pounds, excluding VAT (Michael's feedback, 2026-12-01). `vat` can still show a second price as fine print
- * (`.cap`) under the note; no plan uses it now. A [brief] point (not confirmed yet) is hidden, never shown. `compact`
- * (Home): tighter padding and spacing.
+ * (`.cap`) under the note; no plan uses it now. A [brief] point (not confirmed yet) is hidden, never shown; `ask` is
+ * the line for a plan with no points yet (Coworking). `compact` (Home, Coworking): tighter padding and spacing.
  */
-defineProps<{ plans: Plan[]; compact?: boolean }>()
+defineProps<{ plans: Plan[]; compact?: boolean; ask?: string }>()
 </script>
 
 <template>
@@ -30,6 +30,7 @@ defineProps<{ plans: Plan[]; compact?: boolean }>()
         <ul v-if="p.list.some(filled)" class="plan__list">
           <li v-for="item in p.list.filter(filled)" :key="item">{{ item }}</li>
         </ul>
+        <p v-else-if="ask" class="plan__list">{{ ask }}</p>
         <!-- The text link first, so the button is always the last thing on the card -->
         <div class="plan__actions">
           <TextLink v-if="p.link" :to="p.link.to" :light="p.featured" :cta="p.link.cta">{{ p.link.label }}</TextLink>

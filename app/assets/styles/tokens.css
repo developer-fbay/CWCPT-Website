@@ -13,6 +13,7 @@
   --soft: #f3f3f3;         /* soft blocks on white (the FAQ page's questions) */
   --line-dark: #222222;
   --line-light: #e4e4e4;
+  --line-soft: #d9d9d9;     /* rules inside soft blocks on white */
   --line-mid: #2e2e2e;      /* rules between rows on black */
   --line-strong: #3a3a3a;   /* fact dividers on black */
   --tube-core: #ffe3ef;    /* the white-pink core of a lit tube */
