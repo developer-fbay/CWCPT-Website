@@ -106,7 +106,7 @@ the sitemap must name the real address, never the `*.ondigitalocean.app` one. Pu
 | `app/assets/styles/base.css` | Reset and type: `.wrap`, `.sec`, `.on-white`, `.mono` (headings), `.label`, `.lead`, `.muted`, `.dot` (the lit full stop), `.script`, `.prose`, `.crumbs` |
 | `app/assets/styles/system.css` | The design system's shared classes: buttons, text link, tags with the light bar, chips, cards, facts, FAQ, form fields, tabs, tables, steps, the strip light and the scroll reveal |
 | `app/components/ui` | Small reusable parts: Btn, TextLink, Tag, Rating, SectionHeading, Facts, FaqList, FeatureList, ReasonsBand, IconGrid, DataTable, StepsList, MapEmbed, PostCard, LogoStrip, RotatingWords, BackgroundVideo, StripLight, StripDefs |
-| `app/components/sections` | Whole page sections: HomeHero, PageHero, PlanCards, OfficeCard, OfficeRow (the Offices list view), ReviewsMarquee, ClosingBand |
+| `app/components/sections` | Whole page sections: HomeHero, PageHero, PlanCards (Home), IncludedTable (the Pricing table), OfficeCard, OfficeRow (the Offices list view), ReviewsMarquee, ClosingBand |
 | `app/components/layout` | AppHeader (with the phone menu), AppFooter |
 | `app/data` | All page content as typed data. Approved copy goes here, word for word |
 | `app/composables/usePageSeo.ts` | One call per page for title, description, canonical, Open Graph, breadcrumbs, FAQPage and other JSON-LD |

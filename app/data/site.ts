@@ -35,7 +35,7 @@ export const site = {
 export const hiddenPages: string[] = ['/international-teams/offshore-team-cost', '/office-cost-cape-town']
 
 // Until there is a Coworking page, "Coworking" opens the Pricing page at its hero ("Coworking and office pricing
-// in Gardens, Cape Town") and "Pricing" goes straight to the plan cards (Jesse, 2026-11-19).
+// in Gardens, Cape Town") and "Pricing" goes straight to the prices, in the table (Jesse, 2026-11-19; PRI-24).
 export const mainNav = [
   { label: 'Offices', to: '/offices' },
   { label: 'Coworking', to: '/pricing' },

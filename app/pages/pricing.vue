@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { included, plans, pricesHeading, pricingClose, pricingFaqs, pricingHero, pricingSeo, terms } from '~/data/plans'
+import { included, plans, pricingClose, pricingFaqs, pricingHero, pricingSeo } from '~/data/plans'
 
 const crumbs = [{ label: 'Home', to: '/' }, { label: 'Pricing' }]
 usePageSeo({ ...pricingSeo, path: '/pricing', breadcrumbs: crumbs, faqs: pricingFaqs })
@@ -11,33 +11,14 @@ usePageSeo({ ...pricingSeo, path: '/pricing', breadcrumbs: crumbs, faqs: pricing
       <p v-for="p in pricingHero.paragraphs" :key="p">{{ p }}</p>
     </PageHero>
 
-    <!-- The three plans, under the sagging strip light, in pounds -->
-    <section class="plans-sec" data-rv aria-labelledby="prices-h">
+    <!-- The three plans in one table, under the sagging strip light: prices in pounds, what's included, buttons -->
+    <section class="plans-sec" data-rv aria-labelledby="inc-h">
       <div class="plans-sl"><StripLight shape="sag" /></div>
-      <div class="wrap stack-lg">
-        <SectionHeading id="prices-h" label="Pricing" :lines="pricesHeading" />
-        <!-- #plans: where "Pricing" in the menu lands, so the whole row of cards is on screen -->
-        <div id="plans" class="plans-at"><PlanCards :plans="plans" detailed /></div>
-      </div>
-    </section>
-
-    <section class="sec" data-rv aria-labelledby="inc-h">
-      <div class="wrap stack-lg">
+      <!-- #plans: where "Pricing" in the menu lands, past the strip light -->
+      <div id="plans" class="wrap stack-lg plans-at">
         <SectionHeading id="inc-h" :lines="included.heading" />
-        <IncludedTable :columns="included.columns" :rows="included.rows" :featured="plans.find((p) => p.featured)?.name" caption="What's included with each plan" />
+        <IncludedTable :plans="plans" :rows="included.rows" :ask="included.ask" :caption="included.caption" />
         <p class="muted r-body note">{{ included.note }}</p>
-      </div>
-    </section>
-
-    <section class="sec steps-sec" data-rv aria-labelledby="terms-h">
-      <div class="wrap stack-lg">
-        <SectionHeading id="terms-h" :lines="terms.heading" />
-        <dl class="terms">
-          <div v-for="(t, i) in terms.items" :key="t.title" class="terms__item r-item" :style="{ '--i': i }">
-            <dt class="terms__t">{{ t.title }}</dt>
-            <dd class="terms__d">{{ t.text }}</dd>
-          </div>
-        </dl>
       </div>
     </section>
 
@@ -65,10 +46,6 @@ usePageSeo({ ...pricingSeo, path: '/pricing', breadcrumbs: crumbs, faqs: pricing
 .plans-sl { max-width: var(--sl-max); margin: 0 auto; }
 .plans-at { scroll-margin-top: calc(var(--header-h) + 24px); }
 .note { font-size: 15px; }
-.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 40px; border-top: 2px solid currentColor; margin: 0; }
-.terms__item { padding: 26px 0; border-bottom: 1px solid var(--line-mid); display: flex; flex-direction: column; gap: 10px; }
-.terms__t { font-size: 20px; font-weight: 800; font-stretch: 106%; }
-.terms__d { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
 .links { gap: 10px 28px; }
 .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; }
 @media (max-width: 960px) { .faq-grid { grid-template-columns: 1fr; } }

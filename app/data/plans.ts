@@ -7,8 +7,9 @@
 // stay as [briefs], which the cards hide. The hero's first sentence now opens on "Shared office space in Cape Town"
 // (Jesse, 2026-12-02), so it doesn't repeat "Coworking Cape Town prices" from the title and the price heading.
 // Nicayla's review (Web-developer-feedback, PRI-02 to PRI-23, 2026-12-07): the office range in the hero, no parking
-// price, no tag replacement fee, no room hire column, and no "Pay as you grow" anywhere (an offer for current EOR
-// clients only).
+// price, no tag replacement fee, no room hire column, and no "Pay as you grow" anywhere (only account managers offer
+// it). PRI-24 to PRI-26 (2026-12-08): the plan cards came off the Pricing page, their prices and buttons moved into its
+// table, and the "Terms, in plain words" section went. The cards stay on Home.
 import { tourHref } from './tour'
 import { photo, type Faq } from './types'
 
@@ -22,17 +23,15 @@ export interface Plan {
   vat?: string
   /** Short points for the Home cards (from the approved facts) */
   list: string[]
-  /** The approved Pricing copy, for the Pricing page */
-  text: string[]
   action: { label: string; to: string; cta: string }
-  link?: { label: string; to: string }
+  link?: { label: string; to: string; cta: string }
   featured?: boolean
 }
 
 export const pricingSeo = {
   title: 'Coworking Cape Town Prices',
   description:
-    "Coworking Cape Town prices at Wembley Square, Gardens: hot desks, dedicated desks and private offices, with what's included and the terms in plain words.",
+    "Coworking Cape Town prices at Wembley Square, Gardens: hot desks, dedicated desks and private offices, with what's included.", // PRI-01
 }
 
 export const pricingHero = {
@@ -44,8 +43,6 @@ export const pricingHero = {
   ],
 }
 
-export const pricesHeading = ['Coworking Cape Town prices', 'at Wembley Square']
-
 export const plans: Plan[] = [
   {
     id: 'hot-desks',
@@ -53,10 +50,6 @@ export const plans: Plan[] = [
     price: '£150',
     note: 'a month, excl. VAT',
     list: ['[What a hot desk includes: to confirm with Alex]'],
-    text: [
-      '£150 a month, excluding VAT.',
-      '[What a hot desk includes, in the approved words: to confirm with Alex.]',
-    ],
     action: { label: 'Check availability', to: '/contact-us?for=hot-desk', cta: 'plans_hot_check_availability' },
   },
   {
@@ -65,10 +58,6 @@ export const plans: Plan[] = [
     price: '£200',
     note: 'a month, excl. VAT',
     list: ['Never shared', 'Screen included', 'Meeting room credits each month'],
-    text: [
-      '£200 a month, excluding VAT.',
-      'Your own dedicated desk in the coworking area, with a screen. Desks are never shared. You also get high-speed internet, backup power, 24/7/365 security, all the coffee you can drink, and access to the shared spaces. Meeting room credits are included each month.',
-    ],
     action: { label: 'Check availability', to: '/contact-us?for=desk', cta: 'plans_desk_check_availability' },
   },
   {
@@ -77,23 +66,22 @@ export const plans: Plan[] = [
     price: 'Quoted',
     note: 'per office',
     list: ['6 to 42 desks', 'Move in 48 hours if the office is free'],
-    text: [
-      'Quoted, per office.',
-      'Sealed-off private offices, each with a door you can close. A screen is included. Backup power, backup internet, all the coffee you can drink, 24/7/365 security and meeting room credits are included.',
-    ],
     action: { label: 'Check availability', to: '/contact-us?for=office', cta: 'plans_office_check_availability' },
-    link: { label: 'See the offices', to: '/offices#the-offices' },
+    link: { label: 'See the offices', to: '/offices#the-offices', cta: 'plans_office_see_offices' },
     featured: true,
   },
 ]
 
 export const plansHomeLead = 'Prices exclude VAT.' // HOME-14
 
-// A plan whose answers are all [briefs] is left out of the table, so "Hot desk" shows by itself once OQ-01 is
-// answered (PRI-10). Tag prices wait on OQ-02 (PRI-13).
+// The Pricing table (PRI-25): the plans above, in their order, with these rows. A plan whose answers are all [briefs]
+// shows `ask` in place of its rows, so the hot desk's fill in by themselves once OQ-01 is answered. Tag prices wait on
+// OQ-02 (PRI-13).
 export const included = {
-  heading: ["What's", 'included'],
-  columns: ['Hot desk', 'Dedicated desk', 'Private office'],
+  heading: ['Prices and', "what's included"],
+  caption: "Prices and what's included with each plan",
+  ask: "Ask us what's included.",
+  // The row, then the answer for a hot desk, a dedicated desk and a private office
   rows: [
     ['Backup power', '[to confirm]', 'Yes', 'Yes'],
     ['Internet', '[to confirm]', 'High-speed, with backup internet', 'High-speed, with backup internet'],
@@ -106,15 +94,6 @@ export const included = {
     ['Invoicing', '[to confirm]', 'Monthly', 'Monthly'],
   ],
   note: 'The number of meeting room credits is confirmed when you enquire.',
-}
-
-export const terms = {
-  heading: ['Terms, in', 'plain words'],
-  items: [
-    { title: 'VAT', text: 'Prices exclude VAT.' },
-    { title: 'Minimum term, notice and deposit', text: 'Our team will confirm these when you enquire.' },
-    { title: 'Moving from a desk to an office', text: 'You can move from a desk to an office. The office is charged at its quoted price.' },
-  ],
 }
 
 export const pricingFaqs: Faq[] = [

@@ -2,13 +2,13 @@
 import type { Plan } from '~/data/plans'
 
 /**
- * The three plans as cards: white cards on black, the featured one reversed (black with a white outline),
- * never pink. No badges since 2026-12-01; the points are bulleted. `detailed` shows the approved Pricing copy
- * instead of the short points. Prices in pounds, excluding VAT (Michael's feedback, 2026-12-01). `vat` can still
- * show a second price as fine print (`.cap`) under the note; no plan uses it now. A [brief] badge, point or
- * paragraph (not confirmed yet) is hidden, never shown. `compact` (Home): tighter padding and spacing.
+ * The three plans as cards (Home; the Pricing page has them in IncludedTable instead): white cards on black, the
+ * featured one reversed (black with a white outline), never pink. No badges since 2026-12-01; the points are bulleted.
+ * Prices in pounds, excluding VAT (Michael's feedback, 2026-12-01). `vat` can still show a second price as fine print
+ * (`.cap`) under the note; no plan uses it now. A [brief] point (not confirmed yet) is hidden, never shown. `compact`
+ * (Home): tighter padding and spacing.
  */
-defineProps<{ plans: Plan[]; detailed?: boolean; compact?: boolean }>()
+defineProps<{ plans: Plan[]; compact?: boolean }>()
 </script>
 
 <template>
@@ -27,15 +27,12 @@ defineProps<{ plans: Plan[]; detailed?: boolean; compact?: boolean }>()
         <p class="plan__note" :class="p.featured ? 'muted' : 'muted-dark'">{{ p.note }}</p>
         <!-- The price without VAT: fine print under the headline price -->
         <p v-if="p.vat" class="cap plan__vat">{{ p.vat }}</p>
-        <div v-if="detailed" class="plan__text">
-          <p v-for="t in p.text.slice(1).filter(filled)" :key="t">{{ t }}</p>
-        </div>
-        <ul v-else-if="p.list.some(filled)" class="plan__list">
+        <ul v-if="p.list.some(filled)" class="plan__list">
           <li v-for="item in p.list.filter(filled)" :key="item">{{ item }}</li>
         </ul>
         <!-- The text link first, so the button is always the last thing on the card -->
         <div class="plan__actions">
-          <TextLink v-if="p.link" :to="p.link.to" :light="p.featured">{{ p.link.label }}</TextLink>
+          <TextLink v-if="p.link" :to="p.link.to" :light="p.featured" :cta="p.link.cta">{{ p.link.label }}</TextLink>
           <Btn :to="p.action.to" :variant="p.featured ? 'white' : 'black'" :cta="p.action.cta">{{ p.action.label }}</Btn>
         </div>
       </article>
@@ -54,7 +51,6 @@ defineProps<{ plans: Plan[]; detailed?: boolean; compact?: boolean }>()
 /* Bullet points: a small square, like the logo's block */
 .plan__list li { position: relative; padding-left: 16px; }
 .plan__list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: currentColor; }
-.plan__text { display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; opacity: 0.88; }
 .plan__actions { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 /* Compact (Home, 2026-12-01): smaller cards, same type sizes */
 .plans--compact .plans__grid { gap: 14px; }
