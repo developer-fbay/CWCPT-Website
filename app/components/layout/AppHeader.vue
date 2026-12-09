@@ -76,7 +76,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 </template>
 
 <style scoped>
-.hdr { position: sticky; top: 0; z-index: 50; background: rgba(0, 0, 0, 0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid #1c1c1c; }
+/* Solid black, no see-through blur: phones (Safari above all) flickered a blurred sticky bar over the video, the
+   moving reviews and the reveals as they scrolled under it (2026-12-09) */
+.hdr { position: sticky; top: 0; z-index: 50; background: var(--black); border-bottom: 1px solid #1c1c1c; }
 .hdr__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; min-height: calc(var(--header-h) - 1px); padding-block: 12px; }
 .logo { display: block; flex: none; line-height: 0; }
 .logo img { height: 44px; width: auto; }
@@ -106,7 +108,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   padding: 24px var(--gutter) 40px; overflow-y: auto;
 }
 .menu__nav { display: flex; flex-direction: column; gap: 4px; }
-.menu__link { display: block; font-size: clamp(36px, 10vw, 48px); text-decoration: none; padding: 8px 0; }
+/* Sized to the screen so the longest word, INTERNATIONAL (about 10 times the font size), always fits on its line
+   instead of breaking in the middle (2026-12-09) */
+.menu__link { display: block; font-size: clamp(26px, calc((100vw - 2 * var(--gutter)) / 10.4), 48px); text-decoration: none; padding: 8px 0; }
 .menu__foot { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .menu__mail { font-weight: 800; }
 
