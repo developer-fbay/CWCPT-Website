@@ -103,12 +103,11 @@ export const whoWorks = {
   ],
 }
 
-// The callout for companies hiring from abroad (nav map 4): a full-width white band. The line is the approved
-// Offices copy ("For companies abroad"), word for word, without its opening question and without the billing
-// sentence (taken out, Jesse, 2026-12-01).
+// The callout for companies hiring from abroad (nav map 4): a full-width white band. The line is HOME-30's, the same as
+// on Offices and International Teams; no billing sentence (taken out, Jesse, 2026-12-01).
 export const intlCallout = {
   heading: 'Hiring in Cape Town from the UK, US or Europe?',
-  text: 'Cape Town is on UTC+2 all year, so it is 1 hour ahead of London in UK summer and 2 hours ahead in UK winter.',
+  text: 'Cape Town is on UTC+2 all year, never more than two hours from the UK and most of Europe.',
   // HOME-24: a reader overseas cannot visit
   action: { label: 'Check availability', to: '/contact-us?for=office', cta: 'intl_check_availability' },
   link: { label: 'Office space for your South African team', to: '/international-teams' },

@@ -32,7 +32,7 @@ export const intlHero = {
 export const handled = {
   heading: ['Why it works', 'for your team'],
   items: [
-    { icon: 'clock', title: 'Time zones', text: 'Cape Town is on UTC+2 all year, so it is 1 hour ahead of London in UK summer and 2 hours ahead in UK winter.' },
+    { icon: 'clock', title: 'Time zones', text: 'Cape Town is on UTC+2 all year, never more than two hours from the UK and most of Europe.' },
     { icon: 'power', title: 'Power and internet', text: "We run on backup power, so the lights, Wi-Fi and coffee machines keep going even when the grid doesn't. Our internet has a backup too." },
     { icon: 'security', title: 'Security', text: '24/7/365 security, with entry only for people registered with Co Work Cape Town.' },
     { icon: 'office', title: 'Onboarding your staff', text: '[We issue access tags, set up desks and screens, and are the on-site contact for your people: to confirm.]' },

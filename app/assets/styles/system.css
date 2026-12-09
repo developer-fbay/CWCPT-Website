@@ -258,9 +258,12 @@ select.input:has(option[value='']:checked) { color: color-mix(in srgb, var(--bla
 /* The marks (TableMark.vue): a solid tick, or an outlined plus or cross */
 .ptab__mark { flex: none; width: 22px; height: 22px; fill: currentColor; }
 .ptab__mark path { fill: none; stroke: var(--white); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.is-dark .ptab__mark path { stroke: var(--black); }
 .ptab__mark:is(.is-extra, .is-no) { fill: none; }
 .ptab__mark:is(.is-extra, .is-no) :is(circle, path) { stroke: currentColor; stroke-width: 2; }
+/* Lit pink, a trial (PRI-27, 2026-12-08; Codi signs it off): white outlines in pink light on the dark column. Pricing's
+   white panels have theirs in IncludedTable.vue */
+.is-dark .ptab__mark { fill: none; filter: var(--glow-icon); }
+.is-dark .ptab__mark :is(circle, path) { stroke: currentColor; stroke-width: 2; }
 /* Hidden from sight only: screen readers still need the corner and the row names to line the columns up */
 .ptab__hid { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

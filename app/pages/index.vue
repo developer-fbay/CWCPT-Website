@@ -3,7 +3,7 @@ import { tourHref } from '~/data/tour'
 import { features, homeFacts, homeFaqs, homeRooms, homeSeo, homeSteps, intlCallout, locationTeaser, officesLead, roomsLayout, whoLayout, whoWorks, whyLayout, whyLead, whyShowHeading } from '~/data/home'
 import { offices } from '~/data/offices'
 import { rooms } from '~/data/meetingRooms'
-import { plans, plansHomeLead } from '~/data/plans'
+import { included, plans, plansHomeLead } from '~/data/plans'
 import { reviewPhotos, reviews } from '~/data/reviews'
 import { site } from '~/data/site'
 import { photo, type BlogCard } from '~/data/types'
@@ -146,7 +146,7 @@ const officePhotos = [
               <TextLink to="/pricing" light cta="home_pricing">Full pricing and what's included</TextLink>
             </div>
           </div>
-          <PlanCards :plans="plans" compact />
+          <PlanCards :plans="plans" :ask="included.ask" compact />
           <p class="muted r-body plans-note">{{ plansHomeLead }}</p>
         </div>
       </div>

@@ -35,9 +35,10 @@ export const desks = {
 
 export const whoSits = {
   heading: ['Who sits', 'here'],
+  // Each title names a group of people (COWORK-01)
   items: [
     {
-      title: 'Employed abroad, based in Cape Town',
+      title: 'Remote employees',
       text: 'Your company is in the UK, US or Europe. You get a real office, not your kitchen table.',
       link: { label: 'How that works for your employer', to: '/international-teams', cta: 'coworking_who_international' },
       image: photo('photos', 'hot-desking-space-192019', 'A dedicated desk with two screens at Co Work Cape Town'),
@@ -50,7 +51,7 @@ export const whoSits = {
     },
     {
       // The wireframe's "a month or more" waits for the minimum term
-      title: 'In Cape Town for a while',
+      title: 'Visitors to Cape Town',
       text: 'Visiting founders and remote workers who need a proper desk for the stay, not a café.',
       link: { label: 'Check availability', to: '/contact-us', cta: 'coworking_who_check_availability' },
       image: photo('photos', 'seating-area-5526', 'Two purple armchairs in a breakout corner at Co Work Cape Town'),
@@ -101,14 +102,14 @@ export const deskSteps = {
 
 // The comparison table (CompareTable), in the style of the Pricing table. The marks beside the answers: `yes` a tick, `no`
 // a cross, `extra` a plus (you can, but you arrange it yourself), `plain` none. A row shows once every answer in it is
-// filled in. No "café" in the heading: the capital É's accent gets cut off.
+// filled in.
 const yes = (text: string): Answer => ({ text, mark: 'yes' })
 const no = (text: string): Answer => ({ text, mark: 'no' })
 const extra = (text: string): Answer => ({ text, mark: 'extra' })
 const plain = (text: string): Answer => ({ text })
 
 export const compare = {
-  heading: ['A desk here,', 'the kitchen table', 'or a lease'],
+  heading: ['How a dedicated', 'desk compares'], // COWORK-02
   caption: 'A dedicated desk at Co Work Cape Town compared with working from home, cafés and a small office lease',
   intro: '[A sentence or two: is coworking worth it in Cape Town?]',
   columns: ['Dedicated desk', 'Working from home', 'Cafés', 'Small office lease'], // ours first

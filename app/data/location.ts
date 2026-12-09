@@ -27,7 +27,7 @@ export const locationHero = {
 }
 
 export const gettingHere = [
-  { title: 'By car and parking', text: 'The entrance is on Solan Road. Secure parking is available on site at £96.74 a month per bay, excluding VAT. Visitor parking: on Solan Road, managed by Wembley Square and charged at a per hour rate.' },
+  { title: 'By car and parking', text: 'The entrance is on Solan Road. A dedicated parking bay can be added for a fixed monthly cost. Visitor parking: on Solan Road, managed by Wembley Square and charged at a per hour rate.' },
   { title: 'By Uber or taxi', text: 'Drop-offs are outside the gate. Drop the pin as "Wembley Square Solan Road entrance".' },
   { title: 'From the airport', text: 'The drive takes about 20 minutes. Hotels within walking distance for visiting teams: Mount Nelson, A Belmond Hotel; Taj Cape Town; and Labotessa Luxury Boutique Hotel.' },
 ]
@@ -66,7 +66,7 @@ export const inside = {
     { caption: 'Private offices', to: '/offices', img: photo('photos', 'office-for-sale-6532', 'A private office at Co Work Cape Town') },
     { caption: 'Just Now meeting room', to: '/meeting-rooms', img: photo('photos', 'meeting-room-8846', 'A meeting room at Co Work Cape Town') },
     { caption: 'The open-plan coworking area', img: photo('photos', 'seating-area-5522', 'The open-plan area at Co Work Cape Town') },
-    { caption: 'Meeting booths: open, café-style booths in the shared area, first come, first served', img: photo('photos', 'meeting-booth-8854', 'An open meeting booth at Co Work Cape Town') },
+    { caption: 'Open, café-style meeting booths that are first come, first served', img: photo('photos', 'meeting-booth-8854', 'An open meeting booth at Co Work Cape Town') },
     { caption: 'Kitchen and coffee station', img: photo('photos', 'kitchen-5567', 'The kitchen and coffee station at Co Work Cape Town') },
   ],
 }

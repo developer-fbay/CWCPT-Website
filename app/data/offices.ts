@@ -79,7 +79,7 @@ export const movingIn = {
 
 export const abroad = {
   heading: ['For companies', 'abroad'],
-  text: 'Hiring in Cape Town from overseas? Cape Town is on UTC+2 all year, so it is 1 hour ahead of London in UK summer and 2 hours ahead in UK winter.',
+  text: 'Hiring in Cape Town from overseas? Cape Town is on UTC+2 all year, never more than two hours from the UK and most of Europe.',
   links: [
     { label: 'International Teams hub', to: '/international-teams' },
     { label: 'UK employers page', to: '/international-teams/uk' },

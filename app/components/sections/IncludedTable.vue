@@ -66,6 +66,8 @@ const columns = computed(() => props.plans.map((plan, i) => ({
 </template>
 
 <style scoped>
+/* The trial's pink marks on the white panels (PRI-27): the one place pink is a colour and not only light */
+.ptab__box:not(.is-dark) .ptab__mark { color: var(--pink); filter: var(--glow-icon-soft); }
 .inc__plan { scroll-margin-top: calc(var(--header-h) + 24px); }
 .inc__price { display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; }
 /* Halfway down the empty column, so it speaks for every row and not just the first */

@@ -6,7 +6,7 @@ import type { Plan } from '~/data/plans'
  * featured one reversed (black with a white outline), never pink. No badges since 2026-12-01; the points are bulleted.
  * Prices in pounds, excluding VAT (Michael's feedback, 2026-12-01). `vat` can still show a second price as fine print
  * (`.cap`) under the note; no plan uses it now. A [brief] point (not confirmed yet) is hidden, never shown; `ask` is
- * the line for a plan with no points yet (Coworking). `compact` (Home, Coworking): tighter padding and spacing.
+ * the line for a plan with no points yet (the hot desk, until OQ-01). `compact` (Home, Coworking): tighter padding and spacing.
  */
 defineProps<{ plans: Plan[]; compact?: boolean; ask?: string }>()
 </script>
