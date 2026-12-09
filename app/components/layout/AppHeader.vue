@@ -34,7 +34,9 @@ const offFinish = nuxtApp.hook('page:finish', () => {
 watch(open, (v) => {
   if (!import.meta.client) return
   document.documentElement.style.overflow = v ? 'hidden' : ''
-  if (v) nextTick(() => menu.value?.querySelector<HTMLElement>('a')?.focus())
+  // preventScroll: the link is still below its mask, rising, and focus scrolled the mask to it. Safari kept that
+  // scroll, so Offices rose out of sight and came back at the end (2026-12-09)
+  if (v) nextTick(() => menu.value?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true }))
 })
 function setInert(v: boolean) {
   for (const el of [document.getElementById('main'), document.querySelector('footer')]) if (el) el.inert = v
