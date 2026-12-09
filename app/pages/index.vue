@@ -194,7 +194,7 @@ const officePhotos = [
     <!-- How moving in works: three steps, the approved Offices copy word for word -->
     <section class="moving" data-rv aria-labelledby="moving-h">
       <div class="wrap stack-lg">
-        <div class="sec-top">
+        <div class="sec-top moving__top">
           <SectionHeading id="moving-h" :label="homeSteps.label" :lines="homeSteps.heading" />
           <div class="row r-btns moving__btns">
             <Btn :to="tourHref" cta="moving_book_tour">Book a tour</Btn>
@@ -399,6 +399,9 @@ const officePhotos = [
 .bracket__sl { position: absolute; left: -1.9em; top: -1.78em; width: 8.03em; height: 3.64em; z-index: -1; pointer-events: none; }
 
 .moving { padding-block: var(--sec-y); }
+/* The heading takes the width it needs to stay on one line and the buttons sit after it; when both don't fit the
+   buttons drop under it, and on phones the heading wraps like normal text (Jesse, 2026-12-09) */
+.moving__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; }
 .moving__btns { justify-content: flex-end; }
 
 /* Meeting rooms: the kit as a ruled list with glowing icons; the photo darkens at its foot for the room names */

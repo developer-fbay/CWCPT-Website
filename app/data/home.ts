@@ -13,7 +13,8 @@ export const homeSeo = {
 export const hero = {
   // The H1 is the keyword line (Jesse, 2026-11-18); the big name is decoration. Wording from wireframe HomeB.
   h1: 'Coworking space in Gardens, Cape Town',
-  nameLines: ['Co Work', 'Cape', 'Town'],
+  // Two lines, "Town" beside "Cape" (Jesse, 2026-12-09, trial). Was ['Co Work', 'Cape', 'Town'].
+  nameLines: ['Co Work', 'Cape Town'],
   // The rotating line, word for word from the live site: "is the Bomb", "is Bangin'"...
   // The intro is the live site's, cut short after "a buzzing community" (Jesse, 2026-12-01)
   rotatingPrefix: 'is',
@@ -142,7 +143,8 @@ export const homeRooms = {
 // the approved steps with their paragraphs (movingIn in offices.ts).
 export const homeSteps = {
   label: 'Three steps',
-  heading: ['How moving in', 'works'],
+  // One line where it fits, wrapping like normal text on smaller screens (Jesse, 2026-12-09). Was ['How moving in', 'works'].
+  heading: ['How moving in works'],
   steps: [{ title: 'See it.' }, { title: 'Say yes.' }, { title: 'Move in.' }],
 }
 

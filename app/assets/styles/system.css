@@ -136,7 +136,8 @@
 .is-open .plus { transform: rotate(45deg); }
 .is-open .faq-q:hover .plus { transform: rotate(45deg) scale(1.12); }
 .faq-q .q-end { white-space: nowrap; }
-.faq-q .qm { --qm-a: 0.72; position: relative; display: inline-block; }
+/* The lit "?" at full brightness (Jesse, 2026-12-09; the design system had it at 72%, a softer glow) */
+.faq-q .qm { --qm-a: 1; position: relative; display: inline-block; }
 .faq-q .qm-core { position: absolute; left: 0; top: 0; color: #ffffff; opacity: 0; pointer-events: none; transition: opacity var(--dur-quick) var(--ease-out); }
 .is-open .faq-q .qm {
   color: #ff0a78; -webkit-text-stroke: 2px #ff0a78; paint-order: stroke fill;
