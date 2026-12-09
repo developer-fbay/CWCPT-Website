@@ -35,16 +35,18 @@ usePageSeo({ ...locationSeo, titleWhole: true, path: '/location', breadcrumbs: c
           <div class="stack">
             <SectionHeading id="around-h" :lines="around.heading" size="h3" />
             <p class="lead muted r-body">{{ around.intro }}</p>
+            <!-- LOC-17 (Nicayla, trial 2026-12-09; Codi signs it off): the SA-Venues line and the nearby list on the left,
+                 under the intro, so the reviews have the right to themselves -->
+            <p class="muted r-body">{{ around.venues.before }}<a :href="around.venues.link.to" target="_blank" rel="noopener">{{ around.venues.link.label }}</a>{{ around.venues.after }}</p>
+            <ul class="nearby r-body">
+              <li v-for="n in around.nearby" :key="n">{{ n }}</li>
+            </ul>
           </div>
           <div class="stack quotes r-body">
             <figure v-for="q in around.quotes" :key="q.name" class="quote">
               <figcaption class="label">{{ q.name }}</figcaption>
               <blockquote>"{{ q.quote }}"</blockquote>
             </figure>
-            <p class="muted">{{ around.venues.before }}<a :href="around.venues.link.to" target="_blank" rel="noopener">{{ around.venues.link.label }}</a>{{ around.venues.after }}</p>
-            <ul class="nearby">
-              <li v-for="n in around.nearby" :key="n">{{ n }}</li>
-            </ul>
           </div>
         </div>
         <div class="photos r-media">
@@ -99,10 +101,14 @@ usePageSeo({ ...locationSeo, titleWhole: true, path: '/location', breadcrumbs: c
 .way { padding: 24px 0; border-bottom: 1px solid var(--line-mid); display: flex; flex-direction: column; gap: 8px; }
 .way__t { font-size: 20px; font-weight: 800; font-stretch: 106%; }
 .way__d { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
-.quotes { gap: 18px; }
-.quote { display: flex; flex-direction: column; gap: 8px; }
-.quote blockquote { font-size: 19px; line-height: 1.55; font-weight: 500; }
-.nearby { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+/* The reviews, on their own: a rule over each, as the getting-here blocks have */
+.quotes { gap: 0; }
+.quote { display: flex; flex-direction: column; gap: 12px; padding: 24px 0 32px; border-top: 1px solid var(--line-mid); }
+.quote:first-child { border-top: 2px solid currentColor; }
+.quote blockquote { font-size: 21px; line-height: 1.5; font-weight: 500; }
+/* The nearby places: ruled rows, like the getting-here blocks */
+.nearby { margin: 0; border-top: 2px solid currentColor; font-size: 16px; }
+.nearby li { padding: 12px 0; border-bottom: 1px solid var(--line-mid); }
 .photos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
 .photos .zoom { aspect-ratio: 4 / 3; border-radius: var(--radius); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; }
