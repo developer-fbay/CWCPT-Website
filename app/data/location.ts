@@ -44,12 +44,16 @@ export const around = {
     link: { label: 'SA-Venues guide', to: 'https://www.sa-venues.com/things-to-do/westerncape/wembley-square' },
     after: ' describes Wembley Square as a place with shops, restaurants, bars, an art centre and secure parking under a glass roof.',
   },
+  // The nearby places as a timetable (Jesse, 2026-12-11, trial: design I, "B with the review block", after trying
+  // "Minutes away" and "Rings round the door"; Codi signs it off): the minutes big, "about" and "min" small, the
+  // place beside them. `text` is the approved sentence word for word, read out to screen readers in place of the
+  // row. Was a list of the four `text` sentences.
   nearby: [
-    'Virgin Active gym: in the square.',
-    'Gardens Shopping Centre: about 5 minutes.',
-    'District Six Museum: about 10 minutes.',
-    "The Company's Garden and the South African Jewish Museum: about 10 minutes.",
-  ],
+    { place: 'Virgin Active gym', where: 'In the square', text: 'Virgin Active gym: in the square.' },
+    { place: 'Gardens Shopping Centre', minutes: 5, text: 'Gardens Shopping Centre: about 5 minutes.' },
+    { place: 'District Six Museum', minutes: 10, text: 'District Six Museum: about 10 minutes.' },
+    { place: "The Company's Garden and the South African Jewish Museum", minutes: 10, text: "The Company's Garden and the South African Jewish Museum: about 10 minutes." },
+  ] as { place: string; where?: string; minutes?: number; text: string }[],
   photos: [
     photo('photos', 'entrance-2-5563', 'The entrance area at Co Work Cape Town, with clocks and a world map on the wall'),
     photo('photos', 'eating-area-5533', 'The eating area at Co Work Cape Town'),

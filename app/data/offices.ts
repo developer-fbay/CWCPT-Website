@@ -72,7 +72,8 @@ export const officeIncludes = {
 }
 
 export const movingIn = {
-  heading: ['How moving in', 'works'],
+  // One line where it fits, wrapping like normal text on smaller screens, as on Home (Jesse, 2026-12-11). Was ['How moving in', 'works'].
+  heading: ['How moving in works'],
   // OFF-15 / HOME-25 (Michael, 2026-12-01): the three headings only, step 2 "Say yes."
   steps: [{ title: 'See it.' }, { title: 'Say yes.' }, { title: 'Move in.' }],
 }
