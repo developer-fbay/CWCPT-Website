@@ -3,8 +3,8 @@ import { hero } from '~/data/home'
 
 /**
  * Home hero, E + I from the HeroLetters board. Left, on black: the H1 (the keyword line, styled small like the
- * location line: decided 2026-11-18), then "Co Work / Cape Town." cut out of the black so the view shows
- * through the letters (the poster still), the lit full stop, "is Lekker" straight under the name, the intro, the
+ * location line: decided 2026-11-18), then "Co Work / Cape Town" cut out of the black so the view shows
+ * through the letters (the poster still; no lit full stop since 2026-12-09, Jesse), "is Lekker" straight under the name, the intro, the
  * button, and the rating beside it (Jesse, 2026-12-09; was under it, Codi's homepage task, 1 Dec).
  * Right: the hero video plays inside a big version of the logo's block, darkened, with the white mountain
  * line over it, and the 24/7 card on its corner.
@@ -23,7 +23,7 @@ import { hero } from '~/data/home'
         </h1>
         <p class="mono hh__name">
           <span v-for="(line, i) in hero.nameLines" :key="line" class="mask">
-            <span class="see" :style="{ '--l': i, backgroundSize: `100% ${hero.nameLines.length * 100}%`, backgroundPosition: `0 ${hero.nameLines.length > 1 ? (i / (hero.nameLines.length - 1)) * 100 : 0}%` }">{{ line }}<span v-if="i === hero.nameLines.length - 1" class="dot">.</span></span>
+            <span class="see" :style="{ '--l': i, backgroundSize: `100% ${hero.nameLines.length * 100}%`, backgroundPosition: `0 ${hero.nameLines.length > 1 ? (i / (hero.nameLines.length - 1)) * 100 : 0}%` }">{{ line }}</span>
           </span>
         </p>
         <p class="hh__rot r-body"><span class="hh__is">{{ hero.rotatingPrefix }}</span><RotatingWords :words="hero.rotatingWords" /></p>
@@ -60,16 +60,15 @@ import { hero } from '~/data/home'
 /* The H1: the keyword line, set small like the location line (no dash before it: Jesse, 2026-11-20) */
 .badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.4; }
 
-/* The name, cut out of the black so the view shows through. "CAPE TOWN." is 7.44 times the font size wide, so the
-   size never passes the column's width / 7.6 (laptops get about 77px, phones about 44px) */
-.hh__name { font-size: min(var(--fs-display), 100cqi / 7.6); }
+/* The name, cut out of the black so the view shows through. "CAPE TOWN" is 7.09 times the font size wide, so the
+   size never passes the column's width / 7.25 (laptops get about 81px, phones about 46 to 48px) */
+.hh__name { font-size: min(var(--fs-display), 100cqi / 7.25); }
 .see {
   color: transparent; -webkit-text-fill-color: transparent;
   -webkit-background-clip: text; background-clip: text;
   background-image: url('/images/hero/home-hero-poster-960.webp');
   background-repeat: no-repeat; white-space: nowrap;
 }
-.see .dot { -webkit-text-fill-color: var(--white); color: var(--white); }
 
 /* "is Lekker" sits straight under the name, without the column's gap (Codi, 1 Dec: higher) */
 .hh__rot { display: flex; align-items: baseline; gap: 18px; margin-top: calc(-1 * var(--hh-gap)); }
