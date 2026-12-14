@@ -86,6 +86,13 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
 - [x] **Cookie banner and GTM, ready for their IDs** (2026-12-14): CookieYes and Google Tag Manager load once their
       IDs are pasted into `app/data/tracking.ts`, GTM only after analytics is accepted (README "Tracking").
       Analytics only: no ads planned, so no LinkedIn Insight tag and no Google Ads
+- [x] **New client onboarding form** (`/new-client-onboarding-form`, built 2026-12-14 from the three Onboarding
+      designs): the old page's address and wording, five steps, people as blocks or a table, up to 50 (the old form
+      stopped at five), the currency question kept; form buttons are not CTAs, so they keep the design's wording. Sends to the
+      n8n workflow "CWCPT Website Onboarding Form", which only answers for now (README "Deploy")
+- [ ] **Onboarding, still to do:** set `NUXT_N8N_ONBOARDING_WEBHOOK` in DigitalOcean; decide where submissions go
+      after n8n (Slack, email, a sheet, Close); the welcome text, consent wording and "what happens next" steps are
+      `[brackets]` in `app/data/onboarding.ts`, hidden until written. Spreadsheet upload and email invites are left out
 - [ ] **GTM and GA4** at launch, after cookie consent: triggers and tags for the events in README "Tracking"; mark
       `tour_booked` and `contact_form_submitted` as key events; n8n maps the lead source fields into Close
 - [x] **Contact page as one form** (2026-12-01): no tabs; every "Check availability" points here; the button that

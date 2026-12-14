@@ -49,9 +49,10 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     // Server only: never sent to the browser. Set as encrypted environment variables in DigitalOcean, and in .env
-    // locally. NUXT_N8N_CONTACT_WEBHOOK, NUXT_N8N_WEBHOOK_SECRET, NUXT_CONTACT_FALLBACK_SLACK_URL,
-    // NUXT_CONTACT_FORM_SECRET and NUXT_SUPABASE_SERVICE_KEY override these.
+    // locally. NUXT_N8N_CONTACT_WEBHOOK, NUXT_N8N_ONBOARDING_WEBHOOK, NUXT_N8N_WEBHOOK_SECRET,
+    // NUXT_CONTACT_FALLBACK_SLACK_URL, NUXT_CONTACT_FORM_SECRET and NUXT_SUPABASE_SERVICE_KEY override these.
     n8nContactWebhook: '',
+    n8nOnboardingWebhook: '',
     n8nWebhookSecret: '',
     contactFallbackSlackUrl: '',
     contactFormSecret: '',
@@ -95,8 +96,9 @@ export default defineNuxtConfig({
   nitro: {
     preset: process.env.NITRO_PRESET || 'node-server',
     compressPublicAssets: true,
-    // Hidden pages (site.ts hiddenPages) are never linked, so the crawler never prerenders them
-    prerender: { crawlLinks: true, routes: ['/', ...(blogRoutes.length ? ['/blog', ...blogRoutes] : [])], ignore: hiddenRoutes },
+    // Hidden pages (site.ts hiddenPages) are never linked, so the crawler never prerenders them. The onboarding form
+    // isn't linked either (clients get its address from the team), so it is listed here by name.
+    prerender: { crawlLinks: true, routes: ['/', '/new-client-onboarding-form', ...(blogRoutes.length ? ['/blog', ...blogRoutes] : [])], ignore: hiddenRoutes },
     // Blog posts are markdown files in content/blog, bundled with the server (see server/utils/blog.ts)
     serverAssets: [{ baseName: 'blog', dir: '../content/blog' }],
   },
@@ -111,6 +113,9 @@ export default defineNuxtConfig({
     '/icons/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
     // Form posts and anything else the server part answers: never stored by browsers or caches in between
     '/api/**': { headers: { 'cache-control': 'no-store' } },
+    // New client onboarding must never be indexed: the page's noindex tag, plus the same as a header. Don't block it
+    // in robots.txt as well, or search engines can't read the noindex and could keep the old page's listing.
+    '/new-client-onboarding-form': { headers: { 'x-robots-tag': 'noindex' } },
     // Old addresses: real 301s. Add any old WordPress address that changed here before launch.
     '/gallery': { redirect: { to: '/location', statusCode: 301 } },
     '/contact': { redirect: { to: '/contact-us', statusCode: 301 } },

@@ -36,7 +36,7 @@ add `-- --force` to remake them all.
 ## Deploy
 
 DigitalOcean App Platform, from this repo's `main` (decided with Codi, 2026-11-20). Create the app as a
-**Web Service**, not a Static Site: the contact form needs the server part.
+**Web Service**, not a Static Site: the contact and onboarding forms need the server part.
 
 | Setting | Value |
 |---|---|
@@ -44,7 +44,7 @@ DigitalOcean App Platform, from this repo's `main` (decided with Codi, 2026-11-2
 | Run command | `npm start` |
 | HTTP port | `8080` (App Platform passes it as `PORT`, which the server reads) |
 | Node | 22 or newer, from `engines` in `package.json` (builds tested on Node 24) |
-| Env, run time (encrypted) | `NUXT_N8N_CONTACT_WEBHOOK`: the **Production URL** (`/webhook/`, not `/webhook-test/`) of the n8n workflow "CWCPT Website Contact Form"; `NUXT_N8N_WEBHOOK_SECRET`: the value of that workflow's `x-cwcpt-secret` Header Auth credential (and the Supabase ones if used). Optional: `NUXT_CONTACT_FALLBACK_SLACK_URL` (a Slack incoming webhook, used when n8n doesn't take an enquiry) and `NUXT_CONTACT_FORM_SECRET` (signs the form's anti-spam token; else the n8n secret does) |
+| Env, run time (encrypted) | `NUXT_N8N_CONTACT_WEBHOOK`: the **Production URL** (`/webhook/`, not `/webhook-test/`) of the n8n workflow "CWCPT Website Contact Form"; `NUXT_N8N_ONBOARDING_WEBHOOK`: the Production URL of "CWCPT Website Onboarding Form" (`/webhook/cwcpt-website-onboarding`); `NUXT_N8N_WEBHOOK_SECRET`: the value of the `x-cwcpt-secret` Header Auth credential both workflows use (and the Supabase ones if used). Optional: `NUXT_CONTACT_FALLBACK_SLACK_URL` (a Slack incoming webhook, used when n8n doesn't take an enquiry) and `NUXT_CONTACT_FORM_SECRET` (signs the form's anti-spam token; else the n8n secret does) |
 
 The form (`ContactForm`, one form, no tabs) posts to `/api/contact`, which sends n8n a JSON body (`tab`, `tabLabel`,
 `name`, `company`, `email`, `phone`, `country`, `looking`, `slot`, `message`, `ref`, `page`, `receivedAt`, and
@@ -64,6 +64,24 @@ with `slot`). Name, email and phone are required; everything else may be empty.
   only bots fill in; a signed token that must be 3 seconds old; at most 3 links; the same enquiry twice is sent once;
   5 enquiries per IP address every 10 minutes (DigitalOcean's `do-connecting-ip` header). At launch keep
   coworkcapetown.com **DNS only** in Cloudflare: proxied, many visitors could seem to share one address.
+
+**New client onboarding** (`/new-client-onboarding-form`, the old WordPress address and its wording): five steps
+(plan, people, company, billing, check and send) in `OnboardingForm` and `OnboardingPeople`, with its own slim
+layout (`app/layouts/onboarding.vue`: logo and help email, no menu or footer). It isn't linked from the menu, so it
+is listed in `nitro.prerender.routes`. It must never be indexed: a `noindex` tag, an `X-Robots-Tag: noindex` header
+(`routeRules`), no sitemap entry and no links from other pages. Don't also block it in robots.txt, or search engines
+can't see the noindex. People can be typed in as
+blocks or as a table (wide screens only), up to 50 (the old form stopped at five). All copy is in
+`app/data/onboarding.ts`.
+
+It posts to `/api/onboarding` (own pages only, the hidden field, the signed token, the same details twice sent once,
+5 per IP address every 10 minutes, as above), which sends n8n `plan`, `hours`,
+`peopleCount`, `people` (name, email, mobile and an emergency contact each), `company`, `billing` (phone, email,
+currency), `consent`, `summary` (the same details as plain text), `site`, `live`, `page`, `receivedAt` and `id`,
+with the header `x-cwcpt-secret`. n8n must answer `{ "ok": true }`. There is no Slack fallback: after three tries the
+visitor is asked to try again or email. Without `NUXT_N8N_ONBOARDING_WEBHOOK` the form says it isn't connected yet.
+For now the n8n workflow only checks the shape and answers; submissions are read in its Executions until we decide
+where they go.
 
 ## Tracking
 
@@ -125,7 +143,7 @@ the sitemap must name the real address, never the `*.ondigitalocean.app` one. Pu
 | `app/composables/usePageSeo.ts` | One call per page for title, description, canonical, Open Graph, breadcrumbs, FAQPage and other JSON-LD |
 | `app/pages` | One file per address |
 | `content/blog` | Blog posts, one markdown file each (see `content/blog/README.md`) |
-| `server/api` | `/api/contact` (form to n8n), `/api/contact-token` (its anti-spam token) and `/api/blog` (read at build time) |
+| `server/api` | `/api/contact` (form to n8n), `/api/onboarding` (new client onboarding to n8n), `/api/contact-token` (the forms' anti-spam token) and `/api/blog` (read at build time) |
 | `public/images` | Web images: `brand/`, `photos/`, `stock/`, `hero/`, `blog/` |
 
 ## Add a blog post
