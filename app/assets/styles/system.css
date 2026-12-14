@@ -344,8 +344,9 @@ select.input:has(option[value='']:checked) { color: color-mix(in srgb, var(--bla
 @keyframes sl-hum { 0%, 68%, 70.5%, 84%, 85.4%, 100% { opacity: 1 } 69% { opacity: 0.78 } 69.6% { opacity: 0.95 } 84.7% { opacity: 0.86 } }
 @keyframes sl-spark { 0% { stroke-dashoffset: 0.03; opacity: 1 } 40% { stroke-dashoffset: -1; opacity: 1 } 40.5%, 100% { stroke-dashoffset: -1; opacity: 0 } }
 
-/* ---------- Scroll reveal: plays once when a section is 20% in view. Content is visible by default; the hidden
-   states only apply once the reveal plugin has armed (html.rv-ready), so no-JS and crawlers see everything. ---------- */
+/* ---------- Scroll reveal: plays once when a section's top is 10% up the screen. Content is visible by default; the
+   hidden states only apply once the reveal plugin has armed (html.rv-ready), so no-JS and crawlers see
+   everything. ---------- */
 .mask { display: block; overflow: hidden; padding-bottom: 0.04em; }
 .mask > span { display: block; }
 .rv-ready [data-rv]:not([data-in]) :is(.r-label, .r-body, .r-btns, .r-item) { opacity: 0; }
@@ -358,6 +359,16 @@ select.input:has(option[value='']:checked) { color: color-mix(in srgb, var(--bla
 [data-in] .r-body { animation: fadeup 600ms var(--ease-out) 300ms both; }
 [data-in] .r-btns { animation: fadeup 520ms var(--ease-out) 380ms both; }
 [data-in] .r-item { animation: fadeup 640ms var(--ease-snap) calc(420ms + min(var(--i, 0), 5) * 70ms) both; }
+/* Scrolling fast (data-in="quick", plugins/reveal.client.ts): the same reveal in about half the time, so a section is
+   filled in by the time it settles on screen. Jumped past without being seen (data-in="skip"): simply there. */
+[data-in="quick"] .r-label { animation-duration: 260ms; }
+[data-in="quick"] .mask > span { animation-duration: 420ms; animation-delay: calc(var(--l, 0) * 40ms); }
+[data-in="quick"] .r-media { animation-duration: 480ms; animation-delay: 60ms; }
+[data-in="quick"] .r-media img { animation-duration: 640ms; animation-delay: 60ms; }
+[data-in="quick"] .r-body { animation-duration: 320ms; animation-delay: 100ms; }
+[data-in="quick"] .r-btns { animation-duration: 300ms; animation-delay: 140ms; }
+[data-in="quick"] .r-item { animation-duration: 360ms; animation-delay: calc(140ms + min(var(--i, 0), 5) * 35ms); }
+[data-in="skip"] :is(.r-label, .mask > span, .r-media, .r-media img, .r-body, .r-btns, .r-item) { animation: none; }
 @keyframes fadeup { from { opacity: 0; translate: 0 20px } to { opacity: 1; translate: 0 0 } }
 @keyframes rise { from { transform: translateY(105%) } to { transform: translateY(0) } }
 @keyframes clipup { from { clip-path: inset(100% 0 0 0) } to { clip-path: inset(0 0 0 0) } }

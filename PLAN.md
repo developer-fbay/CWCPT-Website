@@ -83,6 +83,9 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
       "Tracking" (`tour_booked` and `contact_form_submitted` are the key events)
 - [ ] **Calendly, still to do:** the event's location is a video call and it lasts 15 minutes: set it to Wembley Square
       in Calendly; name Calendly in the privacy policy; consider its webhook to n8n so bookings reach Close
+- [x] **Cookie banner and GTM, ready for their IDs** (2026-12-14): CookieYes and Google Tag Manager load once their
+      IDs are pasted into `app/data/tracking.ts`, GTM only after analytics is accepted (README "Tracking").
+      Analytics only: no ads planned, so no LinkedIn Insight tag and no Google Ads
 - [ ] **GTM and GA4** at launch, after cookie consent: triggers and tags for the events in README "Tracking"; mark
       `tour_booked` and `contact_form_submitted` as key events; n8n maps the lead source fields into Close
 - [x] **Contact page as one form** (2026-12-01): no tabs; every "Check availability" points here; the button that
@@ -134,7 +137,7 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
     git-based editor) can come later. **Privacy Policy** (waits for the reviewed text), 404 and Thank You
 12. **Before launch:** point `coworkcapetown.com` at the DigitalOcean app, set the secrets, keep WordPress
     reachable for the Gravity Forms step, switch off the old zap, trailing-slash redirects, tracking (CookieYes,
-    GTM, GA4, LinkedIn) loaded after consent, checks at 1920, 1366 and 390, Lighthouse, every link tested
+    GTM, GA4) loaded after consent, checks at 1920, 1366 and 390, Lighthouse, every link tested
 
 Running alongside: **assets** (real logo SVG, favicon, Open Graph image `public/images/og-default.jpg`, photos of
 every office, room and zone, hero video).

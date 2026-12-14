@@ -1,6 +1,7 @@
 // Conversion tracking (2026-12-01). Every event goes to `window.dataLayer`, the queue Google Tag Manager reads. GTM
-// is not installed yet (PLAN.md, launch: GTM and GA4 loaded after consent); events wait in the queue until it is,
-// so nothing is lost and nothing is sent anywhere before consent. Event names and parameters: README, "Tracking".
+// loads only once the visitor accepts analytics cookies (data/tracking.ts, utils/consentBoot.ts); events wait in the
+// queue until then, so nothing is lost and nothing is sent anywhere before consent. Event names and parameters:
+// README, "Tracking".
 
 type Params = Record<string, string | number | boolean | undefined | null>
 

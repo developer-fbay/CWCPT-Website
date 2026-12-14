@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { footerColumns, site } from '~/data/site'
+import { tracking } from '~/data/tracking'
 
 const year = new Date().getFullYear()
 // Links to hidden pages (useHiddenPages) stay out until those pages are published
 const isHidden = useHiddenPages()
 const columns = footerColumns.map((c) => ({ ...c, links: c.links.filter((l) => !isHidden(l.to)) }))
+// With the cookie banner on (data/tracking.ts), a way back to its choices: CookieYes opens them from any element
+// with the cky-banner-element class, so changing your mind is as easy as choosing was
+const cookieBanner = Boolean(tracking.cookieYesId)
 </script>
 
 <template>
@@ -26,7 +30,10 @@ const columns = footerColumns.map((c) => ({ ...c, links: c.links.filter((l) => !
       </div>
       <div class="foot__bottom">
         <span>© {{ year }} Co Work Cape Town</span>
-        <span class="foot__legal"><NuxtLink to="/privacy-policy">Privacy policy</NuxtLink></span>
+        <span class="foot__legal">
+          <NuxtLink to="/privacy-policy">Privacy policy</NuxtLink>
+          <button v-if="cookieBanner" type="button" class="cky-banner-element foot__cookies">Cookie settings</button>
+        </span>
       </div>
     </div>
   </footer>
@@ -48,6 +55,8 @@ const columns = footerColumns.map((c) => ({ ...c, links: c.links.filter((l) => !
 .foot__addr { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 .foot__mail { font-weight: 800; }
 .foot__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 2px solid var(--black); padding-top: 22px; font-size: 13px; color: var(--muted-dark); }
-.foot__legal { display: flex; gap: 22px; }
+.foot__legal { display: flex; align-items: baseline; gap: 22px; }
 .foot__bottom a { font-size: 13px; }
+.foot__cookies { padding: 0; border: 0; background: none; font: inherit; font-size: 13px; line-height: 1.4; color: inherit; cursor: pointer; }
+.foot__cookies:hover { text-decoration: underline; text-underline-offset: 4px; }
 </style>

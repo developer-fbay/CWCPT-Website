@@ -67,9 +67,23 @@ with `slot`). Name, email and phone are required; everything else may be empty.
 
 ## Tracking
 
-Every conversion step goes to `window.dataLayer` (`app/utils/track.ts`), ready for Google Tag Manager. GTM and
-GA4 are not installed yet (PLAN.md, launch: loaded after cookie consent); events wait in the data layer until then.
-Each event carries `page_path`.
+Every conversion step goes to `window.dataLayer` (`app/utils/track.ts`), ready for Google Tag Manager. Each event
+carries `page_path`.
+
+**Consent first.** The CookieYes banner and GTM are switched on by pasting their IDs into `app/data/tracking.ts`;
+while an ID is empty, nothing of it loads. In `<head>`, in this order (CookieYes's order for Google Consent Mode):
+Google's consent defaults with everything denied, the CookieYes banner, then a small loader that adds GTM only once
+the visitor accepts analytics cookies (`app/utils/consentBoot.ts`). Until then nothing goes to Google; events wait in
+the data layer and GTM reads them when it loads. No ads are planned, so the ad signals stay denied and there is no
+advertisement category. The footer gets a "Cookie settings" link that reopens the banner.
+
+- **In CookieYes:** keep "Support GCM" on (Advanced Settings), turn off the floating "revisit consent" button (the
+  footer link does that job), and after the first scan put any uncategorised cookies in a category. CookieYes also
+  blocks known third-party scripts until consent: check that "Book a tour" (Calendly) and the map on Location still
+  work after rejecting everything.
+- **In GTM:** the GA4 Google tag on "Initialization - All Pages"; the site changes pages without reloading, so
+  leave GA4's enhanced measurement "Page changes based on browser history events" on. GTM's `<noscript>` iframe is
+  left out on purpose: without JavaScript there is no banner, so no consent.
 
 | Event | When | Parameters | In GA4 |
 |---|---|---|---|
@@ -83,8 +97,7 @@ Each event carries `page_path`.
 
 `cta` is the button's `data-cta` name (every `Btn` and `TextLink` has one: `header_book_tour`, `office_yebo_book_tour`,
 `band_book_tour`...), `ref` the office or room. GTM setup: one Custom Event trigger per event name, a GA4 event tag
-passing the parameters, and `tour_booked` and `contact_form_submitted` marked as key events in GA4 (and imported
-into Google Ads if ads run). Clicks on any button can also be counted in GTM by `data-cta`.
+passing the parameters, and `tour_booked` and `contact_form_submitted` marked as key events in GA4. Clicks on any button can also be counted in GTM by `data-cta`.
 
 The Calendly booking runs in an iframe, so the page can't see into it. Calendly reports from inside it (window
 messages from `https://calendly.com`), and `TourBooking.vue` turns those into the `tour_` events. The visit's
