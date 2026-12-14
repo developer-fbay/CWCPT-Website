@@ -20,7 +20,7 @@ const columns = footerColumns.map((c) => ({ ...c, links: c.links.filter((l) => !
           <a :href="site.phoneHref">{{ site.phone }}</a>
         </div>
         <nav v-for="col in columns" :key="col.title" :aria-label="col.title" class="foot__col">
-          <p class="label">{{ col.title }}</p>
+          <p class="label foot__h">{{ col.title }}</p>
           <NuxtLink v-for="link in col.links" :key="link.label" :to="link.to">{{ link.label }}</NuxtLink>
         </nav>
       </div>
@@ -41,6 +41,8 @@ const columns = footerColumns.map((c) => ({ ...c, links: c.links.filter((l) => !
 @media (min-width: 1080px) { .foot__grid { grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); } }
 .foot__brand, .foot__col { display: flex; flex-direction: column; gap: 12px; }
 .foot__brand { gap: 14px; }
+/* The column titles in the heaviest weight, so they stand out from the links under them (Jesse, 2026-12-14) */
+.foot__h { font-weight: 900; }
 .foot__logo { display: block; align-self: flex-start; line-height: 0; }
 .foot__logo img { height: 82px; width: auto; }
 .foot__addr { font-size: 15px; line-height: 1.55; color: var(--ink-2); }

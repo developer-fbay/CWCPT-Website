@@ -30,7 +30,8 @@ const { data: posts } = await useFetch('/api/blog', { key: 'blog-latest', transf
 const isHidden = useHiddenPages()
 
 const officePhotos = [
-  photo('photos', 'aweh-office-5519', 'Aweh, a private office at Co Work Cape Town'),
+  // The tall photo (Jesse, 2026-12-14): desks by the windows, in place of the Aweh corridor, which was mostly carpet
+  photo('photos', 'office-for-sale-6532', 'Desks by the windows in a private office at Co Work Cape Town'),
   photo('photos', 'office-for-sale-6536', 'A private office at Co Work Cape Town'),
   photo('photos', 'office-for-sale-6542', 'A private office with desks at Co Work Cape Town'),
 ]

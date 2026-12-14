@@ -52,6 +52,9 @@ usePageSeo({ ...faqSeo, path: '/faq', breadcrumbs: crumbs, faqs: faqCategories.f
       </div>
     </section>
 
+    <!-- The thin rule between two sections on black, as on Home and Location (Jesse, 2026-12-14) -->
+    <div class="wrap"><hr class="divider"></div>
+
     <ClosingBand />
   </div>
 </template>

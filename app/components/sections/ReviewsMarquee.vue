@@ -12,8 +12,11 @@ import type { Img } from '~/data/types'
  * Only one of the two is ever displayed, so screen readers never meet both.
  * With `photos`, a photo of the space rides after every card (ReviewIdeas F, 2026-11-20): each row takes its own
  * half of the photos and cycles through them. The still grid stays reviews only.
+ * Each row can be dragged sideways to look through it (useDragMarquee, 2026-12-14).
  */
 const props = defineProps<{ reviews: Review[]; photos?: Img[] }>()
+const root = ref<HTMLElement | null>(null)
+useDragMarquee(root)
 const half = Math.ceil(props.reviews.length / 2)
 // A row needs at least four cards: two copies of it (2 x 4 x 386px) must cover the widest screens (3000px), or
 // its loop shows a gap at the right edge before it wraps. A short row borrows the reviews it doesn't have yet.
@@ -39,9 +42,9 @@ const photoAt = (r: number, i: number) => {
 </script>
 
 <template>
-  <div class="rm-root">
+  <div ref="root" class="rm-root">
     <div class="marq-wrap rm r-item">
-      <div v-for="(row, r) in rows" :key="r" class="marq" :class="{ rev: r === 1 }">
+      <div v-for="(row, r) in rows" :key="r" class="marq" :class="{ rev: r === 1 }" :data-copies="COPIES">
         <template v-for="copy in COPIES" :key="copy">
           <template v-for="(rv, i) in row" :key="`${copy}-${rv.name}`">
             <figure

@@ -284,6 +284,11 @@ select.input:has(option[value='']:checked) { color: color-mix(in srgb, var(--bla
 .marq.rev { animation-direction: reverse; animation-duration: 70s; }
 .marq-wrap:hover .marq { animation-play-state: paused; }
 @keyframes marq { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+/* Strips you can drag (useDragMarquee, 2026-12-14): a hand to grab them, no text or picture picked up on the way,
+   and up-and-down swipes left to the page */
+.marq--drag { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; will-change: transform; }
+.marq--drag.is-dragging { cursor: grabbing; }
+.marq--drag img { -webkit-user-drag: none; }
 
 /* ---------- The lit star (Google rating) ---------- */
 .star-wrap { display: inline-flex; align-items: center; justify-content: center; }

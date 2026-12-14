@@ -3,14 +3,17 @@
  * The reasons as one strip drifting past (WhyBlack option A), each with the original site's glowing icon, which
  * stutters on hover. No rules above and below it, and it keeps moving under the pointer (Jesse, 2026-12-02). The
  * list runs twice so the loop is seamless; the second run is hidden from screen readers. Reduced motion: the strip
- * stands still and wraps, so every reason stays on screen.
+ * stands still and wraps, so every reason stays on screen. It can be dragged sideways to look through it
+ * (useDragMarquee, 2026-12-14).
  */
 defineProps<{ items: { icon: string; label: string }[] }>()
+const root = ref<HTMLElement | null>(null)
+useDragMarquee(root)
 </script>
 
 <template>
-  <div class="marq-wrap reasons">
-    <ul class="marq reasons__track">
+  <div ref="root" class="marq-wrap reasons">
+    <ul class="marq reasons__track" data-copies="2">
       <template v-for="copy in 2" :key="copy">
         <li
           v-for="item in items"
