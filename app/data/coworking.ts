@@ -2,7 +2,7 @@
 // 2026-12-08). There is no approved Coworking copy yet: the words here are approved copy from the other pages, or the
 // wireframe's draft brought in line with later decisions: hot desks are sold too, no counts (OQ-10), no billing
 // currencies (SW-05), no tour hours (SW-12), no "pay as you grow" (SW-18), no parking price. What a hot desk includes
-// is not confirmed (OQ-01), so nothing here says. [Bracketed] text is a brief and stays hidden.
+// (OQ-01, Codi 2026-12-14) is in plans.ts and shows in the desk cards. [Bracketed] text is a brief and stays hidden.
 import { homeFaqs } from './home'
 import { included, plans, pricingFaqs } from './plans'
 import { reviews } from './reviews'

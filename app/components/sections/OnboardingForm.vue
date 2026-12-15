@@ -496,7 +496,7 @@ onBeforeUnmount(() => {
 .ob-hide { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
 
 /* Plans: cards with a round marker */
-.ob-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ob-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .ob-plan {
   position: relative; display: flex; align-items: center; gap: 12px; padding: 20px 18px; cursor: pointer;
   border: 2px solid var(--line-soft); border-radius: var(--radius); font-size: 16px; white-space: nowrap;

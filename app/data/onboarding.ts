@@ -36,8 +36,9 @@ export const onboardingSteps = [
   { title: 'Check and send', sub: 'Look it over. Edit takes you back to that step; nothing is lost.' },
 ] as const
 
-// The old form's choices. Meeting room hours are asked only for the meeting rooms plan.
-export const onboardingPlans = ['Membership plan', 'Private offices', 'Meeting rooms'] as const
+// The old form's choices, except its "Membership plan", now "Hot desk" and "Dedicated desk" (Jesse, 2026-12-14 and
+// 15). Meeting room hours are asked only for the meeting rooms plan.
+export const onboardingPlans = ['Hot desk', 'Dedicated desk', 'Private offices', 'Meeting rooms'] as const
 export const roomsPlan: (typeof onboardingPlans)[number] = 'Meeting rooms'
 export const roomHours = ['1hr', '2hr', '3hr', '4hr', '5hr'] as const
 export const billingCurrencies = ['GBP', 'USD', 'ZAR', 'EURO'] as const

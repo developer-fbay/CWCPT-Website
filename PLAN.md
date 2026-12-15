@@ -89,9 +89,9 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
 - [x] **New client onboarding form** (`/new-client-onboarding-form`, built 2026-12-14 from the three Onboarding
       designs): the old page's address and wording, five steps, people as blocks or a table, up to 50 (the old form
       stopped at five), the currency question kept; form buttons are not CTAs, so they keep the design's wording. Sends to the
-      n8n workflow "CWCPT Website Onboarding Form", which only answers for now (README "Deploy")
-- [ ] **Onboarding, still to do:** set `NUXT_N8N_ONBOARDING_WEBHOOK` in DigitalOcean; decide where submissions go
-      after n8n (Slack, email, a sheet, Close); the welcome text, consent wording and "what happens next" steps are
+      n8n workflow "CWCPT Website Onboarding Form", which posts it to Slack #cwcpt-web-inbounds with the people as an Excel sheet (README "Deploy")
+- [ ] **Onboarding, still to do:** set `NUXT_N8N_ONBOARDING_WEBHOOK` in DigitalOcean, then one test send (it shows whether the Slack bot may upload the sheet); decide
+      whether submissions should go anywhere else too (email, a sheet, Close); the welcome text, consent wording and "what happens next" steps are
       `[brackets]` in `app/data/onboarding.ts`, hidden until written. Spreadsheet upload and email invites are left out
 - [ ] **GTM and GA4** at launch, after cookie consent: triggers and tags for the events in README "Tracking"; mark
       `tour_booked` and `contact_form_submitted` as key events; n8n maps the lead source fields into Close
@@ -103,8 +103,10 @@ Decided 2026-11-16 (blog and Home H1: 2026-11-18; hosting changed from Cloudflar
       how moving in works, meeting rooms (option D), location with the drawn map; Home's buttons and the closing
       band say only "Book a tour" / "Check availability" (both still go to the contact page until the tour page
       exists)
-- [ ] **Hot desk details:** points, badge and the "What's included" column are `[to confirm]` (Alex; Michael's OQ-01).
-      The card shows £150 a month, excl. VAT, and Check availability only
+- [x] **Hot desk details** (Codi, 2026-12-14, answers OQ-01): the same as a dedicated desk, except no screen (one can be
+      added for an extra charge), no meeting room credits, and paid upfront. Filled in on the Home and Coworking cards
+      and the Pricing table (a cross beside "Not included"). A replacement access tag is now £45 on every plan (was
+      £9.00). The onboarding form offers "Hot desk" and "Dedicated desk" in place of "Membership plan"
 - [x] **Coworking page** (`/coworking`, built 2026-12-08): both desks, from the board and wireframe, with approved copy
       from other pages where there is some
 - [ ] **Coworking page, waiting for answers** (in `app/data/coworking.ts` as `[brackets]`, hidden until filled in): the

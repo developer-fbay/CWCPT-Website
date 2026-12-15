@@ -4,13 +4,15 @@ import type { Plan } from '~/data/plans'
 /**
  * Pricing's table of plans: the price, what's included and the button for each one (PRI-23 to PRI-25: the plan cards
  * came off that page). Each plan is a panel in the same colours as its card on Home (white, or black with a white
- * outline for the featured plan), with a tick beside what comes with it and a plus beside what costs extra. A plan
+ * outline for the featured plan), with a tick beside what comes with it, a plus beside what costs extra and a cross beside what it lacks. A plan
  * whose answers are all [briefs] shows the line `ask` in place of its rows. `rows`: the row's name, then one answer per
  * plan, in the plans' order. On smaller screens each plan becomes its own card, with the row's name beside (tablets) or
  * above (phones) every answer. The panels are .ptab in system.css, shared with CompareTable; the roles keep it a table
  * for screen readers. Each plan's id is on its column, so /pricing#dedicated-desks lands there.
  */
 const props = defineProps<{ plans: Plan[]; rows: string[][]; ask: string; caption: string }>()
+// A plus beside what costs extra, a cross beside what a plan doesn't have, a tick beside the rest
+const mark = (answer: string) => (answer.startsWith('Extra') ? 'extra' : answer.startsWith('Not included') ? 'no' : 'yes')
 const columns = computed(() => props.plans.map((plan, i) => ({
   plan,
   cell: i + 1,
@@ -44,7 +46,7 @@ const columns = computed(() => props.plans.map((plan, i) => ({
           <template v-for="c in columns" :key="c.plan.id">
             <td v-if="c.known" role="cell" class="ptab__box ptab__cell" :class="c.dark" :style="c.style" :data-row="r[0]">
               <span v-if="filled(r[c.cell])" class="ptab__val">
-                <TableMark :kind="r[c.cell]!.startsWith('Extra') ? 'extra' : 'yes'" />
+                <TableMark :kind="mark(r[c.cell]!)" />
                 <span>{{ r[c.cell] }}</span>
               </span>
             </td>
@@ -68,6 +70,9 @@ const columns = computed(() => props.plans.map((plan, i) => ({
 <style scoped>
 /* The trial's pink marks on the white panels (PRI-27): the one place pink is a colour and not only light */
 .ptab__box:not(.is-dark) .ptab__mark { color: var(--pink); filter: var(--glow-icon-soft); }
+/* The plus and the cross solid like the ticks, white on pink (Jesse, 2026-12-15). :deep reaches inside TableMark */
+.ptab__box:not(.is-dark) :deep(.ptab__mark:is(.is-extra, .is-no) circle) { fill: currentColor; stroke: none; }
+.ptab__box:not(.is-dark) :deep(.ptab__mark:is(.is-extra, .is-no) path) { stroke: var(--white); stroke-width: 2.2; }
 .inc__plan { scroll-margin-top: calc(var(--header-h) + 24px); }
 .inc__price { display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; }
 /* Halfway down the empty column, so it speaks for every row and not just the first */

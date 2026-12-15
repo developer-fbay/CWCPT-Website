@@ -3,12 +3,12 @@
 // 25 Nov: "Hot 175 (150 + VAT)", "Dedicated 230 (200+VAT)", "Office - Custom"). Three plans now: hot desk, dedicated
 // desk, office space. Since Michael's feedback (Web-developer-feedback, SW-05 to SW-07, HOME-09 to HOME-14; Jesse
 // asked to match it, 2026-12-01): every price in pounds, excluding VAT; no rand, no billing currencies, no office
-// prices (offices are quoted per office). What a hot desk includes is not confirmed (OQ-01): its badge and points
-// stay as [briefs], which the cards hide. The hero's first sentence now opens on "Shared office space in Cape Town"
+// prices (offices are quoted per office). What a hot desk includes (OQ-01): Codi, 2026-12-14, "same as dedicated desks"
+// except no screen (one can be added for an extra charge), no meeting room credits, and paid upfront. The hero's first sentence now opens on "Shared office space in Cape Town"
 // (Jesse, 2026-12-02), so it doesn't repeat "Coworking Cape Town prices" from the title and the price heading.
 // Nicayla's review (Web-developer-feedback, PRI-02 to PRI-23, 2026-12-07): the office range in the hero, no parking
-// price, no tag replacement fee, no room hire column, and no "Pay as you grow" anywhere (only account managers offer
-// it). PRI-24 to PRI-26 (2026-12-08): the plan cards came off the Pricing page, their prices and buttons moved into its
+// price, no room hire column, and no "Pay as you grow" anywhere (only account managers offer
+// it). Codi, 2026-12-14: a replacement access tag is £45 (it was £9.00 on the table). PRI-24 to PRI-26 (2026-12-08): the plan cards came off the Pricing page, their prices and buttons moved into its
 // table, and the "Terms, in plain words" section went. The cards stay on Home.
 import { tourHref } from './tour'
 import { photo, type Faq } from './types'
@@ -49,7 +49,7 @@ export const plans: Plan[] = [
     name: 'Hot desk',
     price: '£150',
     note: 'a month, excl. VAT',
-    list: ['[What a hot desk includes: to confirm with Alex]'],
+    list: ['Backup power and internet', '24/7 access', 'Add a screen for an extra charge'],
     action: { label: 'Check availability', to: '/contact-us?for=hot-desk', cta: 'plans_hot_check_availability' },
   },
   {
@@ -75,23 +75,23 @@ export const plans: Plan[] = [
 export const plansHomeLead = 'Prices exclude VAT.' // HOME-14
 
 // The Pricing table (PRI-25): the plans above, in their order, with these rows. A plan whose answers are all [briefs]
-// shows `ask` in place of its rows, so the hot desk's fill in by themselves once OQ-01 is answered. Tag prices wait on
-// OQ-02 (PRI-13).
+// shows `ask` in place of its rows. Beside each answer: a plus if it starts "Extra", a cross if it starts "Not
+// included", else a tick.
 export const included = {
   heading: ['Prices and', "what's included"],
   caption: "Prices and what's included with each plan",
   ask: "Ask us what's included.",
   // The row, then the answer for a hot desk, a dedicated desk and a private office
   rows: [
-    ['Backup power', '[to confirm]', 'Yes', 'Yes'],
-    ['Internet', '[to confirm]', 'High-speed, with backup internet', 'High-speed, with backup internet'],
-    ['24/7 access and security', '[to confirm]', 'Yes', 'Yes'],
-    ['Screen', '[to confirm]', 'Yes, one with every desk', 'Yes, included'],
-    ['Meeting room credits', '[to confirm]', 'Monthly allowance included', 'Included'],
-    ['Coffee, cereals and fruit', '[to confirm]', 'All the coffee you can drink, plus breakfast cereals and fruit', 'All the coffee you can drink'],
-    ['Secure parking', '[to confirm]', 'Extra, at a fixed monthly cost', 'Extra, at a fixed monthly cost'],
-    ['Access tags', '[to confirm]', 'First tag for each desk free, extra tags £9.00 each', 'First tag for each desk free, extra tags £9.00 each'],
-    ['Invoicing', '[to confirm]', 'Monthly', 'Monthly'],
+    ['Backup power', 'Yes', 'Yes', 'Yes'],
+    ['Internet', 'High-speed, with backup internet', 'High-speed, with backup internet', 'High-speed, with backup internet'],
+    ['24/7 access and security', 'Yes', 'Yes', 'Yes'],
+    ['Screen', 'Extra, charged separately', 'Yes, one with every desk', 'Yes, included'],
+    ['Meeting room credits', 'Not included', 'Monthly allowance included', 'Included'],
+    ['Coffee, cereals and fruit', 'All the coffee you can drink, plus breakfast cereals and fruit', 'All the coffee you can drink, plus breakfast cereals and fruit', 'All the coffee you can drink'],
+    ['Secure parking', 'Extra, at a fixed monthly cost', 'Extra, at a fixed monthly cost', 'Extra, at a fixed monthly cost'],
+    ['Access tags', 'First tag for each desk free, replacement tags £45 each', 'First tag for each desk free, replacement tags £45 each', 'First tag for each desk free, replacement tags £45 each'],
+    ['Invoicing', 'Paid upfront', 'Monthly', 'Monthly'],
   ],
   note: 'The number of meeting room credits is confirmed when you enquire.',
 }

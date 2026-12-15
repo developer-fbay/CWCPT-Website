@@ -78,10 +78,12 @@ It posts to `/api/onboarding` (own pages only, the hidden field, the signed toke
 5 per IP address every 10 minutes, as above), which sends n8n `plan`, `hours`,
 `peopleCount`, `people` (name, email, mobile and an emergency contact each), `company`, `billing` (phone, email,
 currency), `consent`, `summary` (the same details as plain text), `site`, `live`, `page`, `receivedAt` and `id`,
-with the header `x-cwcpt-secret`. n8n must answer `{ "ok": true }`. There is no Slack fallback: after three tries the
-visitor is asked to try again or email. Without `NUXT_N8N_ONBOARDING_WEBHOOK` the form says it isn't connected yet.
-For now the n8n workflow only checks the shape and answers; submissions are read in its Executions until we decide
-where they go.
+with the header `x-cwcpt-secret`. The n8n workflow checks the shape, puts the people in an Excel sheet and posts it to
+Slack #cwcpt-web-inbounds with the company, plan, head count and billing as the message (the contact form's channel
+and bot; marked `[TEST from the dev site]` unless sent from coworkcapetown.com), then answers `{ "ok": true }`. If
+the sheet can't be uploaded (the bot needs Slack's `files:write`), the names go in the message instead. Any other answer counts as a failure, and there is no Slack fallback on the site: after
+three tries the visitor is asked to try again or email. Without `NUXT_N8N_ONBOARDING_WEBHOOK` the form says it isn't
+connected yet. Every submission is also kept in the workflow's Executions.
 
 ## Tracking
 
